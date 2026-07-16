@@ -23,7 +23,7 @@ RUN pip install --no-cache-dir \
       "keras==2.2.5" \
       "numpy==1.18.5" \
       "h5py==2.10.0" \
-      "protobuf==3.20.1" \
+      "protobuf==3.19.6" \
       "scipy==1.4.1" \
       "nibabel==3.0.2"
 
