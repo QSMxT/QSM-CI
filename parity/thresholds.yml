@@ -116,6 +116,8 @@ pairs:
     # QSM.rs main da928e0 (runs 40605505892, 40607732498): NRMSE sim 18.0 % (r 0.9837), KKI 17.2 %
     # (r 0.9853), on the same support; --pad-mm 12 (STI's padsize) changes nothing.
     blocked_by: QSMxT/QSM-CI#311   # STI Suite port gaps; a QSM.rs issue is to be filed (PR body)
+    # TEMP (QSM.rs#329 measurement): ilsqr-sti calls QSM_iLSQR without 'niter' (its default, 100).
+    candidate_set: { max_iter: 100 }
     qsmrs_paths: [src/inversion/ilsqr.rs, src/kernels/, src/fft.rs, src/utils/padding.rs,
                   src/pipeline/inversion.rs, src/pipeline/rules.rs]
     datasets:
@@ -142,12 +144,15 @@ pairs:
   star:
     reference: star-sti
     candidate: star-qsmrs   # ci_skip until a qsmxt release has `qsmxt invert star`: runs against a build
-    enabled: true
+    enabled: false   # TEMP (QSM.rs#329 measurement: KKI has no limits)
     qsmrs_paths: [src/inversion/star.rs, src/kernels/, src/fft.rs, src/utils/padding.rs,
                   src/pipeline/inversion.rs, src/pipeline/rules.rs]
     # star-sti scales the field to phase at the first echo (recon.m); star-qsmrs defaults to the sum.
-    candidate_set: { te: first }
+    candidate_set: { te: first, pad: 12 }   # TEMP (QSM.rs#329): star-sti pads [12 12 12]
     datasets:
+      s002001-kki-achieva-bridge-run1:   # TEMP (QSM.rs#329 measurement)
+        reference_prefix: [laplacian-qsmrs, vsharp-qsmrs]
+        feed: { localfield: localfield }
       sim:
         # Measured: NRMSE 0.326 %, r 0.999995, max |Δ| 0.00050 ppm, p99 |Δ| 0.00023 ppm.
         chimap: { nrmse_max: 0.859, correlation_min: 0.989, max_abs_max: 0.000623, p99_abs_max: 0.000288 }
