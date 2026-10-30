@@ -463,8 +463,8 @@ pairs:
     # default and kept QSM.jl's as `VsharpBall::QsmJl`, which `qsmxt bgremove vsharp --ball qsmjl`
     # runs (QSMxT/QSMxT#460); the candidate_set below selects it, on the native grid as QSM.jl works.
     # Baseline with the ball alone (run 41024142665, QSMxT#460 build): NRMSE sim 9.85 %, KKI 13.5 %;
-    # adding grid: native (run 41028484649) changed nothing; the radii and threshold are now set
-    # explicitly to the reference's.
+    # adding grid: native (run 41028484649) changed nothing. With the reference's radii and
+    # threshold set explicitly as well (run 41029942914): sim 5.2e-12 %, KKI 1.19 %.
     blocked_by: QSMxT/QSMxT#460
     qsmrs_paths: [src/bgremove/sharp.rs, src/bgremove/smv.rs, src/bgremove/vsharp.rs, src/error.rs,
                   src/fft.rs, src/grid.rs, src/inversion/medi.rs, src/kernels/,
