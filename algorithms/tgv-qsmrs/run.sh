@@ -32,8 +32,28 @@ fi
 # That CLI needs the field strength and echo times. Until the pin moves to such a release this
 # branch runs only there; the α overrides above then mean rad-unit α (algorithm.yml documents the
 # pinned v10's ppm α), so `--set alpha*` values from v10 do not carry over.
-if qsmxt invert tgv --help 2>/dev/null | grep -q -- '--field-strength'; then
+HELP=$(qsmxt invert tgv --help 2>/dev/null || true)
+if grep -q -- '--field-strength' <<<"$HELP"; then
   FS=$(jq -r '.B0' "$IN/params.json"); TES=$(jq -r '.TE | map(tostring) | join(" ")' "$IN/params.json")
   SET="$SET --field-strength $FS --echo-times $TES"
+fi
+
+# Parity switches (QSMxT after QSMxT/QSMxT#460): `--set reference_divergence=true`,
+# `reference_edge_erosion=true`, `reference_output_box=true` reproduce
+# QuantitativeSusceptibilityMappingTGV.jl's w-update divergence, mask erosion and output box
+# (astewartau/QSM.rs#324, #369). Off by default (QSM.rs's own behaviour); a qsmxt without the
+# flag refuses the setting rather than silently ignoring it.
+if [ -f "$CFG" ]; then
+  for S in reference_divergence reference_edge_erosion reference_output_box; do
+    V=$(jq -r --arg s "$S" '.[$s] // empty | tostring' "$CFG")
+    case "$V" in
+      ""|false) ;;
+      true)
+        F="--${S//_/-}"
+        grep -q -- "$F" <<<"$HELP" || { echo "tgv-qsmrs: this qsmxt has no $F" >&2; exit 1; }
+        SET="$SET $F" ;;
+      *) echo "tgv-qsmrs: $S must be true or false, got $V" >&2; exit 1 ;;
+    esac
+  done
 fi
 qsmxt invert tgv "$IN/totalfield.nii.gz" -m "$IN/mask.nii.gz" -o "$OUT/chimap.nii.gz" --b0-direction $B0 $SET

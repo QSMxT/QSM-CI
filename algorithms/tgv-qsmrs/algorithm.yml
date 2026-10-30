@@ -46,6 +46,16 @@ parameters:
     tuned:
       sim: 1.5e-3
     description: second-order weight, ppm
+  # Parity switches (qsmxt after QSMxT/QSMxT#460): all three on reproduce the reference package.
+  - name: reference_divergence
+    default: false
+    description: the reference package's divergence in the w update (anisotropic voxels only)
+  - name: reference_edge_erosion
+    default: false
+    description: the reference package's mask erosion, which does not erode from the array's edge
+  - name: reference_output_box
+    default: false
+    description: χ over the reference package's whole output box, including the rim just outside the eroded mask
 
 # Parameter-tuning provenance (from the Bunya sweep) - so this method is not re-swept later.
 tuning:

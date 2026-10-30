@@ -607,6 +607,13 @@ pairs:
     # the ordinary discrete Laplacian: tgv-tgvjl's `unwrapped` (the package's laplacian_kernel
     # without ROMEO's re-unwrap, which adds ±2π jumps to an already unwrapped field).
     reference_set: { laplacian: unwrapped }
+    # The gap was the output support (astewartau/QSM.rs#369): QSM.rs returns χ inside the eroded
+    # mask, the package its whole box, whose rim just outside that mask is compared here inside the
+    # dataset mask (sim 41,907 voxels, KKI 46,101). Over the voxels both return, run 41019310531's
+    # outputs differ by 3.8e-4 % (sim) / 4.9e-3 % (KKI). The three switches reproduce the package's
+    # output box (#369), divergence and mask erosion (#324; no effect on these isotropic masks that
+    # reach no array face, set so the pair runs the package's code throughout).
+    candidate_set: { reference_divergence: "true", reference_edge_erosion: "true", reference_output_box: "true" }
     datasets:
       sim: {}
       s002001-kki-achieva-bridge-run1:
