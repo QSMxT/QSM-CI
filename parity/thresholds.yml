@@ -462,14 +462,16 @@ pairs:
     # (r 0.9940), KKI 28.7 % (r 0.9575). QSM.rs#321 and #332 (merged) made STI Suite's ball the
     # default and kept QSM.jl's as `VsharpBall::QsmJl`, which `qsmxt bgremove vsharp --ball qsmjl`
     # runs (QSMxT/QSMxT#460); the candidate_set below selects it, on the native grid as QSM.jl works.
-    # Baseline with the ball alone (run 41024142665, QSMxT#460 build): NRMSE sim 9.85 %, KKI 13.5 %.
+    # Baseline with the ball alone (run 41024142665, QSMxT#460 build): NRMSE sim 9.85 %, KKI 13.5 %;
+    # adding grid: native (run 41028484649) changed nothing; the radii and threshold are now set
+    # explicitly to the reference's.
     blocked_by: QSMxT/QSMxT#460
     qsmrs_paths: [src/bgremove/sharp.rs, src/bgremove/smv.rs, src/bgremove/vsharp.rs, src/error.rs,
                   src/fft.rs, src/grid.rs, src/inversion/medi.rs, src/kernels/,
                   src/pipeline/bg_removal.rs, src/pipeline/rules.rs, src/utils/padding.rs]
     qsmxt_paths: *bgremove_vsharp_wiring
     reference_set: { max_radius: 12, min_radius: 1, radius_step: 1 }
-    candidate_set: { ball: qsmjl, grid: native }
+    candidate_set: { ball: qsmjl, grid: native, max_radius: 12, min_radius: 1, radius_step: 1, threshold: 0.05 }
     datasets:
       sim: {}
       s002001-kki-achieva-bridge-run1:

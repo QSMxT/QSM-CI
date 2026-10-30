@@ -25,6 +25,7 @@ if [ -f "$CFG" ]; then
   V=$(jq -r '.ball // empty' "$CFG"); [ -n "$V" ] && SET="$SET --ball $V"
   # Working grid: isotropic (QSM.rs's default, 1 mm), native or finest (qsmxt bgremove vsharp --grid).
   V=$(jq -r '.grid // empty' "$CFG"); [ -n "$V" ] && SET="$SET --grid $V"
+  V=$(jq -r '.radius_step // empty' "$CFG"); [ -n "$V" ] && SET="$SET --radius-step $V"
 fi
 # --threshold only applies with deconvolution (qsmxt ignores it otherwise).
 [ "$DECONVOLVE" = true ] && SET="$SET --threshold $THRESHOLD"
