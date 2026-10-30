@@ -37,6 +37,9 @@ parameters:
   - name: min_radius
     default: 1.0
     description: smallest SMV kernel radius (mm)
+  - name: ball
+    default: default
+    description: "SMV ball: default (QSM.rs's) or qsmjl (QSM.jl's); a parity switch, not a tuning parameter"
 
 # Parameter-tuning provenance (from the Bunya sweep) - so this method is not re-swept later.
 tuning:

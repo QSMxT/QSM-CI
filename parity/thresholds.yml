@@ -134,8 +134,10 @@ pairs:
         # The original leaves 331 voxels out by its echo-fit reliability (R_0); qsmart-qsmrs takes
         # no R_0, so it reconstructs them too. The gap is mostly where the original's stage 2 runs
         # (tissue outside its vessel mask, 37 % of the brain: NRMSE 37.4 %; inside the vessel
-        # mask 12.4 %); qsmxt qsmart does not write its stage maps yet, so it is not localised
-        # further.
+        # mask 12.4 %). qsmart-qsmrs writes its stage maps with a qsmxt that has `qsmxt qsmart
+        # --intermediates` (QSMxT/QSMxT#461), so a run against such a build compares them stage by
+        # stage. Feeding it the original's R_0 (`qsmxt qsmart --reliability`) needs `feed:` to
+        # pass an input that is not a dataset artifact.
         chimap: { nrmse_max: 18.9, correlation_min: 0.976, max_abs_max: 0.354, p99_abs_max: 0.0126 }
         measured:
           main: "run 40536005482: QSMxT main 8a7072a, qsm-core da928e0 (limits)"
@@ -435,15 +437,18 @@ pairs:
     candidate: sharp-qsmrs
     enabled: false
     # QSM.rs main da928e0 (run 40605505892), radius 6 on the QSM.jl side: NRMSE sim 5.41 %
-    # (r 0.9985), KKI 5.72 % (r 0.9984). Fix pending (draft astewartau/QSM.rs#321: QSM.jl's working
-    # box, edge test and radius default); QSMxT main does not build against it yet (rechecked at 2a3a373, run 40620298336;
-    # unmeasured).
-    blocked_by: astewartau/QSM.rs#321
+    # (r 0.9985), KKI 5.72 % (r 0.9984). QSM.rs#321 (merged, 72229f9) made SEPIA's SHARP.m the
+    # default (4 mm, 0.03) and kept QSM.jl's working box, edge test and TSVD rule as
+    # `SharpVariant::QsmJl`, which `qsmxt bgremove sharp --variant qsmjl` runs (QSMxT/QSMxT#460).
+    # The candidate_set below selects it with QSM.jl's radius (as reference_set) and threshold
+    # (0.05); unmeasured until that is in the qsmxt under test.
+    blocked_by: QSMxT/QSMxT#460
     qsmrs_paths: [src/bgremove/sharp.rs, src/bgremove/smv.rs, src/fft.rs, src/grid.rs,
                   src/inversion/medi.rs, src/kernels/, src/pipeline/bg_removal.rs,
                   src/pipeline/rules.rs, src/utils/padding.rs]
     qsmxt_paths: *bgremove_wiring
-    reference_set: { radius: 6 }   # QSM.rs: 6 × the smallest voxel size (1 mm here)
+    reference_set: { radius: 6 }
+    candidate_set: { variant: qsmjl, radius: 6, threshold: 0.05 }
     datasets:
       sim: {}
       s002001-kki-achieva-bridge-run1:
@@ -454,14 +459,18 @@ pairs:
     candidate: vsharp-qsmrs
     enabled: false
     # QSM.rs main da928e0 (run 40605505892), QSM.rs radii on the QSM.jl side: NRMSE sim 11.0 %
-    # (r 0.9940), KKI 28.7 % (r 0.9575). Fix pending (draft astewartau/QSM.rs#321); unmeasured,
-    # as QSMxT main does not build against it yet (rechecked at 2a3a373, run 40620298336).
-    blocked_by: astewartau/QSM.rs#321
+    # (r 0.9940), KKI 28.7 % (r 0.9575). QSM.rs#321 and #332 (merged) made STI Suite's ball the
+    # default and kept QSM.jl's as `VsharpBall::QsmJl`, which `qsmxt bgremove vsharp --ball qsmjl`
+    # runs (QSMxT/QSMxT#460); the candidate_set below selects it. Unmeasured until that is in the
+    # qsmxt under test. (Both datasets are 1 mm isotropic, so V-SHARP's default 1 mm working grid is
+    # the native one.)
+    blocked_by: QSMxT/QSMxT#460
     qsmrs_paths: [src/bgremove/sharp.rs, src/bgremove/smv.rs, src/bgremove/vsharp.rs, src/error.rs,
                   src/fft.rs, src/grid.rs, src/inversion/medi.rs, src/kernels/,
                   src/pipeline/bg_removal.rs, src/pipeline/rules.rs, src/utils/padding.rs]
     qsmxt_paths: *bgremove_vsharp_wiring
     reference_set: { max_radius: 12, min_radius: 1, radius_step: 1 }
+    candidate_set: { ball: qsmjl }
     datasets:
       sim: {}
       s002001-kki-achieva-bridge-run1:
@@ -526,12 +535,12 @@ pairs:
     # With laplacian=unwrapped, QSM.rs main da928e0 and #324's first head (b0f9984) give the same
     # result through QSMxT main (run 40616429914): NRMSE sim 3.84 % (r 0.99926), KKI 6.74 %
     # (r 0.99772). #324, reworked (f47f4f3), keeps QSM.rs's exact adjoint and edge erosion as the
-    # default and reproduces the package only with `TgvParams::reference_quirks: true`; its own test
-    # matches the package to float32 rounding that way. This pair needs that option, which QSMxT does
-    # not expose: QSMxT main does not build against f47f4f3 (missing field `reference_quirks` in
-    # bridge.rs and stages/inversion.rs, run 40620298336). Owner: QSMxT (add and expose the option);
-    # then measure with it on (and add it to tgv-qsmrs's run.sh).
-    blocked_by: astewartau/QSM.rs#324
+    # default and reproduces the package with `TgvParams::reference_divergence` and
+    # `reference_edge_erosion` (merged as 1f891b2); its own test matches the package to float32
+    # rounding that way. `qsmxt invert tgv --reference-divergence --reference-edge-erosion` exposes
+    # them (QSMxT/QSMxT#460), and the candidate_set below turns them on; unmeasured until that is
+    # in the qsmxt under test.
+    blocked_by: QSMxT/QSMxT#460
     qsmrs_paths: [src/error.rs, src/fft.rs, src/grid.rs, src/inversion/tgv.rs, src/kernels/,
                   src/pipeline/inversion.rs, src/pipeline/rules.rs, src/utils/bias_correction.rs,
                   src/utils/connected.rs, src/utils/echo_time.rs, src/utils/gradient.rs,
@@ -544,6 +553,7 @@ pairs:
     # the ordinary discrete Laplacian: tgv-tgvjl's `unwrapped` (the package's laplacian_kernel
     # without ROMEO's re-unwrap, which adds ±2π jumps to an already unwrapped field).
     reference_set: { laplacian: unwrapped }
+    candidate_set: { reference_divergence: "true", reference_edge_erosion: "true" }
     datasets:
       sim: {}
       s002001-kki-achieva-bridge-run1:

@@ -20,6 +20,9 @@ if [ -f "$CFG" ]; then
   V=$(jq -r '.threshold // empty' "$CFG"); [ -n "$V" ] && THRESHOLD=$V
   V=$(jq -r '.max_radius // empty' "$CFG"); [ -n "$V" ] && SET="$SET --max-radius $V"
   V=$(jq -r '.min_radius // empty' "$CFG"); [ -n "$V" ] && SET="$SET --min-radius $V"
+  # default or qsmjl (QSM.jl's SMV ball), for the vsharp-qsmjl parity pair (qsmxt after v10.0.0,
+  # QSMxT/QSMxT#460; an older qsmxt refuses the flag).
+  V=$(jq -r '.ball // empty' "$CFG"); [ -n "$V" ] && SET="$SET --ball $V"
 fi
 # --threshold only applies with deconvolution (qsmxt ignores it otherwise).
 [ "$DECONVOLVE" = true ] && SET="$SET --threshold $THRESHOLD"
