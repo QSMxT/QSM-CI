@@ -542,7 +542,12 @@ pairs:
     # them (QSMxT/QSMxT#460), and the candidate_set below turns them on. Baseline with both on
     # (run 41024142665): NRMSE sim 3.84 %, KKI 6.74 %, unchanged: on these 1 mm isotropic datasets
     # with masks clear of the array faces the two switches change nothing, so the gap is elsewhere.
-    blocked_by: QSMxT/QSMxT#460
+    # The gap was the output support (astewartau/QSM.rs#369): QSM.rs returns χ inside the eroded
+    # mask, the package its whole box, whose rim just outside that mask is compared here inside the
+    # dataset mask (sim 41,907 voxels, KKI 46,101). Over the voxels both return, run 41019310531's
+    # outputs differ by 3.8e-4 % (sim) / 4.9e-3 % (KKI). `reference_output_box` (QSM.rs#375,
+    # `qsmxt invert tgv --reference-output-box`, QSMxT/QSMxT#465) returns the package's box.
+    blocked_by: QSMxT/QSMxT#465
     qsmrs_paths: [src/error.rs, src/fft.rs, src/grid.rs, src/inversion/tgv.rs, src/kernels/,
                   src/pipeline/inversion.rs, src/pipeline/rules.rs, src/utils/bias_correction.rs,
                   src/utils/connected.rs, src/utils/echo_time.rs, src/utils/gradient.rs,
@@ -555,7 +560,7 @@ pairs:
     # the ordinary discrete Laplacian: tgv-tgvjl's `unwrapped` (the package's laplacian_kernel
     # without ROMEO's re-unwrap, which adds ±2π jumps to an already unwrapped field).
     reference_set: { laplacian: unwrapped }
-    candidate_set: { reference_divergence: "true", reference_edge_erosion: "true" }
+    candidate_set: { reference_divergence: "true", reference_edge_erosion: "true", reference_output_box: "true" }
     datasets:
       sim: {}
       s002001-kki-achieva-bridge-run1:
