@@ -716,7 +716,8 @@ pairs:
     # 0.059 % from the image's Ubuntu userland, algorithms/lsqr/fidelity/REPORT.md). Both sides at
     # their defaults (QSM.rs's LsqrQsmParams are inversion_lsqr.m's settings).
     note: baselining (astewartau/QSM.rs#366)
-    candidate_set: { max_iter: "203", tol: "1e-30" }   # DIAGNOSTIC: the reference's iteration count
+    reference_set: { lsqr_max_iter: "150", lsqr_tolerance: "1e-30" }   # DIAGNOSTIC: both at 150 iterations
+    candidate_set: { max_iter: "150", tol: "1e-30" }
     qsmrs_paths: [src/fft.rs, src/grid.rs, src/inversion/ilsqr.rs, src/inversion/lsqr_qsm.rs,
                   src/kernels/, src/pipeline/inversion.rs, src/pipeline/rules.rs,
                   src/utils/mask.rs, src/utils/padding.rs]
