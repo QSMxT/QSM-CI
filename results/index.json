@@ -2,15 +2,56 @@
   "generated": null,
   "runs": [
     {
-      "name": "INR-QSM",
+      "name": "INR-QSM (PyTorch)",
       "track": "sim",
       "stage": "dipole",
-      "mode": "isolated",
-      "status": "DNF",
-      "metrics": {},
+      "artifact": "chimap",
+      "kind": "chi",
+      "image": null,
+      "runtime_s": 18889.842955827713,
+      "metrics": {
+        "nrmse": 103.14938222247775,
+        "nrmse_detrend": 487.0842690494046,
+        "nrmse_tissue": 536.0487626719737,
+        "nrmse_blood": 4828.119585575315,
+        "nrmse_dgm": 259.60199413257243,
+        "dgm_linearity": 1.034972215332624,
+        "calc_moment_dev": 47.302532117813826,
+        "calc_streak": 0.19549201614032344,
+        "correlation": 0.20110871767369962,
+        "xsim": 0.10292180362648728,
+        "hfen": 104.90453776141047,
+        "coverage": 1.0
+      },
+      "status": "ok",
       "id": "inr-qsm-iso",
       "slug": "inr-qsm",
-      "variant": "default"
+      "mode": "isolated",
+      "variant": "default",
+      "phantom": "sim",
+      "ci_run": "46190801084.1",
+      "ci_sha": "c1ae9ce04544c3ca0c368535266b2a6accb3f933",
+      "ci_env": {
+        "python": "3.12.16",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3",
+        "nibabel": "5.4.2",
+        "pillow": "12.3.0"
+      },
+      "scored_at": "2026-11-29T02:34:20Z",
+      "method_versions": {
+        "inr-qsm": {
+          "commit": "f258df90177de16092a0f3cd15983f9c63350096",
+          "date": "2026-11-25T13:50:11+10:00"
+        }
+      },
+      "resources_url": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/runs/sim/6f/inr-qsm-iso__resources.json",
+      "regions_url": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/runs/sim/6f/inr-qsm-iso__regions.json",
+      "volumes": {
+        "recon": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/runs/sim/6f/inr-qsm-iso__recon.nii.gz",
+        "error": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/runs/sim/6f/inr-qsm-iso__error.nii.gz",
+        "truth": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/truth/sim/chimap.nii.gz"
+      }
     },
     {
       "name": "MoDIP (PyTorch)",
@@ -360726,7 +360767,7 @@
       "artifact": "chimap",
       "kind": "chi",
       "image": null,
-      "runtime_s": 18647.58720612526,
+      "runtime_s": 18682.512970924377,
       "metrics": {
         "nrmse": 99.98008646572595,
         "nrmse_detrend": 409.1877308926082,
@@ -360751,8 +360792,8 @@
         "dipole": "inr-qsm"
       },
       "phantom": "sim",
-      "ci_run": "44654877699.1",
-      "ci_sha": "5cd2878032c4d4855a35f65f933d589e5b5c5532",
+      "ci_run": "46190801084.1",
+      "ci_sha": "c1ae9ce04544c3ca0c368535266b2a6accb3f933",
       "ci_env": {
         "python": "3.12.16",
         "numpy": "2.2.6",
@@ -360760,19 +360801,19 @@
         "nibabel": "5.4.2",
         "pillow": "12.3.0"
       },
-      "scored_at": "2026-11-20T19:50:03Z",
+      "scored_at": "2026-11-29T23:29:59Z",
       "method_versions": {
         "romeo-qsmrs": {
-          "commit": "6af5b498bc53911a9b1239fc1d17d00d25b17321",
-          "date": "2026-11-18T12:27:28+10:00"
+          "commit": "30204e45e2644407f90fe698d67375e8c56302ce",
+          "date": "2026-11-22T15:59:12+10:00"
         },
         "pdf-qsmrs": {
-          "commit": "6af5b498bc53911a9b1239fc1d17d00d25b17321",
-          "date": "2026-11-18T12:27:28+10:00"
+          "commit": "30204e45e2644407f90fe698d67375e8c56302ce",
+          "date": "2026-11-22T15:59:12+10:00"
         },
         "inr-qsm": {
-          "commit": "9ea082e6e71feaffe31b496da6f1c5113f69ed6a",
-          "date": "2026-11-11T22:52:39+10:00"
+          "commit": "f258df90177de16092a0f3cd15983f9c63350096",
+          "date": "2026-11-25T13:50:11+10:00"
         }
       },
       "resources_url": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/runs/sim/1d/romeo-qsmrs_pdf-qsmrs_inr-qsm-cmp__resources.json",
@@ -361008,6 +361049,181 @@
           "commit": "30204e45e2644407f90fe698d67375e8c56302ce",
           "date": "2026-11-22T15:59:12+10:00"
         }
+      }
+    },
+    {
+      "name": "pdf-qsmrs+inr-qsm",
+      "track": "sim",
+      "stage": "bfr+dipole",
+      "artifact": "chimap",
+      "kind": "chi",
+      "image": null,
+      "runtime_s": 18743.134392738342,
+      "metrics": {
+        "nrmse": 99.95815155462985,
+        "nrmse_detrend": 418.27796455379314,
+        "nrmse_tissue": 482.5478409244858,
+        "nrmse_blood": 1339.277541843034,
+        "nrmse_dgm": 245.6097812689355,
+        "dgm_linearity": 1.0142600862407583,
+        "calc_moment_dev": 47.19895314797759,
+        "calc_streak": 0.180706315104877,
+        "correlation": 0.23252264410282844,
+        "xsim": 0.07472975506938832,
+        "hfen": 105.21545137300086,
+        "coverage": 1.0
+      },
+      "status": "ok",
+      "id": "gt~pdf-qsmrs~inr-qsm-cmp",
+      "slug": "pdf-qsmrs+inr-qsm",
+      "mode": "composed",
+      "combo": {
+        "field_mapping": "gt",
+        "bfr": "pdf-qsmrs",
+        "dipole": "inr-qsm"
+      },
+      "phantom": "sim",
+      "ci_run": "46190801084.1",
+      "ci_sha": "c1ae9ce04544c3ca0c368535266b2a6accb3f933",
+      "ci_env": {
+        "python": "3.12.16",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3",
+        "nibabel": "5.4.2",
+        "pillow": "12.3.0"
+      },
+      "scored_at": "2026-11-29T13:03:04Z",
+      "method_versions": {
+        "pdf-qsmrs": {
+          "commit": "30204e45e2644407f90fe698d67375e8c56302ce",
+          "date": "2026-11-22T15:59:12+10:00"
+        },
+        "inr-qsm": {
+          "commit": "f258df90177de16092a0f3cd15983f9c63350096",
+          "date": "2026-11-25T13:50:11+10:00"
+        }
+      },
+      "resources_url": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/runs/sim/cb/gt_pdf-qsmrs_inr-qsm-cmp__resources.json",
+      "regions_url": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/runs/sim/cb/gt_pdf-qsmrs_inr-qsm-cmp__regions.json",
+      "volumes": {
+        "recon": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/runs/sim/cb/gt_pdf-qsmrs_inr-qsm-cmp__recon.nii.gz",
+        "error": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/runs/sim/cb/gt_pdf-qsmrs_inr-qsm-cmp__error.nii.gz",
+        "truth": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/truth/sim/chimap.nii.gz"
+      }
+    },
+    {
+      "name": "vsharp-qsmrs+inr-qsm",
+      "track": "sim",
+      "stage": "bfr+dipole",
+      "artifact": "chimap",
+      "kind": "chi",
+      "image": null,
+      "runtime_s": 18667.24513721466,
+      "metrics": {
+        "nrmse": 99.11063304561601,
+        "nrmse_detrend": 513.304553119129,
+        "nrmse_tissue": 682.6605827006804,
+        "nrmse_blood": 965.813969866928,
+        "nrmse_dgm": 294.0575385793943,
+        "dgm_linearity": 1.0448948470147095,
+        "calc_moment_dev": 45.724972385913134,
+        "calc_streak": 0.14272444985321733,
+        "correlation": 0.1912211705384026,
+        "xsim": 0.053495784555153636,
+        "hfen": 101.0557728535267,
+        "coverage": 0.9082951007044774
+      },
+      "status": "ok",
+      "id": "gt~vsharp-qsmrs~inr-qsm-cmp",
+      "slug": "vsharp-qsmrs+inr-qsm",
+      "mode": "composed",
+      "combo": {
+        "field_mapping": "gt",
+        "bfr": "vsharp-qsmrs",
+        "dipole": "inr-qsm"
+      },
+      "phantom": "sim",
+      "ci_run": "46190801084.1",
+      "ci_sha": "c1ae9ce04544c3ca0c368535266b2a6accb3f933",
+      "ci_env": {
+        "python": "3.12.16",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3",
+        "nibabel": "5.4.2",
+        "pillow": "12.3.0"
+      },
+      "scored_at": "2026-11-29T18:16:20Z",
+      "method_versions": {
+        "vsharp-qsmrs": {
+          "commit": "30204e45e2644407f90fe698d67375e8c56302ce",
+          "date": "2026-11-22T15:59:12+10:00"
+        },
+        "inr-qsm": {
+          "commit": "f258df90177de16092a0f3cd15983f9c63350096",
+          "date": "2026-11-25T13:50:11+10:00"
+        }
+      },
+      "resources_url": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/runs/sim/6c/gt_vsharp-qsmrs_inr-qsm-cmp__resources.json",
+      "regions_url": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/runs/sim/6c/gt_vsharp-qsmrs_inr-qsm-cmp__regions.json",
+      "volumes": {
+        "recon": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/runs/sim/6c/gt_vsharp-qsmrs_inr-qsm-cmp__recon.nii.gz",
+        "error": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/runs/sim/6c/gt_vsharp-qsmrs_inr-qsm-cmp__error.nii.gz",
+        "truth": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/truth/sim/chimap.nii.gz"
+      }
+    },
+    {
+      "name": "INR-QSM (PyTorch)",
+      "track": "sim",
+      "stage": "dipole",
+      "artifact": "chimap",
+      "kind": "chi",
+      "image": null,
+      "runtime_s": 18706.622682332993,
+      "metrics": {
+        "nrmse": 118.6765898122367,
+        "nrmse_detrend": 509.48678809910575,
+        "nrmse_tissue": 556.0531713829145,
+        "nrmse_blood": 4113.224736443457,
+        "nrmse_dgm": 374.8675543152778,
+        "dgm_linearity": 1.2287480896800718,
+        "calc_moment_dev": 45.32388289272785,
+        "calc_streak": 0.2075429788873756,
+        "correlation": 0.19260109566723488,
+        "xsim": 0.1446337119146867,
+        "hfen": 122.90917764946418,
+        "coverage": 1.0
+      },
+      "status": "ok",
+      "id": "inr-qsm-iso-tuned",
+      "slug": "inr-qsm",
+      "mode": "isolated",
+      "variant": "tuned",
+      "params": {
+        "TV_weight": "0.01"
+      },
+      "phantom": "sim",
+      "ci_run": "46190801084.1",
+      "ci_sha": "c1ae9ce04544c3ca0c368535266b2a6accb3f933",
+      "ci_env": {
+        "python": "3.12.16",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3",
+        "nibabel": "5.4.2",
+        "pillow": "12.3.0"
+      },
+      "scored_at": "2026-11-29T07:48:19Z",
+      "method_versions": {
+        "inr-qsm": {
+          "commit": "f258df90177de16092a0f3cd15983f9c63350096",
+          "date": "2026-11-25T13:50:11+10:00"
+        }
+      },
+      "resources_url": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/runs/sim/78/inr-qsm-iso-tuned__resources.json",
+      "regions_url": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/runs/sim/78/inr-qsm-iso-tuned__regions.json",
+      "volumes": {
+        "recon": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/runs/sim/78/inr-qsm-iso-tuned__recon.nii.gz",
+        "error": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/runs/sim/78/inr-qsm-iso-tuned__error.nii.gz",
+        "truth": "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolve/main/truth/sim/chimap.nii.gz"
       }
     }
   ]
