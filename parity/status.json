@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated": "2026-11-23",
+ "generated": "2026-11-30",
  "default_track": "released",
  "badges": "https://qsmxt.github.io/QSM-CI/parity/badges/",
  "tracks": {
@@ -3728,15 +3728,69 @@
     }
    ],
    "stale": [
+    "qsmart",
+    "ilsqr",
+    "vsharp",
+    "iharperella",
+    "star",
+    "medi",
     "toolbox-pipeline-medi-cornell",
     "toolbox-pipeline-chisep-ilsqr",
     "toolbox-pipeline-chisep-medi",
     "toolbox-pipeline-decompose",
+    "toolbox-pipeline-qsmart",
+    "toolbox-pipeline-sti",
+    "toolbox-pipeline-ukb",
+    "fit-ppm-complex",
+    "amp-pe",
+    "decompose",
+    "chisep-ilsqr",
+    "chisep-medi",
+    "wavesep",
+    "tkd",
+    "tsvd",
+    "tikhonov",
+    "tv",
+    "nltv",
+    "rts",
+    "ismv",
+    "sharp",
+    "sharp-qsmjl",
+    "vsharp-qsmjl",
     "laplacian",
     "romeo",
+    "tgv",
+    "xqsm",
+    "qsmnet",
+    "qsmnet-plus",
+    "lpcnn",
+    "qsmgan",
     "modl-qsm",
+    "ir2qsm",
+    "autoqsm",
+    "nextqsm",
+    "bfrnet",
+    "chisepnet",
+    "qsmnetme",
+    "susep-net",
+    "hd-bet",
+    "mindgrab",
     "r2primenet",
-    "whqsm"
+    "iqsm",
+    "iqsm-plus",
+    "iqfm",
+    "lsqr",
+    "heidi",
+    "ndi",
+    "fansi-nltv",
+    "fansi-nltgv",
+    "l1qsm",
+    "whqsm",
+    "hdqsm",
+    "resharp",
+    "pdf",
+    "lbv",
+    "tfi"
    ],
    "pairs": [
     {
@@ -3745,7 +3799,7 @@
      "reference": "qsmart-matlab",
      "candidate": "qsmart-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-qsmart",
      "datasets": [
       {
@@ -3767,8 +3821,11 @@
         "correlation": 0.9999696244125956,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSM.rs main changed `src/bgremove/sdf.rs`, `src/pipeline/qsmart.rs`, `src/utils/qsmart.rs`, `src/utils/vasculature.rs` since the checked dff62e2 (7 commits)",
+        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/stages/qsmart.rs`, `src/commands/qsmart.rs` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -3789,14 +3846,18 @@
         "correlation": 0.9999926452872225,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSM.rs main changed `src/bgremove/sdf.rs`, `src/pipeline/qsmart.rs`, `src/utils/qsmart.rs`, `src/utils/vasculature.rs` since the checked dff62e2 (7 commits)",
+        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/stages/qsmart.rs`, `src/commands/qsmart.rs` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=qsmart -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.78 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -3805,7 +3866,7 @@
      "reference": "ilsqr-sti",
      "candidate": "ilsqr-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-ilsqr",
      "datasets": [
       {
@@ -3827,8 +3888,10 @@
         "correlation": 0.9999999665074693,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -3849,14 +3912,17 @@
         "correlation": 0.9999999999993617,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=ilsqr -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.026 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -3865,7 +3931,7 @@
      "reference": "vsharp-sti",
      "candidate": "vsharp-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-vsharp",
      "datasets": [
       {
@@ -3887,8 +3953,10 @@
         "correlation": 0.9999999999975201,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -3909,14 +3977,17 @@
         "correlation": 0.9999999999598636,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=vsharp -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -3925,7 +3996,7 @@
      "reference": "iharperella-sti",
      "candidate": "iharperella-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-iharperella",
      "datasets": [
       {
@@ -3947,14 +4018,17 @@
         "correlation": 0.9999999999999747,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=iharperella -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -3963,7 +4037,7 @@
      "reference": "star-sti",
      "candidate": "star-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-star",
      "datasets": [
       {
@@ -3985,8 +4059,10 @@
         "correlation": 0.99999999999155,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -4007,14 +4083,17 @@
         "correlation": 0.9999999999999349,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=star -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.0023 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -4023,7 +4102,7 @@
      "reference": "medi-cornell",
      "candidate": "medi-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-medi",
      "datasets": [
       {
@@ -4045,8 +4124,11 @@
         "correlation": 0.9999999783471225,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSM.rs main changed `src/utils/multi_echo.rs` since the checked dff62e2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -4067,14 +4149,18 @@
         "correlation": 0.9999999572139011,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSM.rs main changed `src/utils/multi_echo.rs` since the checked dff62e2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=medi -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.029 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -4183,7 +4269,7 @@
      "reference": "toolbox-pipeline-qsmart",
      "candidate": "toolbox-pipeline-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-toolbox-pipeline-qsmart",
      "datasets": [
       {
@@ -4205,14 +4291,18 @@
         "correlation": 0.9963327369293428,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSM.rs main changed `src/pipeline/field_mapping.rs`, `src/pipeline/qsmart.rs`, `src/pipeline/reference_pipelines.rs`, `src/utils/qsmart.rs` since the checked dff62e2 (7 commits)",
+        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bids/naming.rs`, `crates/qsmxt-engine/src/bridge/stages.rs`, `crates/qsmxt-engine/src/config/field_mapping.rs` \u2026 since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=toolbox-pipeline-qsmart -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "8.6 % \u00b7 20 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 20 Nov",
+      "color": "orange"
      }
     },
     {
@@ -4221,7 +4311,7 @@
      "reference": "toolbox-pipeline-sti",
      "candidate": "toolbox-pipeline-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-toolbox-pipeline-sti",
      "datasets": [
       {
@@ -4243,14 +4333,18 @@
         "correlation": 0.9999955590620927,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSM.rs main changed `src/pipeline/field_mapping.rs`, `src/pipeline/qsmart.rs`, `src/pipeline/reference_pipelines.rs` since the checked dff62e2 (7 commits)",
+        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bids/naming.rs`, `crates/qsmxt-engine/src/bridge/stages.rs`, `crates/qsmxt-engine/src/config/field_mapping.rs` \u2026 since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=toolbox-pipeline-sti -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.3 % \u00b7 20 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 20 Nov",
+      "color": "orange"
      }
     },
     {
@@ -4259,7 +4353,7 @@
      "reference": "toolbox-pipeline-ukb",
      "candidate": "toolbox-pipeline-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-toolbox-pipeline-ukb",
      "datasets": [
       {
@@ -4281,14 +4375,18 @@
         "correlation": 0.9999999999965885,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSM.rs main changed `src/pipeline/field_mapping.rs`, `src/pipeline/qsmart.rs`, `src/pipeline/reference_pipelines.rs` since the checked dff62e2 (7 commits)",
+        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bids/naming.rs`, `crates/qsmxt-engine/src/bridge/stages.rs`, `crates/qsmxt-engine/src/config/field_mapping.rs` \u2026 since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=toolbox-pipeline-ukb -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.0027 % \u00b7 20 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 20 Nov",
+      "color": "orange"
      }
     },
     {
@@ -4297,7 +4395,7 @@
      "reference": "fit-ppm-complex-cornell",
      "candidate": "fit-ppm-complex-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-fit-ppm-complex",
      "datasets": [
       {
@@ -4319,8 +4417,11 @@
         "correlation": 1.0,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSM.rs main changed `src/pipeline/field_mapping.rs`, `src/utils/multi_echo.rs` since the checked dff62e2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -4341,14 +4442,18 @@
         "correlation": 1.0,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSM.rs main changed `src/pipeline/field_mapping.rs`, `src/utils/multi_echo.rs` since the checked dff62e2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=fit-ppm-complex -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "identical \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -4357,7 +4462,7 @@
      "reference": "amp-pe",
      "candidate": "amp-pe-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-amp-pe",
      "datasets": [
       {
@@ -4379,14 +4484,17 @@
         "correlation": 0.9999886378501645,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=amp-pe -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.48 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -4395,7 +4503,7 @@
      "reference": "decompose-qsm",
      "candidate": "decompose-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-decompose",
      "datasets": [
       {
@@ -4417,14 +4525,17 @@
         "correlation": 0.9983165707505546,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=decompose -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "4.9 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -4433,7 +4544,7 @@
      "reference": "chisep-ilsqr",
      "candidate": "chisep-ilsqr-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-chisep-ilsqr",
      "datasets": [
       {
@@ -4455,14 +4566,17 @@
         "correlation": 0.9999999999999998,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=chisep-ilsqr -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -4471,7 +4585,7 @@
      "reference": "chisep-medi",
      "candidate": "chisep-medi-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-chisep-medi",
      "datasets": [
       {
@@ -4493,14 +4607,18 @@
         "correlation": 0.9999871885924638,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSM.rs main changed `src/utils/multi_echo.rs` since the checked dff62e2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=chisep-medi -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.58 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -4509,7 +4627,7 @@
      "reference": "wavesep",
      "candidate": "wavesep-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-wavesep",
      "datasets": [
       {
@@ -4531,14 +4649,17 @@
         "correlation": 0.9999999999999988,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=wavesep -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -4547,7 +4668,7 @@
      "reference": "tkd-qsmjl",
      "candidate": "tkd-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-tkd",
      "datasets": [
       {
@@ -4569,8 +4690,10 @@
         "correlation": 0.9999999999999998,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -4591,14 +4714,17 @@
         "correlation": 1.0,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=tkd -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "identical \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -4607,7 +4733,7 @@
      "reference": "tsvd-qsmjl",
      "candidate": "tsvd-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-tsvd",
      "datasets": [
       {
@@ -4629,8 +4755,10 @@
         "correlation": 0.9999999999999999,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -4651,14 +4779,17 @@
         "correlation": 1.0,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=tsvd -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "identical \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -4667,7 +4798,7 @@
      "reference": "tikhonov-qsmjl",
      "candidate": "tikhonov-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-tikhonov",
      "datasets": [
       {
@@ -4689,8 +4820,10 @@
         "correlation": 1.0,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -4711,14 +4844,17 @@
         "correlation": 0.9999999999999999,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=tikhonov -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "identical \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -4727,7 +4863,7 @@
      "reference": "tv-qsmjl",
      "candidate": "tv-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-tv",
      "datasets": [
       {
@@ -4749,8 +4885,10 @@
         "correlation": 1.0,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -4771,14 +4909,17 @@
         "correlation": 0.9999999999999999,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=tv -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -4787,7 +4928,7 @@
      "reference": "nltv-qsmjl",
      "candidate": "nltv-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-nltv",
      "datasets": [
       {
@@ -4809,8 +4950,10 @@
         "correlation": 1.0,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -4831,14 +4974,17 @@
         "correlation": 1.0,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=nltv -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -4847,7 +4993,7 @@
      "reference": "rts-qsmjl",
      "candidate": "rts-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-rts",
      "datasets": [
       {
@@ -4869,8 +5015,10 @@
         "correlation": 1.0,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -4891,14 +5039,17 @@
         "correlation": 0.9999999999999998,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=rts -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -4907,7 +5058,7 @@
      "reference": "ismv-qsmjl",
      "candidate": "ismv-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-ismv",
      "datasets": [
       {
@@ -4929,8 +5080,10 @@
         "correlation": 0.9999999999999997,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -4951,14 +5104,17 @@
         "correlation": 0.9999999999999999,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=ismv -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -4967,7 +5123,7 @@
      "reference": "sharp-sepia",
      "candidate": "sharp-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-sharp",
      "datasets": [
       {
@@ -4989,8 +5145,10 @@
         "correlation": 0.9999999999999997,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -5011,14 +5169,17 @@
         "correlation": 1.0,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=sharp -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -5027,7 +5188,7 @@
      "reference": "sharp-qsmjl",
      "candidate": "sharp-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-sharp-qsmjl",
      "datasets": [
       {
@@ -5049,8 +5210,10 @@
         "correlation": 0.9999999999999999,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -5071,14 +5234,17 @@
         "correlation": 0.9999999999999999,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=sharp-qsmjl -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -5087,7 +5253,7 @@
      "reference": "vsharp-qsmjl",
      "candidate": "vsharp-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-vsharp-qsmjl",
      "datasets": [
       {
@@ -5109,8 +5275,10 @@
         "correlation": 0.9999999999999999,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -5131,14 +5299,17 @@
         "correlation": 1.0,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=vsharp-qsmjl -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -5171,7 +5342,9 @@
        },
        "stale": true,
        "reasons": [
-        "the pair's settings or limits for this dataset changed since"
+        "QSM.rs main changed `src/pipeline/field_mapping.rs`, `src/utils/multi_echo.rs` since the checked dff62e2 (7 commits)",
+        "the pair's settings or limits for this dataset changed since",
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
        ]
       },
       {
@@ -5195,7 +5368,9 @@
        },
        "stale": true,
        "reasons": [
-        "the pair's settings or limits for this dataset changed since"
+        "QSM.rs main changed `src/pipeline/field_mapping.rs`, `src/utils/multi_echo.rs` since the checked dff62e2 (7 commits)",
+        "the pair's settings or limits for this dataset changed since",
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
        ]
       }
      ],
@@ -5236,7 +5411,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSM.rs main changed `src/region_grow.rs`, `src/unwrap/romeo.rs` since the checked dff62e2 (3 commits)"
+        "QSM.rs main changed `src/pipeline/field_mapping.rs`, `src/region_grow.rs`, `src/unwrap/romeo.rs`, `src/utils/multi_echo.rs` since the checked dff62e2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
        ]
       },
       {
@@ -5260,7 +5436,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSM.rs main changed `src/region_grow.rs`, `src/unwrap/romeo.rs` since the checked dff62e2 (3 commits)"
+        "QSM.rs main changed `src/pipeline/field_mapping.rs`, `src/region_grow.rs`, `src/unwrap/romeo.rs`, `src/utils/multi_echo.rs` since the checked dff62e2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
        ]
       }
      ],
@@ -5277,7 +5454,7 @@
      "reference": "tgv-tgvjl",
      "candidate": "tgv-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-tgv",
      "datasets": [
       {
@@ -5299,8 +5476,10 @@
         "correlation": 0.9999999999767,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -5321,14 +5500,17 @@
         "correlation": 0.9999999999943355,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=tgv -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -5337,7 +5519,7 @@
      "reference": "xqsm",
      "candidate": "xqsm-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-xqsm",
      "datasets": [
       {
@@ -5359,8 +5541,10 @@
         "correlation": 0.9999999998338008,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -5381,14 +5565,17 @@
         "correlation": 0.9999999999635204,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=xqsm -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.0018 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -5397,7 +5584,7 @@
      "reference": "qsmnet",
      "candidate": "qsmnet-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-qsmnet",
      "datasets": [
       {
@@ -5419,14 +5606,17 @@
         "correlation": 0.9999999999990985,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=qsmnet -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -5435,7 +5625,7 @@
      "reference": "qsmnet-plus",
      "candidate": "qsmnet-plus-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-qsmnet-plus",
      "datasets": [
       {
@@ -5457,14 +5647,17 @@
         "correlation": 0.9999999999978155,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=qsmnet-plus -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -5473,7 +5666,7 @@
      "reference": "lpcnn",
      "candidate": "lpcnn-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-lpcnn",
      "datasets": [
       {
@@ -5495,8 +5688,10 @@
         "correlation": 0.9999999957744757,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -5517,14 +5712,17 @@
         "correlation": 0.9999999999999358,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=lpcnn -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.0092 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -5533,7 +5731,7 @@
      "reference": "qsmgan",
      "candidate": "qsmgan-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-qsmgan",
      "datasets": [
       {
@@ -5555,8 +5753,10 @@
         "correlation": 0.9999999999993688,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -5577,14 +5777,17 @@
         "correlation": 0.9999999988426491,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=qsmgan -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.0048 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -5618,7 +5821,8 @@
        },
        "stale": true,
        "reasons": [
-        "the last check ended without a result"
+        "the last check ended without a result",
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
        ]
       },
       {
@@ -5640,8 +5844,10 @@
         "correlation": 0.9999999901009912,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
      "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=modl-qsm -f dataset=configured -f qsmrs_ref=main",
@@ -5657,7 +5863,7 @@
      "reference": "ir2qsm",
      "candidate": "ir2qsm-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-ir2qsm",
      "datasets": [
       {
@@ -5679,8 +5885,10 @@
         "correlation": 0.9999999998841406,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -5701,14 +5909,17 @@
         "correlation": 0.9999999999872183,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=ir2qsm -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.0015 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -5717,7 +5928,7 @@
      "reference": "autoqsm",
      "candidate": "autoqsm-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-autoqsm",
      "datasets": [
       {
@@ -5739,8 +5950,10 @@
         "correlation": 0.9999999999993889,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -5761,14 +5974,17 @@
         "correlation": 0.9999999999989571,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=autoqsm -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -5777,7 +5993,7 @@
      "reference": "nextqsm",
      "candidate": "nextqsm-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-nextqsm",
      "datasets": [
       {
@@ -5799,8 +6015,10 @@
         "correlation": 0.999999480555008,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -5821,14 +6039,17 @@
         "correlation": 0.999999985361241,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=nextqsm -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.1 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -5837,7 +6058,7 @@
      "reference": "bfrnet",
      "candidate": "bfrnet-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-bfrnet",
      "datasets": [
       {
@@ -5859,8 +6080,10 @@
         "correlation": 0.9999999999987849,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -5881,14 +6104,17 @@
         "correlation": 0.9999999999976507,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=bfrnet -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -5897,7 +6123,7 @@
      "reference": "chisepnet",
      "candidate": "chisepnet-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-chisepnet",
      "datasets": [
       {
@@ -5919,14 +6145,17 @@
         "correlation": 0.999999999999795,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=chisepnet -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -5935,7 +6164,7 @@
      "reference": "qsmnetme",
      "candidate": "qsmnetme-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-qsmnetme",
      "datasets": [
       {
@@ -5957,8 +6186,10 @@
         "correlation": 0.999999999999508,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -5979,14 +6210,17 @@
         "correlation": 0.9999999999998206,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=qsmnetme -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -5995,7 +6229,7 @@
      "reference": "susep-net",
      "candidate": "susep-net-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-susep-net",
      "datasets": [
       {
@@ -6017,14 +6251,17 @@
         "correlation": 0.9999999999999373,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=susep-net -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -6033,7 +6270,7 @@
      "reference": "hd-bet-qsmci",
      "candidate": "hd-bet-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-hd-bet",
      "datasets": [
       {
@@ -6055,14 +6292,17 @@
         "correlation": null,
         "dice": 1.0
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock`, `src/commands/mask.rs` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=hd-bet -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "pass \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -6071,7 +6311,7 @@
      "reference": "mindgrab",
      "candidate": "mindgrab-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-mindgrab",
      "datasets": [
       {
@@ -6093,14 +6333,17 @@
         "correlation": null,
         "dice": 1.0
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock`, `src/commands/mask.rs` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=mindgrab -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "pass \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -6142,8 +6385,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSM.rs main changed `src/models/memory_calibration.rs`, `src/models/mod.rs`, `src/models/registry.rs`, `src/utils/r2star.rs` since the checked 8a655f4 (53 commits)",
-        "QSMxT main changed `Cargo.lock` since the checked dc94cf4 (100 commits)"
+        "QSM.rs main changed `src/models/memory_calibration.rs`, `src/models/mod.rs`, `src/models/registry.rs`, `src/utils/r2star.rs` since the checked 8a655f4 (57 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked dc94cf4 (106 commits)"
        ]
       },
       {
@@ -6176,8 +6419,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSM.rs main changed `src/models/memory_calibration.rs`, `src/models/mod.rs`, `src/models/registry.rs`, `src/utils/r2star.rs` since the checked 8a655f4 (53 commits)",
-        "QSMxT main changed `Cargo.lock` since the checked dc94cf4 (100 commits)"
+        "QSM.rs main changed `src/models/memory_calibration.rs`, `src/models/mod.rs`, `src/models/registry.rs`, `src/utils/r2star.rs` since the checked 8a655f4 (57 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked dc94cf4 (106 commits)"
        ]
       }
      ],
@@ -6194,7 +6437,7 @@
      "reference": "iqsm",
      "candidate": "iqsm-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-iqsm",
      "datasets": [
       {
@@ -6216,8 +6459,10 @@
         "correlation": 0.9999999999980329,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -6238,14 +6483,17 @@
         "correlation": 0.9999999999962856,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=iqsm -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -6254,7 +6502,7 @@
      "reference": "iqsm-plus",
      "candidate": "iqsm-plus-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-iqsm-plus",
      "datasets": [
       {
@@ -6276,8 +6524,10 @@
         "correlation": 0.9999999999993286,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -6298,14 +6548,17 @@
         "correlation": 0.9999999999985338,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=iqsm-plus -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -6314,7 +6567,7 @@
      "reference": "iqfm",
      "candidate": "iqfm-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-iqfm",
      "datasets": [
       {
@@ -6336,8 +6589,10 @@
         "correlation": 0.9999999999991782,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -6358,14 +6613,17 @@
         "correlation": 0.9999999999985187,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=iqfm -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -6374,7 +6632,7 @@
      "reference": "lsqr",
      "candidate": "lsqr-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-lsqr",
      "datasets": [
       {
@@ -6396,8 +6654,10 @@
         "correlation": 0.9999999999906588,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -6418,14 +6678,17 @@
         "correlation": 0.9999999999922717,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=lsqr -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -6434,7 +6697,7 @@
      "reference": "heidi",
      "candidate": "heidi-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-heidi",
      "datasets": [
       {
@@ -6456,8 +6719,10 @@
         "correlation": 0.9999999999787772,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -6478,14 +6743,17 @@
         "correlation": 0.9999986839814478,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=heidi -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.16 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -6494,7 +6762,7 @@
      "reference": "ndi",
      "candidate": "ndi-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-ndi",
      "datasets": [
       {
@@ -6516,8 +6784,10 @@
         "correlation": 0.9999999999995465,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -6538,14 +6808,17 @@
         "correlation": 0.9999999999393129,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=ndi -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.0011 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -6554,7 +6827,7 @@
      "reference": "fansi-nltv",
      "candidate": "fansi-nltv-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-fansi-nltv",
      "datasets": [
       {
@@ -6576,8 +6849,10 @@
         "correlation": 0.9999999995424981,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -6598,14 +6873,17 @@
         "correlation": 0.9999999976383592,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=fansi-nltv -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.0069 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -6614,7 +6892,7 @@
      "reference": "fansi-nltgv",
      "candidate": "fansi-nltgv-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-fansi-nltgv",
      "datasets": [
       {
@@ -6636,8 +6914,10 @@
         "correlation": 0.9999999995312708,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -6658,14 +6938,17 @@
         "correlation": 0.9999999980004434,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=fansi-nltgv -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.0063 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -6674,7 +6957,7 @@
      "reference": "l1qsm",
      "candidate": "l1qsm-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-l1qsm",
      "datasets": [
       {
@@ -6696,8 +6979,10 @@
         "correlation": 0.9999999995513463,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -6718,14 +7003,17 @@
         "correlation": 0.9999999997608162,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=l1qsm -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.003 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -6758,7 +7046,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSM.rs main changed `src/inversion/whqsm.rs` since the checked dff62e2 (3 commits)"
+        "QSM.rs main changed `src/inversion/whqsm.rs` since the checked dff62e2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
        ]
       },
       {
@@ -6782,7 +7071,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSM.rs main changed `src/inversion/whqsm.rs` since the checked dff62e2 (3 commits)"
+        "QSM.rs main changed `src/inversion/whqsm.rs` since the checked dff62e2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
        ]
       }
      ],
@@ -6799,7 +7089,7 @@
      "reference": "hdqsm",
      "candidate": "hdqsm-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-hdqsm",
      "datasets": [
       {
@@ -6821,8 +7111,10 @@
         "correlation": 0.9999999999883079,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -6843,14 +7135,17 @@
         "correlation": 0.999999999939119,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=hdqsm -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.0015 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -6859,7 +7154,7 @@
      "reference": "resharp",
      "candidate": "resharp-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-resharp",
      "datasets": [
       {
@@ -6881,8 +7176,10 @@
         "correlation": 0.9999999999999999,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -6903,14 +7200,17 @@
         "correlation": 0.9999999999999993,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=resharp -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "< 0.001 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -6919,7 +7219,7 @@
      "reference": "pdf-cornell",
      "candidate": "pdf-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-pdf",
      "datasets": [
       {
@@ -6941,8 +7241,11 @@
         "correlation": 0.9999999999999807,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSM.rs main changed `src/utils/multi_echo.rs` since the checked dff62e2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -6963,14 +7266,18 @@
         "correlation": 0.9999999893253685,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSM.rs main changed `src/utils/multi_echo.rs` since the checked dff62e2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=pdf -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.015 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -6979,7 +7286,7 @@
      "reference": "lbv-cornell",
      "candidate": "lbv-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-lbv",
      "datasets": [
       {
@@ -7001,8 +7308,10 @@
         "correlation": 0.9999999999614404,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -7023,14 +7332,17 @@
         "correlation": 0.9999999999790135,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=lbv -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "0.0018 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
@@ -7039,7 +7351,7 @@
      "reference": "tfi-cornell",
      "candidate": "tfi-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-tfi",
      "datasets": [
       {
@@ -7061,8 +7373,11 @@
         "correlation": 0.9999221270069115,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSM.rs main changed `src/utils/multi_echo.rs` since the checked dff62e2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       },
       {
        "dataset": "sim",
@@ -7083,14 +7398,18 @@
         "correlation": 0.999366334761111,
         "dice": null
        },
-       "stale": false,
-       "reasons": []
+       "stale": true,
+       "reasons": [
+        "QSM.rs main changed `src/utils/multi_echo.rs` since the checked dff62e2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 7473f09 (8 commits)"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=tfi -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "current",
-      "message": "3.6 % \u00b7 21 Nov",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 21 Nov",
+      "color": "orange"
      }
     },
     {
