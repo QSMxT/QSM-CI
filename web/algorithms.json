@@ -4496,6 +4496,11 @@
           "description": "second-order weight, rad at the echo time (TGV.jl regularization 2 = 0.002)"
         },
         {
+          "name": "te",
+          "default": "first echo",
+          "description": "echo time \u03b1 act at: seconds (as tgv-tgvjl's te) or first / last / spacing / sum (qsmxt v12.3: 0.005)"
+        },
+        {
           "name": "reference_divergence",
           "default": false,
           "description": "TGV.jl's divergence in the w update instead of the exact adjoint (anisotropic voxels only)"
@@ -6328,6 +6333,11 @@
           "name": "alpha0",
           "default": 0.00636,
           "description": "second-order weight, rad at the echo time (TGV.jl regularization 2 = 0.002)"
+        },
+        {
+          "name": "te",
+          "default": "first echo",
+          "description": "echo time \u03b1 act at: seconds (as tgv-tgvjl's te) or first / last / spacing / sum (qsmxt v12.3: 0.005)"
         },
         {
           "name": "reference_divergence",
