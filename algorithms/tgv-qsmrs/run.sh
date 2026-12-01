@@ -8,11 +8,12 @@ B0=$(jq -r '.B0_dir | join(" ")' "$IN/params.json")
 # ppm. Since qsmxt v11 its α are in TGV.jl's rad units at the echo time (--te, default the first)
 # and the field strength, which is why the field strength and echo times are passed below.
 #
-# REGULARIZATION DEFAULT: QSMxT's own (QSM.rs TgvParams::default), and no α is passed unless
-# overridden. From QSMxT v12.1 (astewartau/QSM.rs#478) that is α0 0.00636, α1 0.00212 (ratio 3 at
-# 1.5x the strength of TGV.jl's regularization 2, from our challenge-data evaluation); qsmxt v11 and
-# v12.0 have TGV.jl's regularization 2 (α0 0.002, α1 0.003). The tgv parity pair passes α0/α1 to
-# both sides explicitly (parity/thresholds.yml).
+# REGULARIZATION DEFAULT: QSMxT's own (QSM.rs TgvParams::default), and no α or TE is passed unless
+# overridden. From QSMxT v12.3 (astewartau/QSM.rs#499) α0 0.003, α1 0.001 act at a fixed 5 ms
+# reference echo time (the field is converted to phase at 5 ms, whatever the scan's TEs); QSMxT v12.1
+# and v12.2 have α0 0.00636, α1 0.00212 at the first echo time; v11 and v12.0 TGV.jl's
+# regularization 2 (α0 0.002, α1 0.003) at the first echo time. The tgv parity pair passes α0/α1 and
+# the echo time to both sides explicitly (parity/thresholds.yml).
 
 # Parameter overrides (qsm-ci run --set NAME=VALUE) arrive as /input/config.json.
 SET=""
@@ -21,6 +22,13 @@ if [ -f "$CFG" ]; then
   V=$(jq -r '.iterations // empty' "$CFG"); [ -n "$V" ] && SET="$SET --iterations $V"
   V=$(jq -r '.alpha1 // empty' "$CFG"); [ -n "$V" ] && SET="$SET --alpha1 $V"
   V=$(jq -r '.alpha0 // empty' "$CFG"); [ -n "$V" ] && SET="$SET --alpha0 $V"
+  # The echo time α act at: seconds, as tgv-tgvjl's `te` (qsmxt takes ms), or a qsmxt choice
+  # (first, last, spacing, sum).
+  V=$(jq -r '.te // empty' "$CFG")
+  if [ -n "$V" ]; then
+    if [[ "$V" =~ ^[0-9.eE+-]+$ ]]; then V=$(jq -n "$V * 1000"); fi
+    SET="$SET --te $V"
+  fi
   # TGV.jl's divergence and mask erosion, for the tgv-tgvjl parity pair (qsmxt after v10.0.0,
   # QSMxT/QSMxT#460; an older qsmxt refuses the flag rather than ignoring it).
   V=$(jq -r 'if has("reference_divergence") then .reference_divergence | tostring else empty end' "$CFG")

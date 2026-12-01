@@ -63,7 +63,9 @@ def matched_settings(slug: str) -> list[str]:
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if len(cells) >= 4 and cells[0].startswith("`") and cells[2]:
             name, v = cells[0].strip("`"), cells[2].split(" ")[0]
-            if name not in ("alpha0", "alpha1"):        # TGV's α depend on TE/B0: tgv_alpha()
+            # TGV's α depend on TE/B0: tgv_alpha(); its matched TE goes with the pair's α
+            # (parity/thresholds.yml), not with this first look at the port's defaults.
+            if name not in ("alpha0", "alpha1", "te"):
                 out.append(f"{name}={v}")
     return out
 

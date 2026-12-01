@@ -31,18 +31,22 @@ parameters:
   - name: iterations
     default: "max(1000, 3200/prod(voxel_size)^0.42)/step_size^0.6"
     description: iterations (TGV.jl's voxel-size formula by default)
-  # α are in TGV.jl's rad units at the scan's echo time (--te, default the first) and field strength
-  # (qsmxt v11). Defaults from QSMxT v12.1 (astewartau/QSM.rs#478, QSMxT decision 172): α0 0.00636,
-  # α1 0.00212, ratio 3 at 1.5x the strength of TGV.jl's regularization 2 (0.002 / 0.003), from our
-  # evaluation on the 2016 and 2019 challenge data; the pinned v12.2.0 image has them (v11 and
-  # v12.0 had TGV.jl's 0.002 / 0.003). v10's α were in ppm, so its tuned values do not carry over
-  # (see tuning below).
+  # α are in TGV.jl's rad units at the echo time `te` gives and the field strength (qsmxt v11), so
+  # their strength on χ scales with α/TE. The defaults are the pinned image's: v12.2.0 has α0
+  # 0.00636, α1 0.00212 at the first echo time (astewartau/QSM.rs#478; v11 and v12.0 had TGV.jl's
+  # 0.002 / 0.003 there). From QSMxT v12.3 (astewartau/QSM.rs#499) they are α0 0.003, α1 0.001 at a
+  # fixed 5 ms reference echo time, from our evaluation on the Challenge 2.0 simulations; the
+  # defaults below change when the image is repinned. v10's α were in ppm, so its tuned values do
+  # not carry over (see tuning below).
   - name: alpha1
     default: 0.00212
     description: first-order (gradient) weight, rad at the echo time (TGV.jl regularization 2 = 0.003)
   - name: alpha0
     default: 0.00636
     description: second-order weight, rad at the echo time (TGV.jl regularization 2 = 0.002)
+  - name: te
+    default: first echo
+    description: "echo time α act at: seconds (as tgv-tgvjl's te) or first / last / spacing / sum (qsmxt v12.3: 0.005)"
   # Parity switches (qsmxt invert tgv after v10.0.0): reproduce QuantitativeSusceptibilityMappingTGV.jl
   # where QSM.rs's default differs. Not tuning parameters.
   - name: reference_divergence
