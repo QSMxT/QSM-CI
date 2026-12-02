@@ -4,124 +4,124 @@ Generated 2026-12-02 by `scripts/parity.py status` from `parity/results.json` an
 
 ## Released: QSMxT v12.3.1
 
-Tested: QSMxT **v12.3.1** (the binary the release ships) with the QSM.rs it pins (not recorded yet: no run against it).
+Tested: QSMxT **v12.3.1** (the binary the release ships) with QSM.rs `e508455`.
 
 The latest QSMxT release against each verified original. A release does not change, so it is rerun only for a new release, or when a pair's reference image or settings change. A failure here is that release's result; **not in** means the release has no such command or option yet.
 
 | Pair | Original → port | Dataset | Last check | QSM.rs | Result | NRMSE | Status |
 |---|---|---|---|---|---|---|---|
-| `qsmart` | `qsmart-matlab` → `qsmart-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `ilsqr` | `ilsqr-sti` → `ilsqr-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `vsharp` | `vsharp-sti` → `vsharp-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `iharperella` | `iharperella-sti` → `iharperella-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `star` | `star-sti` → `star-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `medi` | `medi-cornell` → `medi-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `toolbox-pipeline-medi-cornell` | `toolbox-pipeline-medi-cornell` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `toolbox-pipeline-chisep-ilsqr` | `toolbox-pipeline-chisep` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `toolbox-pipeline-chisep-medi` | `toolbox-pipeline-chisep` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `toolbox-pipeline-decompose` | `toolbox-pipeline-decompose-qsmci` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `toolbox-pipeline-qsmart` | `toolbox-pipeline-qsmart` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `toolbox-pipeline-sti` | `toolbox-pipeline-sti` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `toolbox-pipeline-ukb` | `toolbox-pipeline-ukb` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `fit-ppm-complex` | `fit-ppm-complex-cornell` → `fit-ppm-complex-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `amp-pe` | `amp-pe` → `amp-pe-qsmrs` | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `decompose` | `decompose-qsm` → `decompose-qsmrs` | chisep-mc | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `chisep-ilsqr` | `chisep-ilsqr` → `chisep-ilsqr-qsmrs` | chisep-mc | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `chisep-medi` | `chisep-medi` → `chisep-medi-qsmrs` | chisep-mc | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `wavesep` | `wavesep` → `wavesep-qsmrs` | chisep-mc | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `tkd` | `tkd-qsmjl` → `tkd-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `tsvd` | `tsvd-qsmjl` → `tsvd-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `tikhonov` | `tikhonov-qsmjl` → `tikhonov-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `tv` | `tv-qsmjl` → `tv-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `nltv` | `nltv-qsmjl` → `nltv-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `rts` | `rts-qsmjl` → `rts-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `ismv` | `ismv-qsmjl` → `ismv-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `sharp` | `sharp-sepia` → `sharp-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `sharp-qsmjl` | `sharp-qsmjl` → `sharp-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `vsharp-qsmjl` | `vsharp-qsmjl` → `vsharp-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `laplacian` | `laplacian-qsmjl` → `laplacian-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `romeo` | `romeo-romeojl` → `romeo-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `tgv` | `tgv-tgvjl` → `tgv-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `xqsm` | `xqsm` → `xqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `qsmnet` | `qsmnet` → `qsmnet-qsmrs` | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `qsmnet-plus` | `qsmnet-plus` → `qsmnet-plus-qsmrs` | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `lpcnn` | `lpcnn` → `lpcnn-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `qsmgan` | `qsmgan` → `qsmgan-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `modl-qsm` | `modl-qsm` → `modl-qsm-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `ir2qsm` | `ir2qsm` → `ir2qsm-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `autoqsm` | `autoqsm` → `autoqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `nextqsm` | `nextqsm` → `nextqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `bfrnet` | `bfrnet` → `bfrnet-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `chisepnet` | `chisepnet` → `chisepnet-qsmrs` | chisep-mc | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `qsmnetme` | `qsmnetme` → `qsmnetme-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `susep-net` | `susep-net` → `susep-net-qsmrs` | chisep-mc | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `hd-bet` | `hd-bet-qsmci` → `hd-bet-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `mindgrab` | `mindgrab` → `mindgrab-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `r2primenet` | `r2primenet` → `r2primenet-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `iqsm` | `iqsm` → `iqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `iqsm-plus` | `iqsm-plus` → `iqsm-plus-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `iqfm` | `iqfm` → `iqfm-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `lsqr` | `lsqr` → `lsqr-qsmrs` | s005001-site5-prisma-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `heidi` | `heidi` → `heidi-qsmrs` | s005001-site5-prisma-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `ndi` | `ndi` → `ndi-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `fansi-nltv` | `fansi-nltv` → `fansi-nltv-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `fansi-nltgv` | `fansi-nltgv` → `fansi-nltgv-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `l1qsm` | `l1qsm` → `l1qsm-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `whqsm` | `whqsm` → `whqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `hdqsm` | `hdqsm` → `hdqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `resharp` | `resharp` → `resharp-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `pdf` | `pdf-cornell` → `pdf-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `lbv` | `lbv-cornell` → `lbv-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-| `tfi` | `tfi-cornell` → `tfi-qsmrs` | s002001-site1-achieva-bridge-run1 | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
-|  |  | sim | never | — | — | — | ⚠️ stale: not run against QSMxT v12.3.1 |
+| `qsmart` | `qsmart-matlab` → `qsmart-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.7794% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.3588% | ✅ current |
+| `ilsqr` | `ilsqr-sti` → `ilsqr-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ❌ fail | 0.02507% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.002378% | ✅ current |
+| `vsharp` | `vsharp-sti` → `vsharp-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0002406% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0009001% | ✅ current |
+| `iharperella` | `iharperella-sti` → `iharperella-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0002709% | ✅ current |
+| `star` | `star-sti` → `star-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.002033% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.002332% | ✅ current |
+| `medi` | `medi-cornell` → `medi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0225% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.02896% | ✅ current |
+| `toolbox-pipeline-medi-cornell` | `toolbox-pipeline-medi-cornell` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ❌ fail | 3.5% | ✅ current |
+| `toolbox-pipeline-chisep-ilsqr` | `toolbox-pipeline-chisep` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | unknown | ❌ error | — | ⚠️ stale: the run against v12.3.1 ended without a result |
+| `toolbox-pipeline-chisep-medi` | `toolbox-pipeline-chisep` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | unknown | ❌ error | — | ⚠️ stale: the run against v12.3.1 ended without a result |
+| `toolbox-pipeline-decompose` | `toolbox-pipeline-decompose-qsmci` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ❌ fail | 9.015% | ✅ current |
+| `toolbox-pipeline-qsmart` | `toolbox-pipeline-qsmart` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 9.032% | ✅ current |
+| `toolbox-pipeline-sti` | `toolbox-pipeline-sti` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ❌ fail | 3.521% | ✅ current |
+| `toolbox-pipeline-ukb` | `toolbox-pipeline-ukb` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ❌ fail | 3.509% | ✅ current |
+| `fit-ppm-complex` | `fit-ppm-complex-cornell` → `fit-ppm-complex-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0% | ✅ current |
+| `amp-pe` | `amp-pe` → `amp-pe-qsmrs` | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.4767% | ✅ current |
+| `decompose` | `decompose-qsm` → `decompose-qsmrs` | chisep-mc | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 4.89% | ✅ current |
+| `chisep-ilsqr` | `chisep-ilsqr` → `chisep-ilsqr-qsmrs` | chisep-mc | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 7.442e-08% | ✅ current |
+| `chisep-medi` | `chisep-medi` → `chisep-medi-qsmrs` | chisep-mc | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.5787% | ✅ current |
+| `wavesep` | `wavesep` → `wavesep-qsmrs` | chisep-mc | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 2.138e-07% | ✅ current |
+| `tkd` | `tkd-qsmjl` → `tkd-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0% | ✅ current |
+| `tsvd` | `tsvd-qsmjl` → `tsvd-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0% | ✅ current |
+| `tikhonov` | `tikhonov-qsmjl` → `tikhonov-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0% | ✅ current |
+| `tv` | `tv-qsmjl` → `tv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 2.024e-16% | ✅ current |
+| `nltv` | `nltv-qsmjl` → `nltv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 7.299e-15% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 1.944e-10% | ✅ current |
+| `rts` | `rts-qsmjl` → `rts-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ❌ fail | 22.12% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 3.932e-10% | ✅ current |
+| `ismv` | `ismv-qsmjl` → `ismv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 2.687e-09% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 6.026e-09% | ✅ current |
+| `sharp` | `sharp-sepia` → `sharp-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 7.098e-09% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 1.058e-08% | ✅ current |
+| `sharp-qsmjl` | `sharp-qsmjl` → `sharp-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 6.322e-12% | ✅ current |
+| `vsharp-qsmjl` | `vsharp-qsmjl` → `vsharp-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 5.971e-15% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 5.205e-12% | ✅ current |
+| `laplacian` | `laplacian-qsmjl` → `laplacian-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 4.62e-06% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 4.767e-14% | ✅ current |
+| `romeo` | `romeo-romeojl` → `romeo-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 1.498% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 1.645% | ✅ current |
+| `tgv` | `tgv-tgvjl` → `tgv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0002267% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0003668% | ✅ current |
+| `xqsm` | `xqsm` → `xqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.001846% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0008659% | ✅ current |
+| `qsmnet` | `qsmnet` → `qsmnet-qsmrs` | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0001352% | ✅ current |
+| `qsmnet-plus` | `qsmnet-plus` → `qsmnet-plus-qsmrs` | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0002086% | ✅ current |
+| `lpcnn` | `lpcnn` → `lpcnn-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.009142% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 3.537e-05% | ✅ current |
+| `qsmgan` | `qsmgan` → `qsmgan-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0001073% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.005643% | ✅ current |
+| `modl-qsm` | `modl-qsm` → `modl-qsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 6.182e-05% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.01412% | ✅ current |
+| `ir2qsm` | `ir2qsm` → `ir2qsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.001195% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0005049% | ✅ current |
+| `autoqsm` | `autoqsm` → `autoqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0001102% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0001443% | ✅ current |
+| `nextqsm` | `nextqsm` → `nextqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.1061% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0163% | ✅ current |
+| `bfrnet` | `bfrnet` → `bfrnet-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0001554% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0002169% | ✅ current |
+| `chisepnet` | `chisepnet` → `chisepnet-qsmrs` | chisep-mc | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 4.001e-05% | ✅ current |
+| `qsmnetme` | `qsmnetme` → `qsmnetme-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 9.876e-05% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 6.011e-05% | ✅ current |
+| `susep-net` | `susep-net` → `susep-net-qsmrs` | chisep-mc | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 3.103e-05% | ✅ current |
+| `hd-bet` | `hd-bet-qsmci` → `hd-bet-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | — | ✅ current |
+| `mindgrab` | `mindgrab` → `mindgrab-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | — | ✅ current |
+| `r2primenet` | `r2primenet` → `r2primenet-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 2.033e-05% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 2.047e-05% | ✅ current |
+| `iqsm` | `iqsm` → `iqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0002228% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0002789% | ✅ current |
+| `iqsm-plus` | `iqsm-plus` → `iqsm-plus-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0001157% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0001695% | ✅ current |
+| `iqfm` | `iqfm` → `iqfm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0001829% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.000216% | ✅ current |
+| `lsqr` | `lsqr` → `lsqr-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.1148% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.1322% | ✅ current |
+| `heidi` | `heidi` → `heidi-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.1403% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0004536% | ✅ current |
+| `ndi` | `ndi` → `ndi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 7.136e-05% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.001103% | ✅ current |
+| `fansi-nltv` | `fansi-nltv` → `fansi-nltv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.003329% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.006892% | ✅ current |
+| `fansi-nltgv` | `fansi-nltgv` → `fansi-nltgv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.003378% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.006343% | ✅ current |
+| `l1qsm` | `l1qsm` → `l1qsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.002982% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.002205% | ✅ current |
+| `whqsm` | `whqsm` → `whqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.003295% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.001819% | ✅ current |
+| `hdqsm` | `hdqsm` → `hdqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0008301% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.001482% | ✅ current |
+| `resharp` | `resharp` → `resharp-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 3.551e-09% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 1.595e-08% | ✅ current |
+| `pdf` | `pdf-cornell` → `pdf-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 1.841e-05% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.01461% | ✅ current |
+| `lbv` | `lbv-cornell` → `lbv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.001138% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 0.0007665% | ✅ current |
+| `tfi` | `tfi-cornell` → `tfi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ❌ fail | 7.472% | ✅ current |
+|  |  | sim | [2026-12-02](https://github.com/QSMxT/QSM-CI/actions/runs/46812848007) | `e508455` | ✅ pass | 3.606% | ✅ current |
 
 Run the flagged pairs against v12.3.1:
 
 ```bash
-gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=qsmart,ilsqr,vsharp,iharperella,star,medi,toolbox-pipeline-medi-cornell,toolbox-pipeline-chisep-ilsqr,toolbox-pipeline-chisep-medi,toolbox-pipeline-decompose,toolbox-pipeline-qsmart,toolbox-pipeline-sti,toolbox-pipeline-ukb,fit-ppm-complex,amp-pe,decompose,chisep-ilsqr,chisep-medi,wavesep,tkd,tsvd,tikhonov,tv,nltv,rts,ismv,sharp,sharp-qsmjl,vsharp-qsmjl,laplacian,romeo,tgv,xqsm,qsmnet,qsmnet-plus,lpcnn,qsmgan,modl-qsm,ir2qsm,autoqsm,nextqsm,bfrnet,chisepnet,qsmnetme,susep-net,hd-bet,mindgrab,r2primenet,iqsm,iqsm-plus,iqfm,lsqr,heidi,ndi,fansi-nltv,fansi-nltgv,l1qsm,whqsm,hdqsm,resharp,pdf,lbv,tfi -f dataset=configured -f qsmxt_release=v12.3.1
+gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=toolbox-pipeline-chisep-ilsqr,toolbox-pipeline-chisep-medi -f dataset=configured -f qsmxt_release=v12.3.1
 ```
 
 ## Development: QSMxT main × QSM.rs main
@@ -261,68 +261,68 @@ No original code to check against (QSMxT/QSM-CI#302; tested against ground truth
 
 ## Release history
 
-| Pair | v12.3.0 | v12.2.0 | v12.1.0 | v12.0.0 | v11.0.0 | v10.0.0 |
-|---|---|---|---|---|---|---|
-| `amp-pe` | failing · v12.3.0 | 0.48 % · v12.2.0 | 0.48 % · v12.1.0 | 0.48 % · v12.0.0 | 0.48 % · v11.0.0 | 0.48 % · v10.0.0 |
-| `autoqsm` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
-| `bfrnet` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | < 0.001 % · v10.0.0 |
-| `chisep-ilsqr` | failing · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
-| `chisep-medi` | 0.58 % · v12.3.0 | 0.63 % · v12.2.0 | 0.58 % · v12.1.0 | 0.58 % · v12.0.0 | 0.58 % · v11.0.0 | not in v10.0.0 |
-| `chisepnet` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
-| `decompose` | 4.9 % · v12.3.0 | 4.9 % · v12.2.0 | 4.9 % · v12.1.0 | 4.9 % · v12.0.0 | 4.9 % · v11.0.0 | failing · v10.0.0 · no unwrap_phase |
-| `fansi-nltgv` | 0.0063 % · v12.3.0 | 0.0063 % · v12.2.0 | 0.0063 % · v12.1.0 | 0.0063 % · v12.0.0 | 0.0063 % · v11.0.0 | failing · v10.0.0 |
-| `fansi-nltv` | 0.0069 % · v12.3.0 | 0.0069 % · v12.2.0 | 0.0069 % · v12.1.0 | 0.0069 % · v12.0.0 | 0.0069 % · v11.0.0 | failing · v10.0.0 |
-| `fit-ppm-complex` | identical · v12.3.0 | identical · v12.2.0 | identical · v12.1.0 | identical · v12.0.0 | identical · v11.0.0 | not in v10.0.0 |
-| `hd-bet` | pass · v12.3.0 | pass · v12.2.0 | pass · v12.1.0 | pass · v12.0.0 | pass · v11.0.0 | pass · v10.0.0 |
-| `hdqsm` | 0.0015 % · v12.3.0 | 0.0015 % · v12.2.0 | 0.0015 % · v12.1.0 | 0.0015 % · v12.0.0 | 0.0015 % · v11.0.0 | failing · v10.0.0 |
-| `heidi` | 0.16 % · v12.3.0 | 0.16 % · v12.2.0 | 0.11 % · v12.1.0 | 0.16 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 · no denoise_reference_itk |
-| `iharperella` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | not in v11.0.0 | failing · v10.0.0 |
-| `ilsqr` | failing · v12.3.0 | 0.026 % · v12.2.0 | 0.026 % · v12.1.0 | 0.026 % · v12.0.0 | 0.017 % · v11.0.0 | failing · v10.0.0 |
-| `iqfm` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
-| `iqsm` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
-| `iqsm-plus` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
-| `ir2qsm` | 0.0015 % · v12.3.0 | 0.0015 % · v12.2.0 | 0.0012 % · v12.1.0 | 0.0012 % · v12.0.0 | 0.0011 % · v11.0.0 | 0.0014 % · v10.0.0 |
-| `ismv` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 · no variant |
-| `l1qsm` | 0.003 % · v12.3.0 | 0.003 % · v12.2.0 | 0.003 % · v12.1.0 | 0.003 % · v12.0.0 | 0.0026 % · v11.0.0 | failing · v10.0.0 |
-| `laplacian` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | < 0.001 % · v10.0.0 |
-| `lbv` | 0.0011 % · v12.3.0 | 0.0018 % · v12.2.0 | 0.0018 % · v12.1.0 | 0.0018 % · v12.0.0 | 0.0018 % · v11.0.0 | failing · v10.0.0 |
-| `lpcnn` | 0.0091 % · v12.3.0 | 0.0092 % · v12.2.0 | 0.0092 % · v12.1.0 | 0.0092 % · v12.0.0 | 0.0077 % · v11.0.0 | 0.0078 % · v10.0.0 |
-| `lsqr` | 0.13 % · v12.3.0 | < 0.001 % · v12.2.0 | 0.089 % · v12.1.0 | 0.089 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
-| `medi` | 0.029 % · v12.3.0 | 0.0037 % · v12.2.0 | 0.029 % · v12.1.0 | 0.029 % · v12.0.0 | 0.029 % · v11.0.0 | failing · v10.0.0 |
-| `mindgrab` | pass · v12.3.0 | pass · v12.2.0 | pass · v12.1.0 | pass · v12.0.0 | pass · v11.0.0 | not in v10.0.0 |
-| `modl-qsm` | failing · v12.3.0 | failing · v12.2.0 | 0.014 % · v12.1.0 | 0.014 % · v12.0.0 | 0.014 % · v11.0.0 | 0.014 % · v10.0.0 |
-| `ndi` | 0.0011 % · v12.3.0 | 0.0011 % · v12.2.0 | 0.0011 % · v12.1.0 | 0.0011 % · v12.0.0 | 0.0011 % · v11.0.0 | failing · v10.0.0 |
-| `nextqsm` | 0.15 % · v12.3.0 | 0.1 % · v12.2.0 | 0.1 % · v12.1.0 | 0.1 % · v12.0.0 | 0.1 % · v11.0.0 | failing · v10.0.0 |
-| `nltv` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
-| `pdf` | 0.0064 % · v12.3.0 | 0.015 % · v12.2.0 | 0.015 % · v12.1.0 | 0.015 % · v12.0.0 | 0.015 % · v11.0.0 | failing · v10.0.0 |
-| `qsmart` | 0.78 % · v12.3.0 | 0.79 % · v12.2.0 | 0.79 % · v12.1.0 | 0.78 % · v12.0.0 | 0.78 % · v11.0.0 | failing · v10.0.0 · no reliability, no offset_grid |
-| `qsmgan` | 0.0056 % · v12.3.0 | 0.0056 % · v12.2.0 | 0.0048 % · v12.1.0 | 0.0056 % · v12.0.0 | 0.0056 % · v11.0.0 | 0.0056 % · v10.0.0 |
-| `qsmnet` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | failing · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | < 0.001 % · v10.0.0 |
-| `qsmnet-plus` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | < 0.001 % · v10.0.0 |
-| `qsmnetme` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
-| `r2primenet` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
-| `resharp` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
-| `romeo` | 1.6 % · v12.3.0 | 1.6 % · v12.2.0 | 1.6 % · v12.1.0 | 1.6 % · v12.0.0 | 1.6 % · v11.0.0 | failing · v10.0.0 |
-| `rts` | failing · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
-| `sharp` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
-| `sharp-qsmjl` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 · no variant |
-| `star` | 0.0023 % · v12.3.0 | 0.0023 % · v12.2.0 | 0.0023 % · v12.1.0 | 0.0023 % · v12.0.0 | 0.0023 % · v11.0.0 | not in v10.0.0 |
-| `susep-net` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | < 0.001 % · v10.0.0 |
-| `tfi` | failing · v12.3.0 | 3.6 % · v12.2.0 | 3.6 % · v12.1.0 | 3.6 % · v12.0.0 | 3.6 % · v11.0.0 | failing · v10.0.0 |
-| `tgv` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 · no reference_divergence, no reference_edge_erosion, no reference_output_box |
-| `tikhonov` | identical · v12.3.0 | identical · v12.2.0 | identical · v12.1.0 | identical · v12.0.0 | identical · v11.0.0 | failing · v10.0.0 |
-| `tkd` | identical · v12.3.0 | identical · v12.2.0 | identical · v12.1.0 | identical · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
-| `toolbox-pipeline-chisep-ilsqr` | failing · v12.3.0 | 0.0033 % · v12.2.0 | 0.0033 % · v12.1.0 | 0.0033 % · v12.0.0 | — | — |
-| `toolbox-pipeline-chisep-medi` | failing · v12.3.0 | 0.0033 % · v12.2.0 | 0.0033 % · v12.1.0 | 0.0033 % · v12.0.0 | — | — |
-| `toolbox-pipeline-decompose` | failing · v12.3.0 | 8.1 % · v12.2.0 | 8.1 % · v12.1.0 | 8.2 % · v12.0.0 | — | — |
-| `toolbox-pipeline-medi-cornell` | failing · v12.3.0 | 0.024 % · v12.2.0 | 0.024 % · v12.1.0 | 0.024 % · v12.0.0 | — | — |
-| `toolbox-pipeline-qsmart` | 9 % · v12.3.0 | 8.6 % · v12.2.0 | 8.6 % · v12.1.0 | 8.6 % · v12.0.0 | — | — |
-| `toolbox-pipeline-sti` | failing · v12.3.0 | 0.3 % · v12.2.0 | 0.3 % · v12.1.0 | 0.3 % · v12.0.0 | — | — |
-| `toolbox-pipeline-ukb` | failing · v12.3.0 | 0.0027 % · v12.2.0 | 0.0027 % · v12.1.0 | 0.0027 % · v12.0.0 | — | — |
-| `tsvd` | identical · v12.3.0 | identical · v12.2.0 | identical · v12.1.0 | identical · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
-| `tv` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
-| `vsharp` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
-| `vsharp-qsmjl` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 · no ball, no radius_step |
-| `wavesep` | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
-| `whqsm` | 0.0033 % · v12.3.0 | 0.0034 % · v12.2.0 | 0.0034 % · v12.1.0 | 0.0034 % · v12.0.0 | 0.0038 % · v11.0.0 | failing · v10.0.0 |
-| `xqsm` | failing · v12.3.0 | 0.0018 % · v12.2.0 | 0.0018 % · v12.1.0 | 0.0018 % · v12.0.0 | 0.0014 % · v11.0.0 | 0.0016 % · v10.0.0 |
+| Pair | v12.3.1 | v12.3.0 | v12.2.0 | v12.1.0 | v12.0.0 | v11.0.0 | v10.0.0 |
+|---|---|---|---|---|---|---|---|
+| `amp-pe` | 0.48 % · v12.3.1 | failing · v12.3.0 | 0.48 % · v12.2.0 | 0.48 % · v12.1.0 | 0.48 % · v12.0.0 | 0.48 % · v11.0.0 | 0.48 % · v10.0.0 |
+| `autoqsm` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
+| `bfrnet` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | < 0.001 % · v10.0.0 |
+| `chisep-ilsqr` | < 0.001 % · v12.3.1 | failing · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
+| `chisep-medi` | 0.58 % · v12.3.1 | 0.58 % · v12.3.0 | 0.63 % · v12.2.0 | 0.58 % · v12.1.0 | 0.58 % · v12.0.0 | 0.58 % · v11.0.0 | not in v10.0.0 |
+| `chisepnet` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
+| `decompose` | 4.9 % · v12.3.1 | 4.9 % · v12.3.0 | 4.9 % · v12.2.0 | 4.9 % · v12.1.0 | 4.9 % · v12.0.0 | 4.9 % · v11.0.0 | failing · v10.0.0 · no unwrap_phase |
+| `fansi-nltgv` | 0.0063 % · v12.3.1 | 0.0063 % · v12.3.0 | 0.0063 % · v12.2.0 | 0.0063 % · v12.1.0 | 0.0063 % · v12.0.0 | 0.0063 % · v11.0.0 | failing · v10.0.0 |
+| `fansi-nltv` | 0.0069 % · v12.3.1 | 0.0069 % · v12.3.0 | 0.0069 % · v12.2.0 | 0.0069 % · v12.1.0 | 0.0069 % · v12.0.0 | 0.0069 % · v11.0.0 | failing · v10.0.0 |
+| `fit-ppm-complex` | identical · v12.3.1 | identical · v12.3.0 | identical · v12.2.0 | identical · v12.1.0 | identical · v12.0.0 | identical · v11.0.0 | not in v10.0.0 |
+| `hd-bet` | pass · v12.3.1 | pass · v12.3.0 | pass · v12.2.0 | pass · v12.1.0 | pass · v12.0.0 | pass · v11.0.0 | pass · v10.0.0 |
+| `hdqsm` | 0.0015 % · v12.3.1 | 0.0015 % · v12.3.0 | 0.0015 % · v12.2.0 | 0.0015 % · v12.1.0 | 0.0015 % · v12.0.0 | 0.0015 % · v11.0.0 | failing · v10.0.0 |
+| `heidi` | 0.14 % · v12.3.1 | 0.16 % · v12.3.0 | 0.16 % · v12.2.0 | 0.11 % · v12.1.0 | 0.16 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 · no denoise_reference_itk |
+| `iharperella` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | not in v11.0.0 | failing · v10.0.0 |
+| `ilsqr` | failing · v12.3.1 | failing · v12.3.0 | 0.026 % · v12.2.0 | 0.026 % · v12.1.0 | 0.026 % · v12.0.0 | 0.017 % · v11.0.0 | failing · v10.0.0 |
+| `iqfm` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
+| `iqsm` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
+| `iqsm-plus` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
+| `ir2qsm` | 0.0012 % · v12.3.1 | 0.0015 % · v12.3.0 | 0.0015 % · v12.2.0 | 0.0012 % · v12.1.0 | 0.0012 % · v12.0.0 | 0.0011 % · v11.0.0 | 0.0014 % · v10.0.0 |
+| `ismv` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 · no variant |
+| `l1qsm` | 0.003 % · v12.3.1 | 0.003 % · v12.3.0 | 0.003 % · v12.2.0 | 0.003 % · v12.1.0 | 0.003 % · v12.0.0 | 0.0026 % · v11.0.0 | failing · v10.0.0 |
+| `laplacian` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | < 0.001 % · v10.0.0 |
+| `lbv` | 0.0011 % · v12.3.1 | 0.0011 % · v12.3.0 | 0.0018 % · v12.2.0 | 0.0018 % · v12.1.0 | 0.0018 % · v12.0.0 | 0.0018 % · v11.0.0 | failing · v10.0.0 |
+| `lpcnn` | 0.0091 % · v12.3.1 | 0.0091 % · v12.3.0 | 0.0092 % · v12.2.0 | 0.0092 % · v12.1.0 | 0.0092 % · v12.0.0 | 0.0077 % · v11.0.0 | 0.0078 % · v10.0.0 |
+| `lsqr` | 0.13 % · v12.3.1 | 0.13 % · v12.3.0 | < 0.001 % · v12.2.0 | 0.089 % · v12.1.0 | 0.089 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
+| `medi` | 0.029 % · v12.3.1 | 0.029 % · v12.3.0 | 0.0037 % · v12.2.0 | 0.029 % · v12.1.0 | 0.029 % · v12.0.0 | 0.029 % · v11.0.0 | failing · v10.0.0 |
+| `mindgrab` | pass · v12.3.1 | pass · v12.3.0 | pass · v12.2.0 | pass · v12.1.0 | pass · v12.0.0 | pass · v11.0.0 | not in v10.0.0 |
+| `modl-qsm` | 0.014 % · v12.3.1 | failing · v12.3.0 | failing · v12.2.0 | 0.014 % · v12.1.0 | 0.014 % · v12.0.0 | 0.014 % · v11.0.0 | 0.014 % · v10.0.0 |
+| `ndi` | 0.0011 % · v12.3.1 | 0.0011 % · v12.3.0 | 0.0011 % · v12.2.0 | 0.0011 % · v12.1.0 | 0.0011 % · v12.0.0 | 0.0011 % · v11.0.0 | failing · v10.0.0 |
+| `nextqsm` | 0.11 % · v12.3.1 | 0.15 % · v12.3.0 | 0.1 % · v12.2.0 | 0.1 % · v12.1.0 | 0.1 % · v12.0.0 | 0.1 % · v11.0.0 | failing · v10.0.0 |
+| `nltv` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
+| `pdf` | 0.015 % · v12.3.1 | 0.0064 % · v12.3.0 | 0.015 % · v12.2.0 | 0.015 % · v12.1.0 | 0.015 % · v12.0.0 | 0.015 % · v11.0.0 | failing · v10.0.0 |
+| `qsmart` | 0.78 % · v12.3.1 | 0.78 % · v12.3.0 | 0.79 % · v12.2.0 | 0.79 % · v12.1.0 | 0.78 % · v12.0.0 | 0.78 % · v11.0.0 | failing · v10.0.0 · no reliability, no offset_grid |
+| `qsmgan` | 0.0056 % · v12.3.1 | 0.0056 % · v12.3.0 | 0.0056 % · v12.2.0 | 0.0048 % · v12.1.0 | 0.0056 % · v12.0.0 | 0.0056 % · v11.0.0 | 0.0056 % · v10.0.0 |
+| `qsmnet` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | failing · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | < 0.001 % · v10.0.0 |
+| `qsmnet-plus` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | < 0.001 % · v10.0.0 |
+| `qsmnetme` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
+| `r2primenet` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
+| `resharp` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
+| `romeo` | 1.6 % · v12.3.1 | 1.6 % · v12.3.0 | 1.6 % · v12.2.0 | 1.6 % · v12.1.0 | 1.6 % · v12.0.0 | 1.6 % · v11.0.0 | failing · v10.0.0 |
+| `rts` | failing · v12.3.1 | failing · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
+| `sharp` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
+| `sharp-qsmjl` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 · no variant |
+| `star` | 0.0023 % · v12.3.1 | 0.0023 % · v12.3.0 | 0.0023 % · v12.2.0 | 0.0023 % · v12.1.0 | 0.0023 % · v12.0.0 | 0.0023 % · v11.0.0 | not in v10.0.0 |
+| `susep-net` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | < 0.001 % · v10.0.0 |
+| `tfi` | failing · v12.3.1 | failing · v12.3.0 | 3.6 % · v12.2.0 | 3.6 % · v12.1.0 | 3.6 % · v12.0.0 | 3.6 % · v11.0.0 | failing · v10.0.0 |
+| `tgv` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 · no reference_divergence, no reference_edge_erosion, no reference_output_box |
+| `tikhonov` | identical · v12.3.1 | identical · v12.3.0 | identical · v12.2.0 | identical · v12.1.0 | identical · v12.0.0 | identical · v11.0.0 | failing · v10.0.0 |
+| `tkd` | identical · v12.3.1 | identical · v12.3.0 | identical · v12.2.0 | identical · v12.1.0 | identical · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
+| `toolbox-pipeline-chisep-ilsqr` | failing · v12.3.1 | failing · v12.3.0 | 0.0033 % · v12.2.0 | 0.0033 % · v12.1.0 | 0.0033 % · v12.0.0 | — | — |
+| `toolbox-pipeline-chisep-medi` | failing · v12.3.1 | failing · v12.3.0 | 0.0033 % · v12.2.0 | 0.0033 % · v12.1.0 | 0.0033 % · v12.0.0 | — | — |
+| `toolbox-pipeline-decompose` | failing · v12.3.1 | failing · v12.3.0 | 8.1 % · v12.2.0 | 8.1 % · v12.1.0 | 8.2 % · v12.0.0 | — | — |
+| `toolbox-pipeline-medi-cornell` | failing · v12.3.1 | failing · v12.3.0 | 0.024 % · v12.2.0 | 0.024 % · v12.1.0 | 0.024 % · v12.0.0 | — | — |
+| `toolbox-pipeline-qsmart` | 9 % · v12.3.1 | 9 % · v12.3.0 | 8.6 % · v12.2.0 | 8.6 % · v12.1.0 | 8.6 % · v12.0.0 | — | — |
+| `toolbox-pipeline-sti` | failing · v12.3.1 | failing · v12.3.0 | 0.3 % · v12.2.0 | 0.3 % · v12.1.0 | 0.3 % · v12.0.0 | — | — |
+| `toolbox-pipeline-ukb` | failing · v12.3.1 | failing · v12.3.0 | 0.0027 % · v12.2.0 | 0.0027 % · v12.1.0 | 0.0027 % · v12.0.0 | — | — |
+| `tsvd` | identical · v12.3.1 | identical · v12.3.0 | identical · v12.2.0 | identical · v12.1.0 | identical · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
+| `tv` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
+| `vsharp` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
+| `vsharp-qsmjl` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 · no ball, no radius_step |
+| `wavesep` | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
+| `whqsm` | 0.0033 % · v12.3.1 | 0.0033 % · v12.3.0 | 0.0034 % · v12.2.0 | 0.0034 % · v12.1.0 | 0.0034 % · v12.0.0 | 0.0038 % · v11.0.0 | failing · v10.0.0 |
+| `xqsm` | 0.0018 % · v12.3.1 | failing · v12.3.0 | 0.0018 % · v12.2.0 | 0.0018 % · v12.1.0 | 0.0018 % · v12.0.0 | 0.0014 % · v11.0.0 | 0.0016 % · v10.0.0 |
