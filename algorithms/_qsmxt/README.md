@@ -1,13 +1,13 @@
 # QSMxT engine image
 
 Shared environment for every QSMxT-backed submission (the QSM.rs algorithms, `*-qsmrs`). Pinned to an
-official QSMxT release (`v12.3.0`, built on QSM.rs v0.45.0) plus `jq` (used by each `run.sh` to read
+official QSMxT release (`v12.3.1`, built on QSM.rs v0.45.0) plus `jq` (used by each `run.sh` to read
 `params.json` / `config.json`). Submissions mount their `run.sh` at `/algo` and call
 `qsmxt fieldmap <algo>` / `qsmxt bgremove <algo>` / `qsmxt invert <algo>` / `qsmxt separate <algo>` /
 `qsmxt qsmart`. The release archive is verified against its `SHA256SUMS` at build time.
 
-    docker build --build-arg QSMXT_VERSION=v12.3.0 -t ghcr.io/astewartau/qsm-ci/qsmxt:v12.3.0 .
-    docker push ghcr.io/astewartau/qsm-ci/qsmxt:v12.3.0
+    docker build --build-arg QSMXT_VERSION=v12.3.1 -t ghcr.io/astewartau/qsm-ci/qsmxt:v12.3.1 .
+    docker push ghcr.io/astewartau/qsm-ci/qsmxt:v12.3.1
 
 Each submission pins its own image in `image:` by digest (with the tag as a comment), so older
 methods keep running against the release they were scored on. Build a new tag when a submission needs
@@ -21,12 +21,15 @@ weights, which qsmxt would download on first use; the run has no network. `model
 them to a qsmxt image at `/opt/qsm-models` (`$QSM_MODEL_DIR`), fetched from `qsmxt/qsm-onnx-weights`
 at a pinned commit and checked against `models.sha256` (QSM.rs's registry hashes):
 
-    docker build -f models.Dockerfile -t ghcr.io/astewartau/qsm-ci/qsmxt:v12.3.0-models-1 .
+    docker build -f models.Dockerfile -t ghcr.io/astewartau/qsm-ci/qsmxt:v12.3.1-models-1 .
     docker build -f models.Dockerfile --build-arg BASE=<any qsmxt image> -t <tag> .   # e.g. a source build
 
-`v12.3.0` is `sha256:38d939b8e6a098ab56a302130d74c3833d44735256b41eafa8f0c7e5b5b609dc`, and `v12.3.0-models-1`
-(on it) is `sha256:efee0a0d7f4a48da3edfd0a437a700f2267ed2c8bd87ba68a62575e1c5299c8d` (weights at `e7116c8`;
-QSM.rs v0.45.0 leaves the registry unchanged). Before them, `v12.2.0` was
+`v12.3.1` is `sha256:b3b272693740a5eb5b046e3e90d4c8ca191f930da64d5229e69780218d70fcdf`, and `v12.3.1-models-1`
+(on it) is `sha256:2953940902c272374f7ff4efd4e2d6e7534e6cc94633efc2b78c1671163024c7` (weights at `e7116c8`;
+QSM.rs v0.45.0, as in v12.3.0). Before them, `v12.3.0` was
+`sha256:38d939b8e6a098ab56a302130d74c3833d44735256b41eafa8f0c7e5b5b609dc` and `v12.3.0-models-1`
+`sha256:efee0a0d7f4a48da3edfd0a437a700f2267ed2c8bd87ba68a62575e1c5299c8d` (the same weights; QSM.rs
+v0.45.0 left the registry unchanged), `v12.2.0`
 `sha256:8e34872865be8f8786b4452f06004857bf7f8a055029de7a030c7df6d7da35cd` and `v12.2.0-models-1`
 `sha256:29042176474473222df5982e1701be0ea54093b8291953c2512d054dac2f989d` (the same weights; QSM.rs
 v0.44.0's registry changed no file's hash), `v12.1.0`
