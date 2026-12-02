@@ -94,7 +94,7 @@ source ~/venvs/qsmci/bin/activate
 SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0 pip install -e .                # qsm-ci CLI (no .git after rsync)
 pip install SimpleITK matplotlib                                     # repro_eval register/stats, figures
 # Bunya's apptainer can't convert OCI images on the fly (mksquashfs under proot), so every image is
-# prebuilt as a fakeroot .sif in /scratch/project_mnt/S0169/qsmci_sif (QSMCI_SANDBOX_DIR), one array
+# prebuilt as a fakeroot .sif in /scratch/project_mnt/S0169/uqaste15/projects/qsm-ci/data/2026-11-07-qsmci-ghcr-sifs (QSMCI_SANDBOX_DIR), one array
 # task per image; existing .sifs are skipped. MUST finish before the matrix.
 N=$(LIST=1 bash scripts/repro_slurm/build_sifs.slurm | wc -l)
 sbatch --array=0-$((N-1))%2 scripts/repro_slurm/build_sifs.slurm   # %2: MATLAB unpacks hit the inode quota

@@ -17,10 +17,10 @@
 source ~/venvs/qsmci/bin/activate
 set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
-export APPTAINER_CACHEDIR=/scratch/user/uqaste15/apptainer_cache
-export APPTAINER_TMPDIR=/scratch/user/uqaste15/apptainer_tmp
+export APPTAINER_CACHEDIR=/scratch/user/uqaste15/cache/apptainer
+export APPTAINER_TMPDIR=/scratch/user/uqaste15/cache/apptainer-tmp
 export PROOT_NO_SECCOMP=1
-export QSMCI_SANDBOX_DIR=/scratch/project_mnt/S0169/qsmci_sif
+export QSMCI_SANDBOX_DIR=/scratch/project_mnt/S0169/uqaste15/projects/qsm-ci/data/2026-11-07-qsmci-ghcr-sifs
 export QSM_CI_JOBS=4
 
 mapfile -t ACQS < <(python -c "

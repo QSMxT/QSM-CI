@@ -8,7 +8,7 @@ from huggingface_hub import HfApi, CommitOperationAdd
 
 api = HfApi(token=os.environ["HF_QSMXT_KEY"])
 REPO = os.environ.get("HF_VOLUMES_REPO", "qsmxt/qsm-ci-volumes")
-OUT = os.environ.get("MAG_RSS_DIR", "/scratch/user/uqaste15/mag_rss")
+OUT = os.environ.get("MAG_RSS_DIR", "mag_rss")
 ACQS = os.environ.get("REPRO_ACQS", "*")   # shell glob, as in matrix_sandbox.slurm
 os.makedirs(OUT, exist_ok=True)
 ops = []
