@@ -17,8 +17,8 @@ qsmxt invert tgv /input/totalfield.nii.gz -m /input/mask.nii.gz -o /output/chima
 | parameter | default | description |
 |---|---|---|
 | `iterations` | from the voxel size | iterations |
-| `alpha1` | 0.00212 | first-order weight, rad at the echo time |
-| `alpha0` | 0.00636 | second-order weight, rad at the echo time |
-| `te` | first echo | echo time α act at: seconds (as tgv-tgvjl's te) or first / last / spacing / sum (qsmxt v12.3: 0.005) |
+| `alpha1` | 0.001 | first-order weight, rad at the echo time `te` |
+| `alpha0` | 0.003 | second-order weight, rad at the echo time `te` |
+| `te` | 0.005 | echo time α act at: seconds (as tgv-tgvjl's te) or first / last / spacing / sum (qsmxt v12.3: a fixed 5 ms reference; v12.2 and earlier: the first echo) |
 
 _Citations/DOIs are auto-generated best-effort references and should be verified._

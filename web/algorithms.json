@@ -4487,18 +4487,18 @@
         },
         {
           "name": "alpha1",
-          "default": 0.00212,
-          "description": "first-order (gradient) weight, rad at the echo time (TGV.jl regularization 2 = 0.003)"
+          "default": 0.001,
+          "description": "first-order (gradient) weight, rad at the echo time `te` (TGV.jl regularization 2 = 0.003 at the first echo)"
         },
         {
           "name": "alpha0",
-          "default": 0.00636,
-          "description": "second-order weight, rad at the echo time (TGV.jl regularization 2 = 0.002)"
+          "default": 0.003,
+          "description": "second-order weight, rad at the echo time `te` (TGV.jl regularization 2 = 0.002 at the first echo)"
         },
         {
           "name": "te",
-          "default": "first echo",
-          "description": "echo time \u03b1 act at: seconds (as tgv-tgvjl's te) or first / last / spacing / sum (qsmxt v12.3: 0.005)"
+          "default": 0.005,
+          "description": "echo time \u03b1 act at: seconds (as tgv-tgvjl's te) or first / last / spacing / sum (qsmxt v12.3: a fixed 5 ms reference; v12.2 and earlier: the first echo)"
         },
         {
           "name": "reference_divergence",
@@ -6326,18 +6326,18 @@
         },
         {
           "name": "alpha1",
-          "default": 0.00212,
-          "description": "first-order (gradient) weight, rad at the echo time (TGV.jl regularization 2 = 0.003)"
+          "default": 0.001,
+          "description": "first-order (gradient) weight, rad at the echo time `te` (TGV.jl regularization 2 = 0.003 at the first echo)"
         },
         {
           "name": "alpha0",
-          "default": 0.00636,
-          "description": "second-order weight, rad at the echo time (TGV.jl regularization 2 = 0.002)"
+          "default": 0.003,
+          "description": "second-order weight, rad at the echo time `te` (TGV.jl regularization 2 = 0.002 at the first echo)"
         },
         {
           "name": "te",
-          "default": "first echo",
-          "description": "echo time \u03b1 act at: seconds (as tgv-tgvjl's te) or first / last / spacing / sum (qsmxt v12.3: 0.005)"
+          "default": 0.005,
+          "description": "echo time \u03b1 act at: seconds (as tgv-tgvjl's te) or first / last / spacing / sum (qsmxt v12.3: a fixed 5 ms reference; v12.2 and earlier: the first echo)"
         },
         {
           "name": "reference_divergence",
