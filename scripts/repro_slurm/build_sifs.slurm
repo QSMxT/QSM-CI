@@ -38,7 +38,7 @@ if [ "${LIST:-0}" = 1 ]; then printf '%s\n' "${IMAGES[@]}"; exit 0; fi
 img=${IMAGES[${SLURM_ARRAY_TASK_ID:?submit as an array, see above}]}
 export APPTAINER_CACHEDIR=/scratch/project_mnt/S0169/qsmci_apptainer_cache/$SLURM_ARRAY_TASK_ID
 export APPTAINER_TMPDIR=/scratch/project_mnt/S0169/qsmci_apptainer_tmp
-SIF=/scratch/project_mnt/S0169/qsmci_sif
+SIF=/scratch/project_mnt/S0169/uqaste15/projects/qsm-ci/data/2026-11-07-qsmci-ghcr-sifs
 mkdir -p "$SIF" "$APPTAINER_CACHEDIR" "$APPTAINER_TMPDIR"
 
 ok=0; fail=0

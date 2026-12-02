@@ -17,8 +17,8 @@
 source ~/venvs/qsmci/bin/activate
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
-export APPTAINER_CACHEDIR=/scratch/user/uqaste15/apptainer_cache
-export QSMCI_SANDBOX_DIR=/scratch/project_mnt/S0169/qsmci_sif   # prebuilt hd-bet .sif: Bunya's apptainer can't convert OCI images
+export APPTAINER_CACHEDIR=/scratch/user/uqaste15/cache/apptainer
+export QSMCI_SANDBOX_DIR=/scratch/project_mnt/S0169/uqaste15/projects/qsm-ci/data/2026-11-07-qsmci-ghcr-sifs   # prebuilt hd-bet .sif: Bunya's apptainer can't convert OCI images
 
 RAW=${1:?usage: sbatch $0 <03_Analysis_Shared dir>}
 mapfile -t ACQS < <(python -c "

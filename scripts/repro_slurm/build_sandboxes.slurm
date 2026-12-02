@@ -16,8 +16,8 @@
 source ~/venvs/qsmci/bin/activate
 set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
-export APPTAINER_CACHEDIR=/scratch/user/uqaste15/apptainer_cache
-export APPTAINER_TMPDIR=/scratch/user/uqaste15/apptainer_tmp
+export APPTAINER_CACHEDIR=/scratch/user/uqaste15/cache/apptainer
+export APPTAINER_TMPDIR=/scratch/user/uqaste15/cache/apptainer-tmp
 export PROOT_NO_SECCOMP=1
 SANDBOX_DIR=/scratch/user/uqaste15/apptainer_sandboxes
 mkdir -p "$SANDBOX_DIR" "$APPTAINER_TMPDIR"

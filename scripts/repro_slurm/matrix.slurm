@@ -24,7 +24,7 @@
 source ~/venvs/qsmci/bin/activate
 set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
-export APPTAINER_CACHEDIR=/scratch/user/uqaste15/apptainer_cache
+export APPTAINER_CACHEDIR=/scratch/user/uqaste15/cache/apptainer
 export QSM_CI_JOBS=4
 
 N_SHARDS=4
