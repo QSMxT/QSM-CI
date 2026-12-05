@@ -1319,8 +1319,8 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
             <div class="flex flex-wrap items-center gap-3">
               <div class="inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
                 <span class="has-tip" data-tip="Field mapping is the harmonization factorial's third axis. Rather than a third matrix dimension it is selected here, as on the in-silico combination matrix.">Field mapping</span>
-                <select x-model="reproFmap" class="rounded-lg border-gray-300 text-sm py-1.5 focus:border-emerald-500 focus:ring-emerald-500">
-                  <template x-for="f in reproFmaps()" :key="f"><option :value="f" x-text="algoName(f)"></option></template>
+                <select @change="reproFmap=$event.target.value" class="rounded-lg border-gray-300 text-sm py-1.5 focus:border-emerald-500 focus:ring-emerald-500">
+                  <template x-for="f in reproFmaps()" :key="f"><option :value="f" :selected="f===_reproFmap()" x-text="algoName(f)"></option></template>
                 </select>
               </div>
               <div class="inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
@@ -1363,6 +1363,12 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
               </div>
               <div class="mt-4 flex flex-wrap items-center gap-3 text-xs text-gray-500">
                 <span x-text="`${reproMatrix.n} combination(s)`"></span>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none" :data-tip="reproMatrix.hiddenRows.length || reproMatrix.hiddenCols.length ? 'Hidden: ' + [...reproMatrix.hiddenRows, ...reproMatrix.hiddenCols].join(', ') : 'Rows and columns without a value in every cell are hidden by default so the matrix has no gaps.'">
+                  <input type="checkbox" x-model="reproShowIncomplete" class="rounded border-gray-300 text-emerald-600 focus:ring-emerald-500">
+                  Show incomplete rows/columns
+                  <span x-show="!reproShowIncomplete && (reproMatrix.hiddenRows.length || reproMatrix.hiddenCols.length)" class="text-gray-400"
+                        x-text="`(${reproMatrix.hiddenRows.length} row(s), ${reproMatrix.hiddenCols.length} column(s) hidden)`"></span>
+                </label>
                 <span class="inline-flex items-center gap-2">
                   worse
                   <span class="heat-legend inline-block h-2.5 w-24 rounded-full"></span>
@@ -1796,7 +1802,8 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
         chisepView: "board", invivoView: "board",   // per-dataset Leaderboard / Info subtab
         // harmonization (repro) dataset state
         reproView: "protocols", reproData: null, reproProto: "all", reproSortKey: "inter", reproDir: "asc", reproMinXsim: 0,
-        reproStat: "median", reproPipeView: "matrix", reproFmap: "",   // pipelines subtab: median|mean, matrix|table, matrix field-mapping axis ("" = first available)
+        reproStat: "median", reproPipeView: "matrix", reproFmap: "",   // pipelines subtab: median|mean, matrix|table, matrix field-mapping axis ("" = default, see _reproFmap())
+        reproShowIncomplete: false,   // combination matrix: false = drop rows/columns with gaps (see reproMatrix)
         reproSigned: false,   // protocols + pipelines subtabs: show the signed slope deviation a−1 instead of |a−1|
         reproSubject: "all", reproScanPair: "all",   // every analysis subtab: one subject (or all, pooled) and one inter-scanner pair "<a>|<b>" (or all)
         reproMetric: { vd: "inter", attr: "inter", va: "inter", heat: "inter", glob: "inter", proto: "inter" }, reproHeatAxis: "dipole", reproHighlight: "",   // Findings: per-figure repro class + heatmap stage axis + frontier highlight
@@ -2464,12 +2471,16 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
           for (const p of Object.keys(this._reproPipes())) { const q = p.split("+"); if (q.length === 3) set.add(q[0]); }
           return [...set].sort();
         },
+        // The field mapping the matrix shows: the user's pick if it is available, else ROMEO (QSMxT's
+        // default field mapping), else the first available.
+        REPRO_DEFAULT_FMAP: "romeo-qsmrs",
         _reproFmap() {
           const fms = this.reproFmaps();
-          return fms.includes(this.reproFmap) ? this.reproFmap : (fms[0] || "");
+          if (fms.includes(this.reproFmap)) return this.reproFmap;
+          return fms.includes(this.REPRO_DEFAULT_FMAP) ? this.REPRO_DEFAULT_FMAP : (fms[0] || "");
         },
         get reproMatrix() {
-          const key = [this._reproFKey, this.reproFmap, this.reproSortKey, this.reproStat, this.reproProto, this.reproMinXsim, this.reproSigned,
+          const key = [this._reproFKey, this.reproFmap, this.reproSortKey, this.reproStat, this.reproProto, this.reproMinXsim, this.reproSigned, this.reproShowIncomplete,
                        Object.keys(this._reproPipes()).length, this.algos.length].join("|");
           return _cache("reproMatrix", key, () => {
             const pipes = this._reproPipes(), simX = this._simXsimMap(), fm = this._reproFmap();
@@ -2484,6 +2495,26 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
               if (!bfrs.includes(q[1])) bfrs.push(q[1]);
               if (!dips.includes(q[2])) dips.push(q[2]);
               by[q[1] + "|" + q[2]] = { slug, v: this._reproCellVal(slug, node, simX) };
+            }
+            // Gaps: unless "show incomplete" is on, drop rows (inversions) and columns (background
+            // removals) until every remaining cell has a value. Greedy: repeatedly drop the row or
+            // column with the most missing cells (ties: the one with fewer filled cells, so the fewest
+            // values are lost), recomputed after each drop. Hidden names are listed under the matrix.
+            const hiddenRows = [], hiddenCols = [];
+            const has = (b, d) => by[b + "|" + d] && by[b + "|" + d].v != null;
+            if (!this.reproShowIncomplete) {
+              for (;;) {
+                let worst = null;
+                const consider = (kind, name, miss, fill) => {
+                  if (miss && (!worst || miss > worst.miss || (miss === worst.miss && fill < worst.fill))) worst = { kind, name, miss, fill };
+                };
+                dips.forEach((d) => { const f = bfrs.filter((b) => has(b, d)).length; consider("row", d, bfrs.length - f, f); });
+                bfrs.forEach((b) => { const f = dips.filter((d) => has(b, d)).length; consider("col", b, dips.length - f, f); });
+                if (!worst) break;
+                const [list, hid] = worst.kind === "row" ? [dips, hiddenRows] : [bfrs, hiddenCols];
+                list.splice(list.indexOf(worst.name), 1); hid.push(worst.name);
+              }
+              for (const k of Object.keys(by)) { const [b, d] = k.split("|"); if (!bfrs.includes(b) || !dips.includes(d)) delete by[k]; }
             }
             const better = this.REPRO_MATRIX_METRICS[this.reproSortKey]?.better || "lower";
             const [lo, hi] = robustRange(Object.values(by).map((c) => this._mag(c.v)));
@@ -2514,7 +2545,8 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
                   : { k: "x|" + c + "|" + rw, t: "empty" });
               });
             });
-            return { rows, cols, cells, lo, hi, xlo, xhi, n: Object.keys(by).length };
+            return { rows, cols, cells, lo, hi, xlo, xhi, n: Object.values(by).filter((c) => c.v != null).length,
+                     hiddenRows: hiddenRows.map((x) => this.algoName(x)), hiddenCols: hiddenCols.map((x) => this.algoName(x)) };
           });
         },
         // Pipelines with no bfr×dipole pair to hang on the axes: combined spans (TGV, TFI, QSMART)
