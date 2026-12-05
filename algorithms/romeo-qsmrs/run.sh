@@ -16,6 +16,12 @@ if [ -f "$CFG" ]; then
   V=$(jq -r '.correct_global // empty' "$CFG")
   case "$V" in true) SET="$SET --romeo-correct-global";; false) SET="$SET --no-romeo-correct-global";; esac
 fi
+# The field map's own mask (the mask less voxels without a field, e.g. where MCPC-3D-S could not
+# estimate the phase offset): the composed pipeline narrows the next stage's mask with it.
+# --field-mask-output is in qsmxt v11.0.0 on; an older qsmxt writes none.
+if qsmxt fieldmap romeo --help 2>/dev/null | grep -q -- '--field-mask-output'; then
+  SET="$SET --field-mask-output $OUT/fieldmask.nii.gz"
+fi
 qsmxt fieldmap romeo "$IN/phase.nii.gz" \
   -m "$IN/mask.nii.gz" \
   --magnitude "$IN/magnitude.nii.gz" \
