@@ -23,6 +23,13 @@ isolation *and* to test how different stages combine.
 | `r2prime-generation` | `magnitude`, `mask`, `params` | `r2prime` |
 | `brain-extraction` | `magnitude`, `params` | `mask` |
 
+A `field-mapping` method may also write `fieldmask.nii.gz` (0/1, on the mask's grid): the voxels of the
+mask where its total field is defined, for example the mask less voxels where MCPC-3D-S could not
+estimate the phase offset (`qsmxt fieldmap --field-mask-output`). In a composed pipeline the next
+stage then works within it. Without it, the region is taken from the field itself: zeros on the
+mask's rim, or in clusters of more than a few voxels, count as no value; an isolated voxel that is
+exactly 0 counts as a value.
+
 `chi-separation` (susceptibility source separation) splits χ into a paramagnetic (χ+, iron) and a
 diamagnetic (χ−, myelin·calcium) source map from the local field, R2′, χ_total and the multi-echo
 magnitude. It is scored **isolated only**: its outputs are neither `localfield` nor `chimap`, so it

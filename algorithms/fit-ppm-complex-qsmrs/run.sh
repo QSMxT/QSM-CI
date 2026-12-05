@@ -31,6 +31,12 @@ if [ -n "${QSMCI_INTERMEDIATES:-}" ]; then
     echo "fit-ppm-complex-qsmrs: this qsmxt has no --complex-fit-output; ifreq_raw/n_std not written" >&2
   fi
 fi
+# The field map's own mask (the mask less voxels without a field, e.g. where MCPC-3D-S could not
+# estimate the phase offset): the composed pipeline narrows the next stage's mask with it.
+# --field-mask-output is in qsmxt v11.0.0 on; an older qsmxt writes none.
+if qsmxt fieldmap "$UNWRAP" --help 2>/dev/null | grep -q -- '--field-mask-output'; then
+  SET="$SET --field-mask-output $OUT/fieldmask.nii.gz"
+fi
 # MEDI's region growing takes no mask (it grows over the whole volume, as unwrapPhase does);
 # qsmxt uses the mask only after it.
 qsmxt fieldmap "$UNWRAP" "$IN/phase.nii.gz" \
