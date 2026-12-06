@@ -35246,6 +35246,49 @@
    ]
   },
   {
+   "pair": "qsmnet",
+   "dataset": "sim",
+   "track": "released",
+   "release": "v13.0.0",
+   "date": "2026-12-06T23:49:19Z",
+   "run_id": "47717440805",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47717440805",
+   "qsmci_commit": "a92667459d2953ee9db39151a0f04ebc76f33eda",
+   "thresholds": "245f50b9b260",
+   "reference": {
+    "slug": "qsmnet",
+    "image": "ghcr.io/astewartau/qsm-ci/qsmnet@sha256:7081b0782c7cb23ec8a9fc509af44f7f3a4960eec886299af63dc950c6d0b2c3",
+    "digest": "sha256:7081b0782c7cb23ec8a9fc509af44f7f3a4960eec886299af63dc950c6d0b2c3",
+    "id": "sha256:7081b0782c7cb23ec8a9fc509af44f7f3a4960eec886299af63dc950c6d0b2c3"
+   },
+   "candidate": {
+    "slug": "qsmnet-qsmrs",
+    "image": "qsmxt-under-test:47717440805-j0-models",
+    "digest": "sha256:8e5a839d2bbdb55344130c44a5d4d0e486c4becc96c1c8b77bb0405d31252f48",
+    "qsmxt": "qsmxt 13.0.0"
+   },
+   "qsmrs": {
+    "ref": null,
+    "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+    "version": "0.46.0"
+   },
+   "qsmxt": {
+    "ref": "v13.0.0",
+    "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.0001348617486349763,
+     "correlation": 0.99999999999909,
+     "max_abs": 1.8477439880371094e-06,
+     "p99_abs": 9.685754776000977e-08,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
    "pair": "qsmnet-plus",
    "dataset": "sim",
    "track": "dev",

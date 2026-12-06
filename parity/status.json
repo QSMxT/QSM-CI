@@ -11,12 +11,12 @@
    "qsmxt": {
     "repo": "QSMxT/QSMxT",
     "release": "v13.0.0",
-    "commit": null
+    "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
    },
    "qsmrs": {
     "repo": "astewartau/QSM.rs",
-    "version": null,
-    "commit": null
+    "version": "0.46.0",
+    "commit": "13edc2b213b37863151d729d2d00dd37773d266a"
    },
    "stale": [
     "qsmart",
@@ -52,7 +52,6 @@
     "romeo",
     "tgv",
     "xqsm",
-    "qsmnet",
     "qsmnet-plus",
     "lpcnn",
     "qsmgan",
@@ -117,7 +116,6 @@
     "romeo",
     "tgv",
     "xqsm",
-    "qsmnet",
     "qsmnet-plus",
     "lpcnn",
     "qsmgan",
@@ -1193,24 +1191,38 @@
      "reference": "qsmnet",
      "candidate": "qsmnet-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-qsmnet",
      "datasets": [
       {
        "dataset": "sim",
-       "last": null,
-       "rerun": true,
-       "stale": true,
-       "reasons": [
-        "not run against QSMxT v13.0.0"
-       ]
+       "last": {
+        "date": "2026-12-06T23:49:19Z",
+        "result": "pass",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47717440805",
+        "qsmrs": {
+         "ref": null,
+         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+         "version": "0.46.0"
+        },
+        "qsmxt": {
+         "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
+        },
+        "nrmse": 0.0001348617486349763,
+        "max_abs": 1.8477439880371094e-06,
+        "correlation": 0.99999999999909,
+        "dice": null,
+        "release": "v13.0.0"
+       },
+       "rerun": false,
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=qsmnet -f dataset=configured -f qsmxt_release=v13.0.0",
      "badge": {
-      "kind": "unchecked",
-      "message": "not checked \u00b7 v13.0.0",
-      "color": "lightgrey"
+      "kind": "current",
+      "message": "< 0.001 % \u00b7 v13.0.0",
+      "color": "brightgreen"
      }
     },
     {
@@ -2881,7 +2893,7 @@
        "stale": true,
        "reasons": [
         "QSM.rs main changed `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs`, `src/pipeline/inversion.rs`, `src/pipeline/masking.rs` \u2026 since the checked dff62e2 (13 commits)",
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bids/naming.rs`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs` \u2026 since the checked 7473f09 (68 commits)"
+        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bids/naming.rs`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs` \u2026 since the checked 7473f09 (70 commits)"
        ]
       }
      ],
@@ -2923,7 +2935,7 @@
        "stale": true,
        "reasons": [
         "QSM.rs main changed `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs`, `src/pipeline/inversion.rs`, `src/pipeline/masking.rs` \u2026 since the checked dff62e2 (13 commits)",
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bids/naming.rs`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs` \u2026 since the checked 7473f09 (68 commits)"
+        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bids/naming.rs`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs` \u2026 since the checked 7473f09 (70 commits)"
        ]
       }
      ],
@@ -2965,7 +2977,7 @@
        "stale": true,
        "reasons": [
         "QSM.rs main changed `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs`, `src/pipeline/inversion.rs`, `src/pipeline/masking.rs` \u2026 since the checked dff62e2 (13 commits)",
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bids/naming.rs`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs` \u2026 since the checked 7473f09 (68 commits)"
+        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bids/naming.rs`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs` \u2026 since the checked 7473f09 (70 commits)"
        ]
       }
      ],
@@ -6139,6 +6151,7 @@
   }
  },
  "releases": [
+  "v13.0.0",
   "v12.3.1",
   "v12.3.0",
   "v12.2.0",
@@ -19876,6 +19889,47 @@
    }
   ],
   "qsmnet": [
+   {
+    "release": "v13.0.0",
+    "date": "2026-12-06T23:49:19Z",
+    "qsmxt": {
+     "ref": "v13.0.0",
+     "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
+    },
+    "qsmrs": {
+     "ref": null,
+     "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+     "version": "0.46.0"
+    },
+    "datasets": [
+     {
+      "dataset": "sim",
+      "last": {
+       "date": "2026-12-06T23:49:19Z",
+       "result": "pass",
+       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47717440805",
+       "qsmrs": {
+        "ref": null,
+        "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+        "version": "0.46.0"
+       },
+       "qsmxt": {
+        "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
+       },
+       "nrmse": 0.0001348617486349763,
+       "max_abs": 1.8477439880371094e-06,
+       "correlation": 0.99999999999909,
+       "dice": null,
+       "release": "v13.0.0"
+      }
+     }
+    ],
+    "badge": {
+     "kind": "current",
+     "message": "< 0.001 % \u00b7 v13.0.0",
+     "color": "brightgreen"
+    }
+   },
    {
     "release": "v12.3.1",
     "date": "2026-12-02T07:37:59Z",
