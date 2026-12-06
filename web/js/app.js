@@ -579,6 +579,27 @@ function doiFor(registry, slug) {
 
 function val(run, key) { return run.metrics?.[key] ?? run[key]; }
 
+// Gap-free sub-matrix for the combination matrices (rows × cols, `has(row, col)` = that cell has a
+// value). Greedy: repeatedly drop the row or column with the most missing cells (ties: the one with
+// fewer filled cells, so the fewest values are lost), recounting after each drop, until none are
+// missing. Returns the kept rows/cols (input order) and what was hidden, in drop order.
+function pruneIncomplete(rows, cols, has) {
+  rows = rows.slice(); cols = cols.slice();
+  const hiddenRows = [], hiddenCols = [];
+  for (;;) {
+    let worst = null;
+    const consider = (kind, name, miss, fill) => {
+      if (miss && (!worst || miss > worst.miss || (miss === worst.miss && fill < worst.fill))) worst = { kind, name, miss, fill };
+    };
+    rows.forEach((r) => { const f = cols.filter((c) => has(r, c)).length; consider("row", r, cols.length - f, f); });
+    cols.forEach((c) => { const f = rows.filter((r) => has(r, c)).length; consider("col", c, rows.length - f, f); });
+    if (!worst) break;
+    const [list, hid] = worst.kind === "row" ? [rows, hiddenRows] : [cols, hiddenCols];
+    list.splice(list.indexOf(worst.name), 1); hid.push(worst.name);
+  }
+  return { rows, cols, hiddenRows, hiddenCols };
+}
+
 // Robust [lo,hi] colour-scale window via Tukey fences: a few extreme outliers saturate at the ends
 // instead of crushing everyone else into one colour. Shared by the leaderboard matrix and the
 // submission-page metric ranks so their colouring matches. Falls back to min/max when too few points.
