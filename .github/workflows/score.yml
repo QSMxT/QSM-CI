@@ -245,7 +245,7 @@ jobs:
           ph = os.environ['PHANTOM']
           d = json.load(open('scripts/datasets.json'))[ph]
           osf = (os.environ.get(d['osf_env']) if d.get('osf_env') else None) or d.get('osf_file') or ''
-          print(f"zipkey=osf-{ph}-{osf}")
+          print(f"zipkey=osf-{ph}-{osf}" + (f"-{d['sha256'][:12]}" if d.get('sha256') else ""))
           print(f"path={d['path']}")
           # sim runs the QSM composed matrix; chisep runs the GRE-only composed matrix (R2′
           # generators × χ-sep methods); in-vivo is isolated-only (no composable GT boundary).

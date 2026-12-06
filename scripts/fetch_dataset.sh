@@ -74,6 +74,12 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
 zip="${OSF_ZIP:-$tmp/bids.zip}"
+# A cached zip that no longer matches the registry's sha256 (the entry was repointed at new bytes,
+# e.g. a repacked acquisition) is dropped and downloaded again, never used.
+if [ -f "$zip" ] && [ -n "${SHA256:-}" ] && [ "$(sha256sum "$zip" | cut -d' ' -f1)" != "$SHA256" ]; then
+  echo "[fetch_dataset] cached zip $zip does not match the registry's sha256; downloading it again" >&2
+  rm -f "$zip"
+fi
 if [ -f "$zip" ]; then
   echo "[fetch_dataset] using cached zip $zip"
 else

@@ -179,7 +179,7 @@ jobs:
           osf = (os.environ.get(d['osf_env']) if d.get('osf_env') else None) or d.get('osf_file') or ''
           print(f"fetch_track={ph}")
           print(f"dataset={d['path']}")
-          print(f"zipkey=osf-{ph}-{osf}")
+          print(f"zipkey=osf-{ph}-{osf}" + (f"-{d['sha256'][:12]}" if d.get('sha256') else ""))
           PY
           # Dipole methods are the only stage scored on the in-vivo track, so only they get the extra
           # invivo smoke leg below.

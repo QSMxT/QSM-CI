@@ -346,7 +346,7 @@ jobs:
           import json, os
           ph = os.environ['PHANTOM']
           d = json.load(open('scripts/datasets.json'))[ph]
-          print(f"zipkey=osf-{ph}-{d.get('osf_file', '')}")
+          print(f"zipkey=osf-{ph}-{d.get('osf_file', '')}" + (f"-{d['sha256'][:12]}" if d.get('sha256') else ""))
           print(f"path={d['path']}")
           PY
       - name: Cache OSF dataset zip
