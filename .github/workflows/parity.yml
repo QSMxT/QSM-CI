@@ -242,6 +242,15 @@ jobs:
         if: needs.plan.outputs.release == ''
         with:
           targets: x86_64-unknown-linux-musl
+      # QSMxT pins its Rust in rust-toolchain.toml (QSMxT#640, from v12.3.0), so cargo in qsmxt/ runs
+      # that toolchain, not the stable one above: give it the musl target too (rustup installs the
+      # pinned toolchain first). Without this the build stops at "can't find crate for `core`".
+      - name: Add the musl target to QSMxT's pinned toolchain
+        if: needs.plan.outputs.release == ''
+        working-directory: qsmxt
+        run: |
+          rustup toolchain install || true
+          rustup target add x86_64-unknown-linux-musl
       - name: Install musl tools
         if: needs.plan.outputs.release == ''
         run: sudo apt-get update && sudo apt-get install -y musl-tools
