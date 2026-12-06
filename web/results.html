@@ -367,6 +367,12 @@
               <div class="heat-legend h-2.5 w-40 rounded-full ring-1 ring-inset ring-black/5" :class="{rev: METRICS[metric].better==='lower'}"></div>
               <span x-text="(METRICS[metric].better==='higher'?'better':'worse')"></span>
               <span class="ml-2 tabular-nums" x-text="'range '+fmt(matrix.lo,metric)+' – '+fmt(matrix.hi,metric)"></span>
+              <label class="ml-auto inline-flex items-center gap-1.5 cursor-pointer select-none" :data-tip="matrix.hiddenRows.length || matrix.hiddenCols.length ? 'Hidden: ' + [...matrix.hiddenRows, ...matrix.hiddenCols].join(', ') : 'Rows and columns without a value in every cell are hidden by default so the matrix has no gaps.'">
+                <input type="checkbox" x-model="showIncomplete" class="rounded border-gray-300 text-emerald-600 focus:ring-emerald-500">
+                Show incomplete rows/columns
+                <span x-show="!showIncomplete && (matrix.hiddenRows.length || matrix.hiddenCols.length)" class="text-gray-400"
+                      x-text="`(${matrix.hiddenRows.length} row(s), ${matrix.hiddenCols.length} column(s) hidden)`"></span>
+              </label>
             </div>
           </div>
         </template>
@@ -1364,9 +1370,9 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
               <div class="mt-4 flex flex-wrap items-center gap-3 text-xs text-gray-500">
                 <span x-text="`${reproMatrix.n} combination(s)`"></span>
                 <label class="inline-flex items-center gap-1.5 cursor-pointer select-none" :data-tip="reproMatrix.hiddenRows.length || reproMatrix.hiddenCols.length ? 'Hidden: ' + [...reproMatrix.hiddenRows, ...reproMatrix.hiddenCols].join(', ') : 'Rows and columns without a value in every cell are hidden by default so the matrix has no gaps.'">
-                  <input type="checkbox" x-model="reproShowIncomplete" class="rounded border-gray-300 text-emerald-600 focus:ring-emerald-500">
+                  <input type="checkbox" x-model="showIncomplete" class="rounded border-gray-300 text-emerald-600 focus:ring-emerald-500">
                   Show incomplete rows/columns
-                  <span x-show="!reproShowIncomplete && (reproMatrix.hiddenRows.length || reproMatrix.hiddenCols.length)" class="text-gray-400"
+                  <span x-show="!showIncomplete && (reproMatrix.hiddenRows.length || reproMatrix.hiddenCols.length)" class="text-gray-400"
                         x-text="`(${reproMatrix.hiddenRows.length} row(s), ${reproMatrix.hiddenCols.length} column(s) hidden)`"></span>
                 </label>
                 <span class="inline-flex items-center gap-2">
@@ -1803,7 +1809,7 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
         // harmonization (repro) dataset state
         reproView: "protocols", reproData: null, reproProto: "all", reproSortKey: "inter", reproDir: "asc", reproMinXsim: 0,
         reproStat: "median", reproPipeView: "matrix", reproFmap: "",   // pipelines subtab: median|mean, matrix|table, matrix field-mapping axis ("" = default, see _reproFmap())
-        reproShowIncomplete: false,   // combination matrix: false = drop rows/columns with gaps (see reproMatrix)
+        showIncomplete: false,   // combination matrices (in-silico + harmonization): false = drop rows/columns with gaps (pruneIncomplete)
         reproSigned: false,   // protocols + pipelines subtabs: show the signed slope deviation a−1 instead of |a−1|
         reproSubject: "all", reproScanPair: "all",   // every analysis subtab: one subject (or all, pooled) and one inter-scanner pair "<a>|<b>" (or all)
         reproMetric: { vd: "inter", attr: "inter", va: "inter", heat: "inter", glob: "inter", proto: "inter" }, reproHeatAxis: "dipole", reproHighlight: "",   // Findings: per-figure repro class + heatmap stage axis + frontier highlight
@@ -2480,7 +2486,7 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
           return fms.includes(this.REPRO_DEFAULT_FMAP) ? this.REPRO_DEFAULT_FMAP : (fms[0] || "");
         },
         get reproMatrix() {
-          const key = [this._reproFKey, this.reproFmap, this.reproSortKey, this.reproStat, this.reproProto, this.reproMinXsim, this.reproSigned, this.reproShowIncomplete,
+          const key = [this._reproFKey, this.reproFmap, this.reproSortKey, this.reproStat, this.reproProto, this.reproMinXsim, this.reproSigned, this.showIncomplete,
                        Object.keys(this._reproPipes()).length, this.algos.length].join("|");
           return _cache("reproMatrix", key, () => {
             const pipes = this._reproPipes(), simX = this._simXsimMap(), fm = this._reproFmap();
@@ -2497,23 +2503,12 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
               by[q[1] + "|" + q[2]] = { slug, v: this._reproCellVal(slug, node, simX) };
             }
             // Gaps: unless "show incomplete" is on, drop rows (inversions) and columns (background
-            // removals) until every remaining cell has a value. Greedy: repeatedly drop the row or
-            // column with the most missing cells (ties: the one with fewer filled cells, so the fewest
-            // values are lost), recomputed after each drop. Hidden names are listed under the matrix.
-            const hiddenRows = [], hiddenCols = [];
-            const has = (b, d) => by[b + "|" + d] && by[b + "|" + d].v != null;
-            if (!this.reproShowIncomplete) {
-              for (;;) {
-                let worst = null;
-                const consider = (kind, name, miss, fill) => {
-                  if (miss && (!worst || miss > worst.miss || (miss === worst.miss && fill < worst.fill))) worst = { kind, name, miss, fill };
-                };
-                dips.forEach((d) => { const f = bfrs.filter((b) => has(b, d)).length; consider("row", d, bfrs.length - f, f); });
-                bfrs.forEach((b) => { const f = dips.filter((d) => has(b, d)).length; consider("col", b, dips.length - f, f); });
-                if (!worst) break;
-                const [list, hid] = worst.kind === "row" ? [dips, hiddenRows] : [bfrs, hiddenCols];
-                list.splice(list.indexOf(worst.name), 1); hid.push(worst.name);
-              }
+            // removals) until every remaining cell has a value (pruneIncomplete, app.js).
+            let hiddenRows = [], hiddenCols = [];
+            if (!this.showIncomplete) {
+              const p = pruneIncomplete(dips, bfrs, (d, b) => by[b + "|" + d]?.v != null);
+              dips.splice(0, dips.length, ...p.rows); bfrs.splice(0, bfrs.length, ...p.cols);
+              hiddenRows = p.hiddenRows; hiddenCols = p.hiddenCols;
               for (const k of Object.keys(by)) { const [b, d] = k.split("|"); if (!bfrs.includes(b) || !dips.includes(d)) delete by[k]; }
             }
             const better = this.REPRO_MATRIX_METRICS[this.reproSortKey]?.better || "lower";
@@ -3609,11 +3604,22 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
             });
         },
         get matrix() {
-          return _cache("matrix", this.fmap + "|" + this.metric + "|" + this.runs.length + "|" + this.algos.length, () => {
-            const rs = this.runs.filter((r) => r.mode === "composed" && r.combo && r.combo.bfr && r.combo.dipole && (r.combo.field_mapping || "gt") === this.fmap);
-            const bfrs = [...new Set(rs.map((r) => r.combo.bfr))];
-            const dips = [...new Set(rs.map((r) => r.combo.dipole))];
+          return _cache("matrix", this.fmap + "|" + this.metric + "|" + this.showIncomplete + "|" + this.runs.length + "|" + this.algos.length, () => {
+            let rs = this.runs.filter((r) => r.mode === "composed" && r.combo && r.combo.bfr && r.combo.dipole && (r.combo.field_mapping || "gt") === this.fmap);
+            let bfrs = [...new Set(rs.map((r) => r.combo.bfr))];
+            let dips = [...new Set(rs.map((r) => r.combo.dipole))];
             const cell = {}; rs.forEach((r) => { cell[r.combo.bfr + "|" + r.combo.dipole] = r; });
+            // Gaps (no run, or a finished run without this metric) are hidden unless "show incomplete"
+            // is on: pruneIncomplete (app.js) drops rows/columns until none are left. A DNF is a result,
+            // not a gap, so it stays.
+            let hiddenRows = [], hiddenCols = [];
+            if (!this.showIncomplete) {
+              // a metric no cell has (e.g. one not computed for this dataset) only asks for a run
+              const anyVal = rs.some((r) => val(r, this.metric) != null);
+              const p = pruneIncomplete(dips, bfrs, (d, b) => { const r = cell[b + "|" + d]; return !!r && (!anyVal || r.status === "DNF" || val(r, this.metric) != null); });
+              dips = p.rows; bfrs = p.cols; hiddenRows = p.hiddenRows; hiddenCols = p.hiddenCols;
+              rs = rs.filter((r) => bfrs.includes(r.combo.bfr) && dips.includes(r.combo.dipole));
+            }
             const [lo, hi] = robustRange(rs.map((r) => val(r, this.metric)));
             const better = METRICS[this.metric]?.better || "higher";
             const good = (r) => { const v = r ? val(r, this.metric) : null; if (v == null) return null; const t = hi === lo ? 0.5 : (v - lo) / (hi - lo); return better === "lower" ? 1 - t : t; };
@@ -3629,7 +3635,8 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
                 cells.push(run ? { k: "c|" + c + "|" + rw, t: "cell", run } : { k: "x|" + c + "|" + rw, t: "empty" });
               });
             });
-            return { rows, cols, cell, lo, hi, cells };
+            return { rows, cols, cell, lo, hi, cells,
+                     hiddenRows: hiddenRows.map((x) => this.algoName(x)), hiddenCols: hiddenCols.map((x) => this.algoName(x)) };
           });
         },
         get combinedAlgos() {
