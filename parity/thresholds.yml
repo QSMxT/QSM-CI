@@ -251,8 +251,17 @@ pairs:
         # Was NRMSE 0.01666 %, max |Δ| 1.65e-04 ppm, p99 |Δ| 2.1e-05 ppm on the old input (run
         # 41256314678; limits 0.519 / 0.000207 / 2.68e-05). Measured: NRMSE 0.02599 %, r 1.000000,
         # max |Δ| 2.33e-04 ppm, p99 |Δ| 2.7e-05 ppm.
-        chimap: { nrmse_max: 0.529, correlation_min: 0.989, max_abs_max: 0.000292, p99_abs_max: 3.42e-05 }
-        measured: { main: "run 43587544111: QSMxT v12.0.0 2c1485a, QSM.rs v0.42.0 1c38ad9, baseline on the v12 chained input (limits)" }
+        # Re-baselined again (2026-12-07) for the same reason: 30204e4 (QSM-CI#465) made laplacian-qsmrs
+        # remove the echoes' phase offsets by default (MCPC-3D-S, QSMxT v12.2.0's default), which
+        # changed this chained input from QSMxT v12.3.0's release run on (total field 25 % NRMSE from
+        # the old one). The candidate is unchanged: qsmxt v12.2.0 and v13.0.0 give bit-identical χ on
+        # the new local field. Was NRMSE 0.02599 %, max |Δ| 2.33e-04 ppm on the v12 input. Measured on
+        # the new input (v12.3.0, v12.3.1, v13.0.0 release runs, identical): NRMSE 0.02507 %,
+        # r 1.000000, max |Δ| 3.64e-04 ppm, p99 |Δ| 2.58e-05 ppm.
+        chimap: { nrmse_max: 0.528, correlation_min: 0.989, max_abs_max: 0.000456, p99_abs_max: 3.23e-05 }
+        measured:
+          main: "run 43587544111: QSMxT v12.0.0 2c1485a, QSM.rs v0.42.0 1c38ad9, baseline on the v12 chained input"
+          offsets: "run 47711990794: QSMxT v13.0.0 1946aa1, QSM.rs v0.46.0 13edc2b, on the phase-offset-removed chained input (limits)"
   vsharp:
     reference: vsharp-sti
     candidate: vsharp-qsmrs
@@ -1133,9 +1142,16 @@ pairs:
       s002001-site1-achieva-bridge-run1:
         reference_prefix: [laplacian-qsmrs, vsharp-qsmrs]
         feed: { localfield: localfield }
-        # Measured: NRMSE 0.00141 %, r 1.000000, max |Δ| 2.8e-05 ppm, p99 |Δ| 2.5e-06 ppm.
-        chimap: { nrmse_max: 0.502, correlation_min: 0.989, max_abs_max: 8.4e-05, p99_abs_max: 7.5e-06 }
-        measured: { main: "run 41190020480: QSMxT main 9cfe3f9, QSM.rs main 15c938f (limits)" }
+        # Was measured on the earlier chained input: NRMSE 0.00141 %, max |Δ| 2.8e-05 ppm, p99 2.5e-06
+        # ppm (limits 0.502 / 8.4e-05 / 7.5e-06). 30204e4 (QSM-CI#465: laplacian-qsmrs removes phase
+        # offsets by default) changed the input from QSMxT v12.3.0 on. On the new input the agreement
+        # depends on the runner: v12.3.1's run gave max |Δ| 3.5e-05 ppm, v12.3.0's and v13.0.0's
+        # 8.72e-05 ppm (NRMSE 0.0024 %, r 1.000000, p99 3.3e-06 ppm), with the same qsm-core in
+        # v12.3.0 and v12.3.1. Limits from the larger (models margin).
+        chimap: { nrmse_max: 0.503, correlation_min: 0.989, max_abs_max: 0.000262, p99_abs_max: 9.8e-06 }
+        measured:
+          main: "run 41190020480: QSMxT main 9cfe3f9, QSM.rs main 15c938f"
+          offsets: "run 47711990794: QSMxT v13.0.0 1946aa1, QSM.rs v0.46.0 13edc2b, on the phase-offset-removed chained input (limits)"
       sim:
         # Measured: NRMSE 0.00087 %, r 1.000000, max |Δ| 7.2e-06 ppm, p99 |Δ| 8.2e-07 ppm (runs
         # 41190020480 and 41642974449), and NRMSE 0.0016 %, max |Δ| 1.5e-05 ppm, p99 |Δ| 1.6e-06 ppm
