@@ -390,6 +390,10 @@ pairs:
       # sim: in-vivo limits only for this release (decision 2026-11-12); sim not measured yet
       # The acquisition these limits were measured on (OSF v2: ImagingFrequency, Manufacturer, the
       # fidelity cases' R2′; QSM-CI#437). Was keyed to prisma-bridge-run1 (MGH), a different scan.
+      # Every toolbox-pipeline pair needs that v2 pack (scripts/datasets.json: `….v2.zip`). The
+      # site-numbered republish of 25 Nov 2026 (8524cef) uploaded the version-1 inputs under the new
+      # name, without them: from QSMxT v12.3.0 the χ-separation references stopped (no r2prime.nii.gz)
+      # and the others scaled χ by 2.8948/3 T (γ·B0 against the nominal 3 T without ImagingFrequency).
       s005001-site5-prisma-bridge-run1:      # Siemens Prisma, ImagingFrequency from its dcm2niix sidecar
         # 2026-11-11, inside the dataset mask, against the reference run locally at 8 threads: χ NRMSE
         # 0.0029 %, max |Δ| 7.4e-5 ppm, p99 4.8e-6 ppm; mask identical; total and local field ≤ 1.1e-5 ppm.
