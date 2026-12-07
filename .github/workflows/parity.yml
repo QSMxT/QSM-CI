@@ -87,6 +87,7 @@ defaults:
 
 permissions:
   contents: read   # only the `record` job commits (job-level contents: write)
+  actions: read    # the report reads when this run started (the records' date)
 
 env:
   SETUPTOOLS_SCM_PRETEND_VERSION: "0.0.0"   # shallow checkout has no tags for setuptools-scm
@@ -575,13 +576,18 @@ jobs:
           TRACK: ${{ needs.plan.outputs.track }}
           RELEASE: ${{ needs.plan.outputs.release }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p results
+          # Records are dated when the run started, not when it records: the newest record is a
+          # pair's result, and a long run that records late must not replace a newer run's (#484).
+          STARTED=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" -q '.run_started_at // .created_at' 2>/dev/null || true)
+          [ -n "$STARTED" ] || STARTED=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           B=""; [ "$BASELINE" = true ] && B="--baseline"
           BUILD=""; [ -f qsmxt-build/built.json ] && BUILD="--build qsmxt-build/built.json"
           T="--track dev"; [ "$TRACK" = released ] && T="--track released --release $RELEASE"
           python3 scripts/parity.py report --artifacts results --matrix "$MATRIX" $B $BUILD $T \
-            --date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --run-id "$GITHUB_RUN_ID" --run-url "$RUN_URL" \
+            --date "$STARTED" --run-id "$GITHUB_RUN_ID" --run-url "$RUN_URL" \
             --qsmci-commit "$GITHUB_SHA" --qsmrs-ref "$QSMRS_REF" --qsmxt-ref "$QSMXT_REF" \
             --out parity-records.json --summary summary.md
           cat summary.md >> "$GITHUB_STEP_SUMMARY"
