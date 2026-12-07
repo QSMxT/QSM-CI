@@ -18,14 +18,8 @@
     "version": "0.46.0",
     "commit": "13edc2b213b37863151d729d2d00dd37773d266a"
    },
-   "stale": [
-    "ilsqr",
-    "xqsm"
-   ],
-   "rerun": [
-    "ilsqr",
-    "xqsm"
-   ],
+   "stale": [],
+   "rerun": [],
    "pairs": [
     {
      "pair": "qsmart",
@@ -97,15 +91,15 @@
      "reference": "ilsqr-sti",
      "candidate": "ilsqr-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-ilsqr",
      "datasets": [
       {
        "dataset": "s002001-site1-achieva-bridge-run1",
        "last": {
-        "date": "2026-12-07T02:00:33Z",
-        "result": "fail",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+        "date": "2026-12-07T03:31:17Z",
+        "result": "pass",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47741538716",
         "qsmrs": {
          "ref": null,
          "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -114,25 +108,22 @@
         "qsmxt": {
          "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
         },
-        "nrmse": 0.02506946140973753,
-        "max_abs": 0.0003642551600933075,
-        "correlation": 0.9999999688583859,
+        "nrmse": 0.0250713580255105,
+        "max_abs": 0.00036465004086494446,
+        "correlation": 0.9999999688574569,
         "dice": null,
-        "release": "v13.0.0",
-        "why": "chimap max_abs 0.0003643 ppm (limit <= 0.000292 ppm)"
+        "release": "v13.0.0"
        },
-       "rerun": true,
-       "stale": true,
-       "reasons": [
-        "the pair's settings or limits for this dataset changed since"
-       ]
+       "rerun": false,
+       "stale": false,
+       "reasons": []
       },
       {
        "dataset": "sim",
        "last": {
-        "date": "2026-12-07T02:00:33Z",
+        "date": "2026-12-07T03:31:17Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47741538716",
         "qsmrs": {
          "ref": null,
          "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -141,9 +132,9 @@
         "qsmxt": {
          "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
         },
-        "nrmse": 0.0023784845504688378,
+        "nrmse": 0.0023784845504688287,
         "max_abs": 8.988380432128906e-05,
-        "correlation": 0.9999999999993627,
+        "correlation": 0.9999999999993617,
         "dice": null,
         "release": "v13.0.0"
        },
@@ -152,11 +143,10 @@
        "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=ilsqr -f dataset=configured -f qsmxt_release=v13.0.0",
      "badge": {
-      "kind": "failing",
-      "message": "failing \u00b7 v13.0.0",
-      "color": "red"
+      "kind": "current",
+      "message": "0.025 % \u00b7 v13.0.0",
+      "color": "brightgreen"
      }
     },
     {
@@ -1774,15 +1764,15 @@
      "reference": "xqsm",
      "candidate": "xqsm-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-xqsm",
      "datasets": [
       {
        "dataset": "s002001-site1-achieva-bridge-run1",
        "last": {
-        "date": "2026-12-07T02:00:33Z",
-        "result": "fail",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+        "date": "2026-12-07T03:31:17Z",
+        "result": "pass",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47741538716",
         "qsmrs": {
          "ref": null,
          "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -1795,21 +1785,18 @@
         "max_abs": 8.724629878997803e-05,
         "correlation": 0.9999999996974738,
         "dice": null,
-        "release": "v13.0.0",
-        "why": "chimap max_abs 8.725e-05 ppm (limit <= 8.4e-05 ppm)"
+        "release": "v13.0.0"
        },
-       "rerun": true,
-       "stale": true,
-       "reasons": [
-        "the pair's settings or limits for this dataset changed since"
-       ]
+       "rerun": false,
+       "stale": false,
+       "reasons": []
       },
       {
        "dataset": "sim",
        "last": {
-        "date": "2026-12-07T02:00:33Z",
+        "date": "2026-12-07T03:31:17Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47741538716",
         "qsmrs": {
          "ref": null,
          "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -1818,9 +1805,9 @@
         "qsmxt": {
          "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
         },
-        "nrmse": 0.001641430456129324,
-        "max_abs": 1.4964491128921509e-05,
-        "correlation": 0.9999999998700017,
+        "nrmse": 0.000865919204080593,
+        "max_abs": 7.197260856628418e-06,
+        "correlation": 0.9999999999635204,
         "dice": null,
         "release": "v13.0.0"
        },
@@ -1829,11 +1816,10 @@
        "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=xqsm -f dataset=configured -f qsmxt_release=v13.0.0",
      "badge": {
-      "kind": "failing",
-      "message": "failing \u00b7 v13.0.0",
-      "color": "red"
+      "kind": "current",
+      "message": "0.0024 % \u00b7 v13.0.0",
+      "color": "brightgreen"
      }
     },
     {
@@ -13046,7 +13032,7 @@
   "ilsqr": [
    {
     "release": "v13.0.0",
-    "date": "2026-12-07T02:00:33Z",
+    "date": "2026-12-07T03:31:17Z",
     "qsmxt": {
      "ref": "v13.0.0",
      "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
@@ -13060,9 +13046,9 @@
      {
       "dataset": "s002001-site1-achieva-bridge-run1",
       "last": {
-       "date": "2026-12-07T02:00:33Z",
-       "result": "fail",
-       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+       "date": "2026-12-07T03:31:17Z",
+       "result": "pass",
+       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47741538716",
        "qsmrs": {
         "ref": null,
         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -13071,20 +13057,19 @@
        "qsmxt": {
         "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
        },
-       "nrmse": 0.02506946140973753,
-       "max_abs": 0.0003642551600933075,
-       "correlation": 0.9999999688583859,
+       "nrmse": 0.0250713580255105,
+       "max_abs": 0.00036465004086494446,
+       "correlation": 0.9999999688574569,
        "dice": null,
-       "release": "v13.0.0",
-       "why": "chimap max_abs 0.0003643 ppm (limit <= 0.000292 ppm)"
+       "release": "v13.0.0"
       }
      },
      {
       "dataset": "sim",
       "last": {
-       "date": "2026-12-07T02:00:33Z",
+       "date": "2026-12-07T03:31:17Z",
        "result": "pass",
-       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47741538716",
        "qsmrs": {
         "ref": null,
         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -13093,18 +13078,18 @@
        "qsmxt": {
         "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
        },
-       "nrmse": 0.0023784845504688378,
+       "nrmse": 0.0023784845504688287,
        "max_abs": 8.988380432128906e-05,
-       "correlation": 0.9999999999993627,
+       "correlation": 0.9999999999993617,
        "dice": null,
        "release": "v13.0.0"
       }
      }
     ],
     "badge": {
-     "kind": "failing",
-     "message": "failing \u00b7 v13.0.0",
-     "color": "red"
+     "kind": "current",
+     "message": "0.025 % \u00b7 v13.0.0",
+     "color": "brightgreen"
     }
    },
    {
@@ -34488,7 +34473,7 @@
   "xqsm": [
    {
     "release": "v13.0.0",
-    "date": "2026-12-07T02:00:33Z",
+    "date": "2026-12-07T03:31:17Z",
     "qsmxt": {
      "ref": "v13.0.0",
      "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
@@ -34502,9 +34487,9 @@
      {
       "dataset": "s002001-site1-achieva-bridge-run1",
       "last": {
-       "date": "2026-12-07T02:00:33Z",
-       "result": "fail",
-       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+       "date": "2026-12-07T03:31:17Z",
+       "result": "pass",
+       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47741538716",
        "qsmrs": {
         "ref": null,
         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -34517,16 +34502,15 @@
        "max_abs": 8.724629878997803e-05,
        "correlation": 0.9999999996974738,
        "dice": null,
-       "release": "v13.0.0",
-       "why": "chimap max_abs 8.725e-05 ppm (limit <= 8.4e-05 ppm)"
+       "release": "v13.0.0"
       }
      },
      {
       "dataset": "sim",
       "last": {
-       "date": "2026-12-07T02:00:33Z",
+       "date": "2026-12-07T03:31:17Z",
        "result": "pass",
-       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47741538716",
        "qsmrs": {
         "ref": null,
         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -34535,18 +34519,18 @@
        "qsmxt": {
         "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
        },
-       "nrmse": 0.001641430456129324,
-       "max_abs": 1.4964491128921509e-05,
-       "correlation": 0.9999999998700017,
+       "nrmse": 0.000865919204080593,
+       "max_abs": 7.197260856628418e-06,
+       "correlation": 0.9999999999635204,
        "dice": null,
        "release": "v13.0.0"
       }
      }
     ],
     "badge": {
-     "kind": "failing",
-     "message": "failing \u00b7 v13.0.0",
-     "color": "red"
+     "kind": "current",
+     "message": "0.0024 % \u00b7 v13.0.0",
+     "color": "brightgreen"
     }
    },
    {

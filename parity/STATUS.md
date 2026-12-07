@@ -12,8 +12,8 @@ The latest QSMxT release against each verified original. A release does not chan
 |---|---|---|---|---|---|---|---|
 | `qsmart` | `qsmart-matlab` → `qsmart-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.7947% | ✅ current |
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.3588% | ✅ current |
-| `ilsqr` | `ilsqr-sti` → `ilsqr-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ❌ fail | 0.02507% | ⚠️ stale: the pair's settings or limits for this dataset changed since |
-|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.002378% | ✅ current |
+| `ilsqr` | `ilsqr-sti` → `ilsqr-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47741538716) | v0.46.0 `13edc2b` | ✅ pass | 0.02507% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47741538716) | v0.46.0 `13edc2b` | ✅ pass | 0.002378% | ✅ current |
 | `vsharp` | `vsharp-sti` → `vsharp-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.0002406% | ✅ current |
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.0009001% | ✅ current |
 | `iharperella` | `iharperella-sti` → `iharperella-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.0002709% | ✅ current |
@@ -61,8 +61,8 @@ The latest QSMxT release against each verified original. A release does not chan
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 1.645% | ✅ current |
 | `tgv` | `tgv-tgvjl` → `tgv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.0002267% | ✅ current |
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.0003668% | ✅ current |
-| `xqsm` | `xqsm` → `xqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ❌ fail | 0.002446% | ⚠️ stale: the pair's settings or limits for this dataset changed since |
-|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.001641% | ✅ current |
+| `xqsm` | `xqsm` → `xqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47741538716) | v0.46.0 `13edc2b` | ✅ pass | 0.002446% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47741538716) | v0.46.0 `13edc2b` | ✅ pass | 0.0008659% | ✅ current |
 | `qsmnet` | `qsmnet` → `qsmnet-qsmrs` | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47733422021) | v0.46.0 `13edc2b` | ✅ pass | 0.0001352% | ✅ current |
 | `qsmnet-plus` | `qsmnet-plus` → `qsmnet-plus-qsmrs` | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.0002079% | ✅ current |
 | `lpcnn` | `lpcnn` → `lpcnn-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.009142% | ✅ current |
@@ -117,12 +117,6 @@ The latest QSMxT release against each verified original. A release does not chan
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.0007665% | ✅ current |
 | `tfi` | `tfi-cornell` → `tfi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47737933069) | v0.46.0 `13edc2b` | ✅ pass | 7.415% | ✅ current |
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47737933069) | v0.46.0 `13edc2b` | ✅ pass | 3.606% | ✅ current |
-
-Run the flagged pairs against v13.0.0:
-
-```bash
-gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=ilsqr,xqsm -f dataset=configured -f qsmxt_release=v13.0.0
-```
 
 ## Development: QSMxT main × QSM.rs main
 
@@ -277,7 +271,7 @@ No original code to check against (QSMxT/QSM-CI#302; tested against ground truth
 | `hdqsm` | 0.0015 % · v13.0.0 | 0.0015 % · v12.3.1 | 0.0015 % · v12.3.0 | 0.0015 % · v12.2.0 | 0.0015 % · v12.1.0 | 0.0015 % · v12.0.0 | 0.0015 % · v11.0.0 | failing · v10.0.0 |
 | `heidi` | failing · v13.0.0 | 0.14 % · v12.3.1 | 0.16 % · v12.3.0 | 0.16 % · v12.2.0 | 0.11 % · v12.1.0 | 0.16 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 · no denoise_reference_itk |
 | `iharperella` | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | not in v11.0.0 | failing · v10.0.0 |
-| `ilsqr` | failing · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 0.026 % · v12.2.0 | 0.026 % · v12.1.0 | 0.026 % · v12.0.0 | 0.017 % · v11.0.0 | failing · v10.0.0 |
+| `ilsqr` | 0.025 % · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 0.026 % · v12.2.0 | 0.026 % · v12.1.0 | 0.026 % · v12.0.0 | 0.017 % · v11.0.0 | failing · v10.0.0 |
 | `iqfm` | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
 | `iqsm` | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
 | `iqsm-plus` | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
@@ -325,4 +319,4 @@ No original code to check against (QSMxT/QSM-CI#302; tested against ground truth
 | `vsharp-qsmjl` | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 · no ball, no radius_step |
 | `wavesep` | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
 | `whqsm` | 0.0033 % · v13.0.0 | 0.0033 % · v12.3.1 | 0.0033 % · v12.3.0 | 0.0034 % · v12.2.0 | 0.0034 % · v12.1.0 | 0.0034 % · v12.0.0 | 0.0038 % · v11.0.0 | failing · v10.0.0 |
-| `xqsm` | failing · v13.0.0 | 0.0018 % · v12.3.1 | failing · v12.3.0 | 0.0018 % · v12.2.0 | 0.0018 % · v12.1.0 | 0.0018 % · v12.0.0 | 0.0014 % · v11.0.0 | 0.0016 % · v10.0.0 |
+| `xqsm` | 0.0024 % · v13.0.0 | 0.0018 % · v12.3.1 | failing · v12.3.0 | 0.0018 % · v12.2.0 | 0.0018 % · v12.1.0 | 0.0018 % · v12.0.0 | 0.0014 % · v11.0.0 | 0.0016 % · v10.0.0 |
