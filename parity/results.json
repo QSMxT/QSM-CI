@@ -13047,58 +13047,6 @@
   {
    "pair": "heidi",
    "dataset": "s005001-site5-prisma-bridge-run1",
-   "track": "released",
-   "release": "v13.0.0",
-   "date": "2026-12-07T02:00:33Z",
-   "run_id": "47711990794",
-   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
-   "qsmci_commit": "34e4af8150f020fac4cd3a26df53763d40bed19b",
-   "thresholds": "a3c095c4f0b3",
-   "reference": {
-    "slug": "heidi",
-    "image": "ghcr.io/astewartau/qsm-ci/heidi@sha256:69f572266b7f232d35fc269774f547f2cd81ae4cdb98c1ed35cdd33290a1a1a6",
-    "digest": "sha256:69f572266b7f232d35fc269774f547f2cd81ae4cdb98c1ed35cdd33290a1a1a6",
-    "id": "sha256:69f572266b7f232d35fc269774f547f2cd81ae4cdb98c1ed35cdd33290a1a1a6"
-   },
-   "candidate": {
-    "slug": "heidi-qsmrs",
-    "image": "qsmxt-under-test:47711990794-j85",
-    "digest": "sha256:1f88afc98f18de323154f554421db82cb5628b2ad61df73b0a38e62bbe35490d",
-    "qsmxt": "qsmxt 13.0.0"
-   },
-   "qsmrs": {
-    "ref": null,
-    "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
-    "version": "0.46.0"
-   },
-   "qsmxt": {
-    "ref": "v13.0.0",
-    "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
-   },
-   "set": {
-    "candidate": {
-     "denoise_reference_itk": "true"
-    }
-   },
-   "result": "fail",
-   "metrics": {
-    "chimap": {
-     "kind": "continuous",
-     "nrmse": 0.2743135748312628,
-     "correlation": 0.9999962374937564,
-     "max_abs": 0.017068352550268173,
-     "p99_abs": 0.0001393590262159704,
-     "nonfinite": 0
-    }
-   },
-   "failed": [
-    "chimap max_abs 0.01707 ppm (limit <= 0.013 ppm)",
-    "chimap p99_abs 0.0001394 ppm (limit <= 0.000131 ppm)"
-   ]
-  },
-  {
-   "pair": "heidi",
-   "dataset": "s005001-site5-prisma-bridge-run1",
    "track": "dev",
    "date": "2026-12-07T02:46:00Z",
    "run_id": "47717420887",
@@ -13137,6 +13085,54 @@
      "kind": "continuous",
      "nrmse": 0.1403470316367713,
      "correlation": 0.9999990151476333,
+     "max_abs": 0.008012570440769196,
+     "p99_abs": 8.054533973336211e-05,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "heidi",
+   "dataset": "s005001-site5-prisma-bridge-run1",
+   "track": "released",
+   "release": "v13.0.0",
+   "date": "2026-12-07T06:18:43Z",
+   "run_id": "47741556368",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47741556368",
+   "qsmci_commit": "f04a337953c0a05574907619f7850dfb942f2292",
+   "thresholds": "a3c095c4f0b3",
+   "reference": {
+    "slug": "heidi",
+    "image": "ghcr.io/astewartau/qsm-ci/heidi@sha256:69f572266b7f232d35fc269774f547f2cd81ae4cdb98c1ed35cdd33290a1a1a6",
+    "digest": "sha256:69f572266b7f232d35fc269774f547f2cd81ae4cdb98c1ed35cdd33290a1a1a6",
+    "id": "sha256:69f572266b7f232d35fc269774f547f2cd81ae4cdb98c1ed35cdd33290a1a1a6"
+   },
+   "candidate": {
+    "slug": "heidi-qsmrs",
+    "image": "qsmxt-under-test:47741556368-j0",
+    "digest": "sha256:c6d3828a8929fdb7c61387b24fb24fbb6db8c8b9d9e31349631b0a2857e8f084",
+    "qsmxt": "qsmxt 13.0.0"
+   },
+   "qsmrs": {
+    "ref": null,
+    "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+    "version": "0.46.0"
+   },
+   "qsmxt": {
+    "ref": "v13.0.0",
+    "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
+   },
+   "set": {
+    "candidate": {
+     "denoise_reference_itk": "true"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.1403470316367706,
+     "correlation": 0.9999990151476393,
      "max_abs": 0.008012570440769196,
      "p99_abs": 8.054533973336211e-05,
      "nonfinite": 0

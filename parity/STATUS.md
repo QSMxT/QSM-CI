@@ -95,7 +95,7 @@ The latest QSMxT release against each verified original. A release does not chan
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.000216% | ✅ current |
 | `lsqr` | `lsqr` → `lsqr-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.1148% | ✅ current |
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.0003931% | ✅ current |
-| `heidi` | `heidi` → `heidi-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ❌ fail | 0.2743% | ✅ current |
+| `heidi` | `heidi` → `heidi-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47741556368) | v0.46.0 `13edc2b` | ✅ pass | 0.1403% | ✅ current |
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.1622% | ✅ current |
 | `ndi` | `ndi` → `ndi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 7.136e-05% | ✅ current |
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.001103% | ✅ current |
@@ -269,7 +269,7 @@ No original code to check against (QSMxT/QSM-CI#302; tested against ground truth
 | `fit-ppm-complex` | identical · v13.0.0 | identical · v12.3.1 | identical · v12.3.0 | identical · v12.2.0 | identical · v12.1.0 | identical · v12.0.0 | identical · v11.0.0 | not in v10.0.0 |
 | `hd-bet` | pass · v13.0.0 | pass · v12.3.1 | pass · v12.3.0 | pass · v12.2.0 | pass · v12.1.0 | pass · v12.0.0 | pass · v11.0.0 | pass · v10.0.0 |
 | `hdqsm` | 0.0015 % · v13.0.0 | 0.0015 % · v12.3.1 | 0.0015 % · v12.3.0 | 0.0015 % · v12.2.0 | 0.0015 % · v12.1.0 | 0.0015 % · v12.0.0 | 0.0015 % · v11.0.0 | failing · v10.0.0 |
-| `heidi` | failing · v13.0.0 | 0.14 % · v12.3.1 | 0.16 % · v12.3.0 | 0.16 % · v12.2.0 | 0.11 % · v12.1.0 | 0.16 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 · no denoise_reference_itk |
+| `heidi` | 0.16 % · v13.0.0 | 0.14 % · v12.3.1 | 0.16 % · v12.3.0 | 0.16 % · v12.2.0 | 0.11 % · v12.1.0 | 0.16 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 · no denoise_reference_itk |
 | `iharperella` | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | not in v11.0.0 | failing · v10.0.0 |
 | `ilsqr` | 0.025 % · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 0.026 % · v12.2.0 | 0.026 % · v12.1.0 | 0.026 % · v12.0.0 | 0.017 % · v11.0.0 | failing · v10.0.0 |
 | `iqfm` | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
