@@ -2351,13 +2351,25 @@
     {
      "qsmxt": {
       "ref": "main",
+      "commit": "e76b026f8690a1f080d0df475e2d9764ef295e6d"
+     },
+     "qsmrs": {
+      "version": null,
+      "commit": "ed45cf25b6dd861188c30cbba2b3bceda4bf638c"
+     },
+     "checks": 4,
+     "date": "2026-12-07T00:47:00Z"
+    },
+    {
+     "qsmxt": {
+      "ref": "main",
       "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
      },
      "qsmrs": {
       "version": null,
       "commit": "13edc2b213b37863151d729d2d00dd37773d266a"
      },
-     "checks": 100,
+     "checks": 96,
      "date": "2026-12-06T23:06:13Z"
     },
     {
@@ -2375,7 +2387,6 @@
    ],
    "stale": [
     "qsmart",
-    "ilsqr",
     "vsharp",
     "iharperella",
     "star",
@@ -2406,7 +2417,6 @@
     "laplacian",
     "romeo",
     "tgv",
-    "xqsm",
     "qsmnet",
     "qsmnet-plus",
     "lpcnn",
@@ -2512,66 +2522,58 @@
      "reference": "ilsqr-sti",
      "candidate": "ilsqr-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-ilsqr",
      "datasets": [
       {
        "dataset": "s002001-site1-achieva-bridge-run1",
        "last": {
-        "date": "2026-12-06T23:06:13Z",
-        "result": "error",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47714043798",
+        "date": "2026-12-07T00:47:00Z",
+        "result": "pass",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47723209492",
         "qsmrs": {
          "ref": "main",
-         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+         "commit": "ed45cf25b6dd861188c30cbba2b3bceda4bf638c",
          "version": null
         },
         "qsmxt": {
-         "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
+         "commit": "e76b026f8690a1f080d0df475e2d9764ef295e6d"
         },
-        "nrmse": null,
-        "max_abs": null,
-        "correlation": null,
-        "dice": null,
-        "why": "no comparison: the job failed or was cancelled before `compare` ran"
+        "nrmse": 0.02506946140973753,
+        "max_abs": 0.0003642551600933075,
+        "correlation": 0.9999999688583859,
+        "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "the pair's settings or limits for this dataset changed since",
-        "the last check ended without a result"
-       ]
+       "stale": false,
+       "reasons": []
       },
       {
        "dataset": "sim",
        "last": {
-        "date": "2026-12-06T23:06:13Z",
-        "result": "error",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47714043798",
+        "date": "2026-12-07T00:47:00Z",
+        "result": "pass",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47723209492",
         "qsmrs": {
          "ref": "main",
-         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+         "commit": "ed45cf25b6dd861188c30cbba2b3bceda4bf638c",
          "version": null
         },
         "qsmxt": {
-         "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
+         "commit": "e76b026f8690a1f080d0df475e2d9764ef295e6d"
         },
-        "nrmse": null,
-        "max_abs": null,
-        "correlation": null,
-        "dice": null,
-        "why": "no comparison: the job failed or was cancelled before `compare` ran"
+        "nrmse": 0.0023784845504688378,
+        "max_abs": 8.988380432128906e-05,
+        "correlation": 0.9999999999993627,
+        "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "the last check ended without a result"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=ilsqr -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "failing",
-      "message": "failing \u00b7 6 Dec",
-      "color": "red"
+      "kind": "current",
+      "message": "0.025 % \u00b7 7 Dec",
+      "color": "brightgreen"
      }
     },
     {
@@ -4197,66 +4199,58 @@
      "reference": "xqsm",
      "candidate": "xqsm-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-xqsm",
      "datasets": [
       {
        "dataset": "s002001-site1-achieva-bridge-run1",
        "last": {
-        "date": "2026-12-06T23:06:13Z",
-        "result": "error",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47714043798",
+        "date": "2026-12-07T00:47:00Z",
+        "result": "pass",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47723209492",
         "qsmrs": {
          "ref": "main",
-         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+         "commit": "ed45cf25b6dd861188c30cbba2b3bceda4bf638c",
          "version": null
         },
         "qsmxt": {
-         "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
+         "commit": "e76b026f8690a1f080d0df475e2d9764ef295e6d"
         },
-        "nrmse": null,
-        "max_abs": null,
-        "correlation": null,
-        "dice": null,
-        "why": "no comparison: the job failed or was cancelled before `compare` ran"
+        "nrmse": 0.0018464701772611086,
+        "max_abs": 3.460049629211426e-05,
+        "correlation": 0.9999999998285508,
+        "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "the pair's settings or limits for this dataset changed since",
-        "the last check ended without a result"
-       ]
+       "stale": false,
+       "reasons": []
       },
       {
        "dataset": "sim",
        "last": {
-        "date": "2026-12-06T23:06:13Z",
-        "result": "error",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47714043798",
+        "date": "2026-12-07T00:47:00Z",
+        "result": "pass",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47723209492",
         "qsmrs": {
          "ref": "main",
-         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+         "commit": "ed45cf25b6dd861188c30cbba2b3bceda4bf638c",
          "version": null
         },
         "qsmxt": {
-         "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
+         "commit": "e76b026f8690a1f080d0df475e2d9764ef295e6d"
         },
-        "nrmse": null,
-        "max_abs": null,
-        "correlation": null,
-        "dice": null,
-        "why": "no comparison: the job failed or was cancelled before `compare` ran"
+        "nrmse": 0.000865919204080593,
+        "max_abs": 7.197260856628418e-06,
+        "correlation": 0.9999999999635204,
+        "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "the last check ended without a result"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=xqsm -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "failing",
-      "message": "failing \u00b7 6 Dec",
-      "color": "red"
+      "kind": "current",
+      "message": "0.0018 % \u00b7 7 Dec",
+      "color": "brightgreen"
      }
     },
     {

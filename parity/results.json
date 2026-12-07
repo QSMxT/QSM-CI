@@ -13051,6 +13051,48 @@
   },
   {
    "pair": "ilsqr",
+   "dataset": "s002001-site1-achieva-bridge-run1",
+   "track": "dev",
+   "date": "2026-12-07T00:47:00Z",
+   "run_id": "47723209492",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47723209492",
+   "qsmci_commit": "3b7ab3d3b92f8218c18a8fb27a2512ac08a2974f",
+   "thresholds": "a4e2c25fe1d2",
+   "reference": {
+    "slug": "ilsqr-sti",
+    "image": "ghcr.io/astewartau/qsm-ci/matlab-sti-ilsqr@sha256:fa2660014473dbff51a6ddd6aba0840074349ce6d97be9efd0cb8afe6c1c597c",
+    "digest": "sha256:fa2660014473dbff51a6ddd6aba0840074349ce6d97be9efd0cb8afe6c1c597c",
+    "id": "sha256:fa2660014473dbff51a6ddd6aba0840074349ce6d97be9efd0cb8afe6c1c597c"
+   },
+   "candidate": {
+    "slug": "ilsqr-qsmrs",
+    "image": "qsmxt-under-test:47723209492-j0",
+    "digest": "sha256:641b6e685a8776b327bd90a2de236dd43b9d4ac61e8629cfe4fa39ac1d6544fe",
+    "qsmxt": "qsmxt 0.0.0 (rev e76b026f8690a1f080d0df475e2d9764ef295e6d)"
+   },
+   "qsmrs": {
+    "ref": "main",
+    "commit": "ed45cf25b6dd861188c30cbba2b3bceda4bf638c",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "main",
+    "commit": "e76b026f8690a1f080d0df475e2d9764ef295e6d"
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.02506946140973753,
+     "correlation": 0.9999999688583859,
+     "max_abs": 0.0003642551600933075,
+     "p99_abs": 2.5793910026550293e-05,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "ilsqr",
    "dataset": "sim",
    "track": "released",
    "release": "v10.0.0",
@@ -13600,6 +13642,48 @@
      "kind": "continuous",
      "nrmse": 0.0023784845504688287,
      "correlation": 0.9999999999993617,
+     "max_abs": 8.988380432128906e-05,
+     "p99_abs": 2.175569534301758e-06,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "ilsqr",
+   "dataset": "sim",
+   "track": "dev",
+   "date": "2026-12-07T00:47:00Z",
+   "run_id": "47723209492",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47723209492",
+   "qsmci_commit": "3b7ab3d3b92f8218c18a8fb27a2512ac08a2974f",
+   "thresholds": "e8d3ce2131df",
+   "reference": {
+    "slug": "ilsqr-sti",
+    "image": "ghcr.io/astewartau/qsm-ci/matlab-sti-ilsqr@sha256:fa2660014473dbff51a6ddd6aba0840074349ce6d97be9efd0cb8afe6c1c597c",
+    "digest": "sha256:fa2660014473dbff51a6ddd6aba0840074349ce6d97be9efd0cb8afe6c1c597c",
+    "id": "sha256:fa2660014473dbff51a6ddd6aba0840074349ce6d97be9efd0cb8afe6c1c597c"
+   },
+   "candidate": {
+    "slug": "ilsqr-qsmrs",
+    "image": "qsmxt-under-test:47723209492-j1",
+    "digest": "sha256:84f9f3f1dafe090c7ff44913f63f8f2ba2e1428791f56e7deae7f5968327ff1a",
+    "qsmxt": "qsmxt 0.0.0 (rev e76b026f8690a1f080d0df475e2d9764ef295e6d)"
+   },
+   "qsmrs": {
+    "ref": "main",
+    "commit": "ed45cf25b6dd861188c30cbba2b3bceda4bf638c",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "main",
+    "commit": "e76b026f8690a1f080d0df475e2d9764ef295e6d"
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.0023784845504688378,
+     "correlation": 0.9999999999993627,
      "max_abs": 8.988380432128906e-05,
      "p99_abs": 2.175569534301758e-06,
      "nonfinite": 0
@@ -60590,6 +60674,48 @@
   },
   {
    "pair": "xqsm",
+   "dataset": "s002001-site1-achieva-bridge-run1",
+   "track": "dev",
+   "date": "2026-12-07T00:47:00Z",
+   "run_id": "47723209492",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47723209492",
+   "qsmci_commit": "3b7ab3d3b92f8218c18a8fb27a2512ac08a2974f",
+   "thresholds": "4f330780622f",
+   "reference": {
+    "slug": "xqsm",
+    "image": "ghcr.io/astewartau/qsm-ci/xqsm@sha256:f28dabe6f7f41db967133a022f3eb5205d2a2bbb5fab78117d58b1fb84b26444",
+    "digest": "sha256:f28dabe6f7f41db967133a022f3eb5205d2a2bbb5fab78117d58b1fb84b26444",
+    "id": "sha256:f28dabe6f7f41db967133a022f3eb5205d2a2bbb5fab78117d58b1fb84b26444"
+   },
+   "candidate": {
+    "slug": "xqsm-qsmrs",
+    "image": "qsmxt-under-test:47723209492-j2-models",
+    "digest": "sha256:d1a5e10204e2f578213c3fcd74c43b76e813c5c31e4f9ac1138f5dfd4e434ada",
+    "qsmxt": "qsmxt 0.0.0 (rev e76b026f8690a1f080d0df475e2d9764ef295e6d)"
+   },
+   "qsmrs": {
+    "ref": "main",
+    "commit": "ed45cf25b6dd861188c30cbba2b3bceda4bf638c",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "main",
+    "commit": "e76b026f8690a1f080d0df475e2d9764ef295e6d"
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.0018464701772611086,
+     "correlation": 0.9999999998285508,
+     "max_abs": 3.460049629211426e-05,
+     "p99_abs": 2.7492642402648926e-06,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "xqsm",
    "dataset": "sim",
    "track": "dev",
    "date": "2026-11-03T13:28:56Z",
@@ -61224,6 +61350,48 @@
      "correlation": 0.9999999998700017,
      "max_abs": 1.4964491128921509e-05,
      "p99_abs": 1.5702098608016968e-06,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "xqsm",
+   "dataset": "sim",
+   "track": "dev",
+   "date": "2026-12-07T00:47:00Z",
+   "run_id": "47723209492",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47723209492",
+   "qsmci_commit": "3b7ab3d3b92f8218c18a8fb27a2512ac08a2974f",
+   "thresholds": "204f55c25115",
+   "reference": {
+    "slug": "xqsm",
+    "image": "ghcr.io/astewartau/qsm-ci/xqsm@sha256:f28dabe6f7f41db967133a022f3eb5205d2a2bbb5fab78117d58b1fb84b26444",
+    "digest": "sha256:f28dabe6f7f41db967133a022f3eb5205d2a2bbb5fab78117d58b1fb84b26444",
+    "id": "sha256:f28dabe6f7f41db967133a022f3eb5205d2a2bbb5fab78117d58b1fb84b26444"
+   },
+   "candidate": {
+    "slug": "xqsm-qsmrs",
+    "image": "qsmxt-under-test:47723209492-j3-models",
+    "digest": "sha256:d3fb6d59cccdfc793925fe0ae06535cbd93829fddd4bfca8d211de6ff96cc6e7",
+    "qsmxt": "qsmxt 0.0.0 (rev e76b026f8690a1f080d0df475e2d9764ef295e6d)"
+   },
+   "qsmrs": {
+    "ref": "main",
+    "commit": "ed45cf25b6dd861188c30cbba2b3bceda4bf638c",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "main",
+    "commit": "e76b026f8690a1f080d0df475e2d9764ef295e6d"
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.000865919204080593,
+     "correlation": 0.9999999999635204,
+     "max_abs": 7.197260856628418e-06,
+     "p99_abs": 8.195638656616211e-07,
      "nonfinite": 0
     }
    }
