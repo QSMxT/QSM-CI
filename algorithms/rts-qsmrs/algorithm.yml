@@ -29,6 +29,9 @@ parameters:
   - name: max_iter
     default: 20
     description: iterations
+  - name: check_first_iteration
+    default: false
+    description: parity switch, QSM.jl's convergence check from ADMM iteration 1 (can stop before the TV step)
 
 # Parameter-tuning provenance (from the Bunya sweep) - so this method is not re-swept later.
 tuning:
