@@ -1930,10 +1930,18 @@ pairs:
       s002001-site1-achieva-bridge-run1:
         reference_prefix: [laplacian-qsmrs]
         feed: { totalfield: totalfield }
-        # Measured: NRMSE 1.26 %, r 0.9999, max |Δ| 0.086 ppm, p99 |Δ| 0.0036 ppm (derived: 1.89 %,
-        # 0.108, 0.00456 ppm).
-        chimap: { nrmse_max: 4.0, correlation_min: 0.989, max_abs_max: 1.08, p99_abs_max: 0.046 }
+        # Was measured on the earlier chained input: NRMSE 1.26 %, r 0.9999, max |Δ| 0.086 ppm, p99 |Δ|
+        # 0.0036 ppm (NRMSE limit 4.0 %; 2.49 % by v12.0.0, QSM-CI#447). Re-baselined 2026-12-07
+        # (Ashley's decision): 30204e4 (QSM-CI#465: laplacian-qsmrs removes the echoes' phase offsets
+        # by default) changed the total field this pair starts from (25 % NRMSE from the old one), from
+        # QSMxT v12.3.0's release run on, and TFI's original amplifies input changes (above). On the
+        # new input: NRMSE 7.415 % (v12.3.0, v13.0.0) / 7.472 % (v12.3.1, dev QSM.rs 13edc2b),
+        # r 0.9974, max |Δ| 0.104 ppm, p99 |Δ| 0.0121 ppm. The NRMSE limit follows this pair's rule
+        # (measured plus the original's cross-CPU spread, 2.78 % on this scan): 7.47 + 2.78 → 11 %.
+        # Correlation, max and p99 limits are unchanged; the new input is well inside them.
+        chimap: { nrmse_max: 11.0, correlation_min: 0.989, max_abs_max: 1.08, p99_abs_max: 0.046 }
         measured:
           main: "run 41384710780: QSMxT main 865a92f, QSM.rs main a44046e: NRMSE 1.41 %, r 0.9999, max |Δ| 0.143 ppm, p99 0.0040 ppm"
-          pr407: "run 41413049827: QSMxT tfi-parity-options 32ae3f1, QSM.rs tfi-scale-407 5c37be1 (limits)"
+          pr407: "run 41413049827: QSMxT tfi-parity-options 32ae3f1, QSM.rs tfi-scale-407 5c37be1 (limits on the earlier input)"
           dev: "run 41570391371: dev track, QSMxT main 578e39d, QSM.rs main 6508d4e: NRMSE 1.26 %, r 0.9999, max |Δ| 0.086 ppm, p99 0.0036 ppm"
+          offsets: "runs 47711990794 (QSMxT v13.0.0) and 47717420887 (dev, QSM.rs 13edc2b), on the phase-offset-removed chained input (NRMSE limit)"
