@@ -126,7 +126,7 @@ gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=ilsqr,toolbox-pipeline-c
 
 ## Development: QSMxT main × QSM.rs main
 
-Tested: QSMxT main `e76b026` with qsm-core at QSM.rs main `13edc2b` (2 older build(s) for pairs not rerun since).
+Tested: QSMxT main `8e8fab8` with qsm-core at QSM.rs main `ed45cf2` (3 older build(s) for pairs not rerun since).
 
 A check is **stale** when the reference image changed, QSM.rs `main` changed the port's source files or `Cargo.lock`, QSMxT `main` changed the step's wiring or `Cargo.lock`, the pair's limits changed, or it failed. There is no age limit. A **gap** is a pair whose port does not match its original yet: it is not enabled, and has no limits that would pass it.
 
@@ -158,7 +158,7 @@ A check is **stale** when the reference image changed, QSM.rs `main` changed the
 | `chisep-medi` | `chisep-medi` → `chisep-medi-qsmrs` | chisep-mc | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
 | `wavesep` | `wavesep` → `wavesep-qsmrs` | chisep-mc | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
 | `tkd` | `tkd-qsmjl` → `tkd-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47732655705) | `ed45cf2` | ✅ pass | 0% | ✅ current |
 | `tsvd` | `tsvd-qsmjl` → `tsvd-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
 |  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
 | `tikhonov` | `tikhonov-qsmjl` → `tikhonov-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |

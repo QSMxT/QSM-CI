@@ -3740,6 +3740,18 @@
     {
      "qsmxt": {
       "ref": "main",
+      "commit": "8e8fab84ee7c7a54189810745f68e2561724dc91"
+     },
+     "qsmrs": {
+      "version": null,
+      "commit": "ed45cf25b6dd861188c30cbba2b3bceda4bf638c"
+     },
+     "checks": 1,
+     "date": "2026-12-07T02:00:29Z"
+    },
+    {
+     "qsmxt": {
+      "ref": "main",
       "commit": "e76b026f8690a1f080d0df475e2d9764ef295e6d"
      },
      "qsmrs": {
@@ -3770,7 +3782,7 @@
       "version": null,
       "commit": "13edc2b213b37863151d729d2d00dd37773d266a"
      },
-     "checks": 96,
+     "checks": 95,
      "date": "2026-12-06T23:06:13Z"
     }
    ],
@@ -4781,27 +4793,24 @@
       {
        "dataset": "sim",
        "last": {
-        "date": "2026-12-06T23:06:13Z",
-        "result": "error",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47714043798",
+        "date": "2026-12-07T02:00:29Z",
+        "result": "pass",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47732655705",
         "qsmrs": {
          "ref": "main",
-         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+         "commit": "ed45cf25b6dd861188c30cbba2b3bceda4bf638c",
          "version": null
         },
         "qsmxt": {
-         "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
+         "commit": "8e8fab84ee7c7a54189810745f68e2561724dc91"
         },
-        "nrmse": null,
-        "max_abs": null,
-        "correlation": null,
-        "dice": null,
-        "why": "no comparison: the job failed or was cancelled before `compare` ran"
+        "nrmse": 0.0,
+        "max_abs": 0.0,
+        "correlation": 1.0,
+        "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "the last check ended without a result"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
      "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=tkd -f dataset=configured -f qsmrs_ref=main",
