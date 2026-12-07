@@ -126,7 +126,7 @@ gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=qsmart,vsharp,iharperell
 
 ## Development: QSMxT main × QSM.rs main
 
-Tested: QSMxT main `e76b026` with qsm-core at QSM.rs main `ed45cf2` (2 older build(s) for pairs not rerun since).
+Tested: QSMxT main `e76b026` with qsm-core at QSM.rs main `13edc2b` (2 older build(s) for pairs not rerun since).
 
 A check is **stale** when the reference image changed, QSM.rs `main` changed the port's source files or `Cargo.lock`, QSMxT `main` changed the step's wiring or `Cargo.lock`, the pair's limits changed, or it failed. There is no age limit. A **gap** is a pair whose port does not match its original yet: it is not enabled, and has no limits that would pass it.
 
@@ -143,13 +143,13 @@ A check is **stale** when the reference image changed, QSM.rs `main` changed the
 |  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
 | `medi` | `medi-cornell` → `medi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
 |  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `toolbox-pipeline-medi-cornell` | `toolbox-pipeline-medi-cornell` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | never | — | — | — | ⚠️ stale: never checked |
-| `toolbox-pipeline-chisep-ilsqr` | `toolbox-pipeline-chisep` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | never | — | — | — | ⚠️ stale: never checked |
-| `toolbox-pipeline-chisep-medi` | `toolbox-pipeline-chisep` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | never | — | — | — | ⚠️ stale: never checked |
-| `toolbox-pipeline-decompose` | `toolbox-pipeline-decompose-qsmci` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | never | — | — | — | ⚠️ stale: never checked |
-| `toolbox-pipeline-qsmart` | `toolbox-pipeline-qsmart` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-11-20](https://github.com/QSMxT/QSM-CI/actions/runs/44816285676) | `dff62e2` | ✅ pass | 8.579% | ⚠️ stale: QSM.rs main changed `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs`, `src/pipeline/inversion.rs`, `src/pipeline/masking.rs` … since the checked dff62e2 (14 commits); QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bids/naming.rs`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs` … since the checked 7473f09 (72 commits) |
-| `toolbox-pipeline-sti` | `toolbox-pipeline-sti` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-11-20](https://github.com/QSMxT/QSM-CI/actions/runs/44816285676) | `dff62e2` | ✅ pass | 0.298% | ⚠️ stale: QSM.rs main changed `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs`, `src/pipeline/inversion.rs`, `src/pipeline/masking.rs` … since the checked dff62e2 (14 commits); QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bids/naming.rs`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs` … since the checked 7473f09 (72 commits) |
-| `toolbox-pipeline-ukb` | `toolbox-pipeline-ukb` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-11-20](https://github.com/QSMxT/QSM-CI/actions/runs/44816285676) | `dff62e2` | ✅ pass | 0.002657% | ⚠️ stale: QSM.rs main changed `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs`, `src/pipeline/inversion.rs`, `src/pipeline/masking.rs` … since the checked dff62e2 (14 commits); QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bids/naming.rs`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs` … since the checked 7473f09 (72 commits) |
+| `toolbox-pipeline-medi-cornell` | `toolbox-pipeline-medi-cornell` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47721755528) | `13edc2b` | ✅ pass | 0.003219% | ✅ current |
+| `toolbox-pipeline-chisep-ilsqr` | `toolbox-pipeline-chisep` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47721755528) | `13edc2b` | ✅ pass | 0.003285% | ✅ current |
+| `toolbox-pipeline-chisep-medi` | `toolbox-pipeline-chisep` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47721755528) | `13edc2b` | ✅ pass | 0.003285% | ✅ current |
+| `toolbox-pipeline-decompose` | `toolbox-pipeline-decompose-qsmci` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47721755528) | `13edc2b` | ✅ pass | 8.177% | ✅ current |
+| `toolbox-pipeline-qsmart` | `toolbox-pipeline-qsmart` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47721755528) | `13edc2b` | ✅ pass | 8.579% | ✅ current |
+| `toolbox-pipeline-sti` | `toolbox-pipeline-sti` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47721755528) | `13edc2b` | ✅ pass | 0.298% | ✅ current |
+| `toolbox-pipeline-ukb` | `toolbox-pipeline-ukb` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47721755528) | `13edc2b` | ✅ pass | 0.002657% | ✅ current |
 | `fit-ppm-complex` | `fit-ppm-complex-cornell` → `fit-ppm-complex-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
 |  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
 | `amp-pe` | `amp-pe` → `amp-pe-qsmrs` | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
@@ -243,7 +243,7 @@ A check is **stale** when the reference image changed, QSM.rs `main` changed the
 Refresh every stale pair against QSM.rs `main`:
 
 ```bash
-gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=qsmart,vsharp,iharperella,star,medi,toolbox-pipeline-medi-cornell,toolbox-pipeline-chisep-ilsqr,toolbox-pipeline-chisep-medi,toolbox-pipeline-decompose,toolbox-pipeline-qsmart,toolbox-pipeline-sti,toolbox-pipeline-ukb,fit-ppm-complex,amp-pe,decompose,chisep-ilsqr,chisep-medi,wavesep,tkd,tsvd,tikhonov,tv,nltv,rts,ismv,sharp,sharp-qsmjl,vsharp-qsmjl,laplacian,romeo,tgv,qsmnet,qsmnet-plus,lpcnn,qsmgan,modl-qsm,ir2qsm,autoqsm,nextqsm,bfrnet,chisepnet,qsmnetme,susep-net,hd-bet,mindgrab,r2primenet,iqsm,iqsm-plus,iqfm,lsqr,heidi,ndi,fansi-nltv,fansi-nltgv,l1qsm,whqsm,hdqsm,resharp,pdf,lbv,tfi -f dataset=configured -f qsmrs_ref=main
+gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=qsmart,vsharp,iharperella,star,medi,fit-ppm-complex,amp-pe,decompose,chisep-ilsqr,chisep-medi,wavesep,tkd,tsvd,tikhonov,tv,nltv,rts,ismv,sharp,sharp-qsmjl,vsharp-qsmjl,laplacian,romeo,tgv,qsmnet,qsmnet-plus,lpcnn,qsmgan,modl-qsm,ir2qsm,autoqsm,nextqsm,bfrnet,chisepnet,qsmnetme,susep-net,hd-bet,mindgrab,r2primenet,iqsm,iqsm-plus,iqfm,lsqr,heidi,ndi,fansi-nltv,fansi-nltgv,l1qsm,whqsm,hdqsm,resharp,pdf,lbv,tfi -f dataset=configured -f qsmrs_ref=main
 ```
 
 ## No original
