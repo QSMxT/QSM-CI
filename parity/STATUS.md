@@ -21,13 +21,13 @@ The latest QSMxT release against each verified original. A release does not chan
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.002332% | ✅ current |
 | `medi` | `medi-cornell` → `medi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.0225% | ✅ current |
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.02896% | ✅ current |
-| `toolbox-pipeline-medi-cornell` | `toolbox-pipeline-medi-cornell` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ❌ fail | 3.5% | ✅ current |
-| `toolbox-pipeline-chisep-ilsqr` | `toolbox-pipeline-chisep` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ❌ error | — | ⚠️ stale: the run against v13.0.0 ended without a result |
-| `toolbox-pipeline-chisep-medi` | `toolbox-pipeline-chisep` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ❌ error | — | ⚠️ stale: the run against v13.0.0 ended without a result |
-| `toolbox-pipeline-decompose` | `toolbox-pipeline-decompose-qsmci` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ❌ fail | 9.015% | ✅ current |
-| `toolbox-pipeline-qsmart` | `toolbox-pipeline-qsmart` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 9.032% | ✅ current |
-| `toolbox-pipeline-sti` | `toolbox-pipeline-sti` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ❌ fail | 3.521% | ✅ current |
-| `toolbox-pipeline-ukb` | `toolbox-pipeline-ukb` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ❌ fail | 3.509% | ✅ current |
+| `toolbox-pipeline-medi-cornell` | `toolbox-pipeline-medi-cornell` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47733422021) | v0.46.0 `13edc2b` | ✅ pass | 0.02439% | ✅ current |
+| `toolbox-pipeline-chisep-ilsqr` | `toolbox-pipeline-chisep` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47733422021) | v0.46.0 `13edc2b` | ✅ pass | 0.003285% | ✅ current |
+| `toolbox-pipeline-chisep-medi` | `toolbox-pipeline-chisep` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47733422021) | v0.46.0 `13edc2b` | ✅ pass | 0.003285% | ✅ current |
+| `toolbox-pipeline-decompose` | `toolbox-pipeline-decompose-qsmci` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47733422021) | v0.46.0 `13edc2b` | ✅ pass | 8.144% | ✅ current |
+| `toolbox-pipeline-qsmart` | `toolbox-pipeline-qsmart` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47733422021) | v0.46.0 `13edc2b` | ✅ pass | 8.579% | ✅ current |
+| `toolbox-pipeline-sti` | `toolbox-pipeline-sti` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47733422021) | v0.46.0 `13edc2b` | ✅ pass | 0.298% | ✅ current |
+| `toolbox-pipeline-ukb` | `toolbox-pipeline-ukb` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47733422021) | v0.46.0 `13edc2b` | ✅ pass | 0.002657% | ✅ current |
 | `fit-ppm-complex` | `fit-ppm-complex-cornell` → `fit-ppm-complex-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0% | ✅ current |
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0% | ✅ current |
 | `amp-pe` | `amp-pe` → `amp-pe-qsmrs` | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.4767% | ✅ current |
@@ -63,7 +63,7 @@ The latest QSMxT release against each verified original. A release does not chan
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.0003668% | ✅ current |
 | `xqsm` | `xqsm` → `xqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ❌ fail | 0.002446% | ⚠️ stale: the pair's settings or limits for this dataset changed since |
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.001641% | ✅ current |
-| `qsmnet` | `qsmnet` → `qsmnet-qsmrs` | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ❌ error | — | ⚠️ stale: the run against v13.0.0 ended without a result |
+| `qsmnet` | `qsmnet` → `qsmnet-qsmrs` | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47733422021) | v0.46.0 `13edc2b` | ✅ pass | 0.0001352% | ✅ current |
 | `qsmnet-plus` | `qsmnet-plus` → `qsmnet-plus-qsmrs` | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.0002079% | ✅ current |
 | `lpcnn` | `lpcnn` → `lpcnn-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.009142% | ✅ current |
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 3.711e-05% | ✅ current |
@@ -121,7 +121,7 @@ The latest QSMxT release against each verified original. A release does not chan
 Run the flagged pairs against v13.0.0:
 
 ```bash
-gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=ilsqr,toolbox-pipeline-chisep-ilsqr,toolbox-pipeline-chisep-medi,xqsm,qsmnet -f dataset=configured -f qsmxt_release=v13.0.0
+gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=ilsqr,xqsm -f dataset=configured -f qsmxt_release=v13.0.0
 ```
 
 ## Development: QSMxT main × QSM.rs main
@@ -297,7 +297,7 @@ No original code to check against (QSMxT/QSM-CI#302; tested against ground truth
 | `pdf` | 0.015 % · v13.0.0 | 0.015 % · v12.3.1 | 0.0064 % · v12.3.0 | 0.015 % · v12.2.0 | 0.015 % · v12.1.0 | 0.015 % · v12.0.0 | 0.015 % · v11.0.0 | failing · v10.0.0 |
 | `qsmart` | 0.79 % · v13.0.0 | 0.78 % · v12.3.1 | 0.78 % · v12.3.0 | 0.79 % · v12.2.0 | 0.79 % · v12.1.0 | 0.78 % · v12.0.0 | 0.78 % · v11.0.0 | failing · v10.0.0 · no reliability, no offset_grid |
 | `qsmgan` | 0.0048 % · v13.0.0 | 0.0056 % · v12.3.1 | 0.0056 % · v12.3.0 | 0.0056 % · v12.2.0 | 0.0048 % · v12.1.0 | 0.0056 % · v12.0.0 | 0.0056 % · v11.0.0 | 0.0056 % · v10.0.0 |
-| `qsmnet` | failing · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | failing · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | < 0.001 % · v10.0.0 |
+| `qsmnet` | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | failing · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | < 0.001 % · v10.0.0 |
 | `qsmnet-plus` | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | < 0.001 % · v10.0.0 |
 | `qsmnetme` | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
 | `r2primenet` | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | not in v10.0.0 |
@@ -312,13 +312,13 @@ No original code to check against (QSMxT/QSM-CI#302; tested against ground truth
 | `tgv` | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 · no reference_divergence, no reference_edge_erosion, no reference_output_box |
 | `tikhonov` | identical · v13.0.0 | identical · v12.3.1 | identical · v12.3.0 | identical · v12.2.0 | identical · v12.1.0 | identical · v12.0.0 | identical · v11.0.0 | failing · v10.0.0 |
 | `tkd` | identical · v13.0.0 | identical · v12.3.1 | identical · v12.3.0 | identical · v12.2.0 | identical · v12.1.0 | identical · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
-| `toolbox-pipeline-chisep-ilsqr` | failing · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 0.0033 % · v12.2.0 | 0.0033 % · v12.1.0 | 0.0033 % · v12.0.0 | — | — |
-| `toolbox-pipeline-chisep-medi` | failing · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 0.0033 % · v12.2.0 | 0.0033 % · v12.1.0 | 0.0033 % · v12.0.0 | — | — |
-| `toolbox-pipeline-decompose` | failing · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 8.1 % · v12.2.0 | 8.1 % · v12.1.0 | 8.2 % · v12.0.0 | — | — |
-| `toolbox-pipeline-medi-cornell` | failing · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 0.024 % · v12.2.0 | 0.024 % · v12.1.0 | 0.024 % · v12.0.0 | — | — |
-| `toolbox-pipeline-qsmart` | 9 % · v13.0.0 | 9 % · v12.3.1 | 9 % · v12.3.0 | 8.6 % · v12.2.0 | 8.6 % · v12.1.0 | 8.6 % · v12.0.0 | — | — |
-| `toolbox-pipeline-sti` | failing · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 0.3 % · v12.2.0 | 0.3 % · v12.1.0 | 0.3 % · v12.0.0 | — | — |
-| `toolbox-pipeline-ukb` | failing · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 0.0027 % · v12.2.0 | 0.0027 % · v12.1.0 | 0.0027 % · v12.0.0 | — | — |
+| `toolbox-pipeline-chisep-ilsqr` | 0.0033 % · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 0.0033 % · v12.2.0 | 0.0033 % · v12.1.0 | 0.0033 % · v12.0.0 | — | — |
+| `toolbox-pipeline-chisep-medi` | 0.0033 % · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 0.0033 % · v12.2.0 | 0.0033 % · v12.1.0 | 0.0033 % · v12.0.0 | — | — |
+| `toolbox-pipeline-decompose` | 8.1 % · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 8.1 % · v12.2.0 | 8.1 % · v12.1.0 | 8.2 % · v12.0.0 | — | — |
+| `toolbox-pipeline-medi-cornell` | 0.024 % · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 0.024 % · v12.2.0 | 0.024 % · v12.1.0 | 0.024 % · v12.0.0 | — | — |
+| `toolbox-pipeline-qsmart` | 8.6 % · v13.0.0 | 9 % · v12.3.1 | 9 % · v12.3.0 | 8.6 % · v12.2.0 | 8.6 % · v12.1.0 | 8.6 % · v12.0.0 | — | — |
+| `toolbox-pipeline-sti` | 0.3 % · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 0.3 % · v12.2.0 | 0.3 % · v12.1.0 | 0.3 % · v12.0.0 | — | — |
+| `toolbox-pipeline-ukb` | 0.0027 % · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 0.0027 % · v12.2.0 | 0.0027 % · v12.1.0 | 0.0027 % · v12.0.0 | — | — |
 | `tsvd` | identical · v13.0.0 | identical · v12.3.1 | identical · v12.3.0 | identical · v12.2.0 | identical · v12.1.0 | identical · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
 | `tv` | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
 | `vsharp` | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |

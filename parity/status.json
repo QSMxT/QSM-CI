@@ -20,10 +20,7 @@
    },
    "stale": [
     "ilsqr",
-    "toolbox-pipeline-chisep-ilsqr",
-    "toolbox-pipeline-chisep-medi",
-    "xqsm",
-    "qsmnet"
+    "xqsm"
    ],
    "rerun": [
     "ilsqr",
@@ -406,9 +403,9 @@
       {
        "dataset": "s005001-site5-prisma-bridge-run1",
        "last": {
-        "date": "2026-12-07T02:00:33Z",
-        "result": "fail",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+        "date": "2026-12-07T03:18:12Z",
+        "result": "pass",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47733422021",
         "qsmrs": {
          "ref": null,
          "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -417,12 +414,11 @@
         "qsmxt": {
          "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
         },
-        "nrmse": 3.4995895764077205,
-        "max_abs": 0.08820462226867676,
-        "correlation": 0.9999999693921845,
+        "nrmse": 0.024394923220237695,
+        "max_abs": 0.0006666183471679688,
+        "correlation": 0.9999999693909684,
         "dice": null,
-        "release": "v13.0.0",
-        "why": "chimap max_abs 0.0882 ppm (limit <= 0.0008 ppm)"
+        "release": "v13.0.0"
        },
        "rerun": false,
        "stale": false,
@@ -430,9 +426,9 @@
       }
      ],
      "badge": {
-      "kind": "failing",
-      "message": "failing \u00b7 v13.0.0",
-      "color": "red"
+      "kind": "current",
+      "message": "0.024 % \u00b7 v13.0.0",
+      "color": "brightgreen"
      }
     },
     {
@@ -441,15 +437,15 @@
      "reference": "toolbox-pipeline-chisep",
      "candidate": "toolbox-pipeline-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-toolbox-pipeline-chisep-ilsqr",
      "datasets": [
       {
        "dataset": "s005001-site5-prisma-bridge-run1",
        "last": {
-        "date": "2026-12-07T02:00:33Z",
-        "result": "error",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+        "date": "2026-12-07T03:18:12Z",
+        "result": "pass",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47733422021",
         "qsmrs": {
          "ref": null,
          "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -458,25 +454,21 @@
         "qsmxt": {
          "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
         },
-        "nrmse": null,
-        "max_abs": null,
-        "correlation": null,
+        "nrmse": 0.0032848493243563884,
+        "max_abs": 0.0001564621925354004,
+        "correlation": 0.9999999999046618,
         "dice": null,
-        "release": "v13.0.0",
-        "why": "no comparison: the job failed or was cancelled before `compare` ran"
+        "release": "v13.0.0"
        },
        "rerun": false,
-       "stale": true,
-       "reasons": [
-        "the run against v13.0.0 ended without a result"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=toolbox-pipeline-chisep-ilsqr -f dataset=configured -f qsmxt_release=v13.0.0",
      "badge": {
-      "kind": "failing",
-      "message": "failing \u00b7 v13.0.0",
-      "color": "red"
+      "kind": "current",
+      "message": "0.0033 % \u00b7 v13.0.0",
+      "color": "brightgreen"
      }
     },
     {
@@ -485,15 +477,15 @@
      "reference": "toolbox-pipeline-chisep",
      "candidate": "toolbox-pipeline-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-toolbox-pipeline-chisep-medi",
      "datasets": [
       {
        "dataset": "s005001-site5-prisma-bridge-run1",
        "last": {
-        "date": "2026-12-07T02:00:33Z",
-        "result": "error",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+        "date": "2026-12-07T03:18:12Z",
+        "result": "pass",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47733422021",
         "qsmrs": {
          "ref": null,
          "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -502,25 +494,21 @@
         "qsmxt": {
          "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
         },
-        "nrmse": null,
-        "max_abs": null,
-        "correlation": null,
+        "nrmse": 0.003284849324356396,
+        "max_abs": 0.0005083493888378143,
+        "correlation": 0.9999999999676404,
         "dice": null,
-        "release": "v13.0.0",
-        "why": "no comparison: the job failed or was cancelled before `compare` ran"
+        "release": "v13.0.0"
        },
        "rerun": false,
-       "stale": true,
-       "reasons": [
-        "the run against v13.0.0 ended without a result"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=toolbox-pipeline-chisep-medi -f dataset=configured -f qsmxt_release=v13.0.0",
      "badge": {
-      "kind": "failing",
-      "message": "failing \u00b7 v13.0.0",
-      "color": "red"
+      "kind": "current",
+      "message": "0.0033 % \u00b7 v13.0.0",
+      "color": "brightgreen"
      }
     },
     {
@@ -535,9 +523,9 @@
       {
        "dataset": "s005001-site5-prisma-bridge-run1",
        "last": {
-        "date": "2026-12-07T02:00:33Z",
-        "result": "fail",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+        "date": "2026-12-07T03:18:12Z",
+        "result": "pass",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47733422021",
         "qsmrs": {
          "ref": null,
          "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -546,12 +534,11 @@
         "qsmxt": {
          "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
         },
-        "nrmse": 9.014550934816844,
-        "max_abs": 0.15723801404237747,
-        "correlation": 0.995518131017674,
+        "nrmse": 8.14449871432464,
+        "max_abs": 0.16459500044584274,
+        "correlation": 0.99575491819634,
         "dice": null,
-        "release": "v13.0.0",
-        "why": "chimap max_abs 0.01787 ppm (limit <= 0.00803 ppm)"
+        "release": "v13.0.0"
        },
        "rerun": false,
        "stale": false,
@@ -559,9 +546,9 @@
       }
      ],
      "badge": {
-      "kind": "failing",
-      "message": "failing \u00b7 v13.0.0",
-      "color": "red"
+      "kind": "current",
+      "message": "8.1 % \u00b7 v13.0.0",
+      "color": "brightgreen"
      }
     },
     {
@@ -576,9 +563,9 @@
       {
        "dataset": "s005001-site5-prisma-bridge-run1",
        "last": {
-        "date": "2026-12-07T02:00:33Z",
+        "date": "2026-12-07T03:18:12Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47733422021",
         "qsmrs": {
          "ref": null,
          "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -587,9 +574,9 @@
         "qsmxt": {
          "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
         },
-        "nrmse": 9.03180120049296,
-        "max_abs": 0.2916269265115261,
-        "correlation": 0.9963327398600765,
+        "nrmse": 8.57894054771267,
+        "max_abs": 0.29367223754525185,
+        "correlation": 0.9963327369293428,
         "dice": null,
         "release": "v13.0.0"
        },
@@ -600,7 +587,7 @@
      ],
      "badge": {
       "kind": "current",
-      "message": "9 % \u00b7 v13.0.0",
+      "message": "8.6 % \u00b7 v13.0.0",
       "color": "brightgreen"
      }
     },
@@ -616,9 +603,9 @@
       {
        "dataset": "s005001-site5-prisma-bridge-run1",
        "last": {
-        "date": "2026-12-07T02:00:33Z",
-        "result": "fail",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+        "date": "2026-12-07T03:18:12Z",
+        "result": "pass",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47733422021",
         "qsmrs": {
          "ref": null,
          "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -627,12 +614,11 @@
         "qsmxt": {
          "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
         },
-        "nrmse": 3.5206696858840654,
-        "max_abs": 0.020344732329249382,
-        "correlation": 0.999995559077141,
+        "nrmse": 0.2980281643902167,
+        "max_abs": 0.0196500513702631,
+        "correlation": 0.9999955590620916,
         "dice": null,
-        "release": "v13.0.0",
-        "why": "chimap nrmse 3.521% (limit <= 0.4%)"
+        "release": "v13.0.0"
        },
        "rerun": false,
        "stale": false,
@@ -640,9 +626,9 @@
       }
      ],
      "badge": {
-      "kind": "failing",
-      "message": "failing \u00b7 v13.0.0",
-      "color": "red"
+      "kind": "current",
+      "message": "0.3 % \u00b7 v13.0.0",
+      "color": "brightgreen"
      }
     },
     {
@@ -657,9 +643,9 @@
       {
        "dataset": "s005001-site5-prisma-bridge-run1",
        "last": {
-        "date": "2026-12-07T02:00:33Z",
-        "result": "fail",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+        "date": "2026-12-07T03:18:12Z",
+        "result": "pass",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47733422021",
         "qsmrs": {
          "ref": null,
          "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -668,12 +654,11 @@
         "qsmxt": {
          "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
         },
-        "nrmse": 3.5089168240331916,
-        "max_abs": 0.01738414168357849,
-        "correlation": 0.9999999999966577,
+        "nrmse": 0.0026572426095822542,
+        "max_abs": 1.3649463653564453e-05,
+        "correlation": 0.9999999999965885,
         "dice": null,
-        "release": "v13.0.0",
-        "why": "chimap max_abs 0.01738 ppm (limit <= 3e-05 ppm)"
+        "release": "v13.0.0"
        },
        "rerun": false,
        "stale": false,
@@ -681,9 +666,9 @@
       }
      ],
      "badge": {
-      "kind": "failing",
-      "message": "failing \u00b7 v13.0.0",
-      "color": "red"
+      "kind": "current",
+      "message": "0.0027 % \u00b7 v13.0.0",
+      "color": "brightgreen"
      }
     },
     {
@@ -1857,15 +1842,15 @@
      "reference": "qsmnet",
      "candidate": "qsmnet-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-qsmnet",
      "datasets": [
       {
        "dataset": "sim",
        "last": {
-        "date": "2026-12-07T02:00:33Z",
-        "result": "error",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+        "date": "2026-12-07T03:18:12Z",
+        "result": "pass",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47733422021",
         "qsmrs": {
          "ref": null,
          "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -1874,25 +1859,21 @@
         "qsmxt": {
          "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
         },
-        "nrmse": null,
-        "max_abs": null,
-        "correlation": null,
+        "nrmse": 0.00013522102533046007,
+        "max_abs": 1.7881393432617188e-06,
+        "correlation": 0.9999999999990861,
         "dice": null,
-        "release": "v13.0.0",
-        "why": "no comparison: the job failed or was cancelled before `compare` ran"
+        "release": "v13.0.0"
        },
        "rerun": false,
-       "stale": true,
-       "reasons": [
-        "the run against v13.0.0 ended without a result"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=qsmnet -f dataset=configured -f qsmxt_release=v13.0.0",
      "badge": {
-      "kind": "failing",
-      "message": "failing \u00b7 v13.0.0",
-      "color": "red"
+      "kind": "current",
+      "message": "< 0.001 % \u00b7 v13.0.0",
+      "color": "brightgreen"
      }
     },
     {
@@ -22908,7 +22889,7 @@
   "qsmnet": [
    {
     "release": "v13.0.0",
-    "date": "2026-12-07T02:00:33Z",
+    "date": "2026-12-07T03:18:12Z",
     "qsmxt": {
      "ref": "v13.0.0",
      "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
@@ -22922,9 +22903,9 @@
      {
       "dataset": "sim",
       "last": {
-       "date": "2026-12-07T02:00:33Z",
-       "result": "error",
-       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+       "date": "2026-12-07T03:18:12Z",
+       "result": "pass",
+       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47733422021",
        "qsmrs": {
         "ref": null,
         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -22933,19 +22914,18 @@
        "qsmxt": {
         "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
        },
-       "nrmse": null,
-       "max_abs": null,
-       "correlation": null,
+       "nrmse": 0.00013522102533046007,
+       "max_abs": 1.7881393432617188e-06,
+       "correlation": 0.9999999999990861,
        "dice": null,
-       "release": "v13.0.0",
-       "why": "no comparison: the job failed or was cancelled before `compare` ran"
+       "release": "v13.0.0"
       }
      }
     ],
     "badge": {
-     "kind": "failing",
-     "message": "failing \u00b7 v13.0.0",
-     "color": "red"
+     "kind": "current",
+     "message": "< 0.001 % \u00b7 v13.0.0",
+     "color": "brightgreen"
     }
    },
    {
@@ -29921,7 +29901,7 @@
   "toolbox-pipeline-chisep-ilsqr": [
    {
     "release": "v13.0.0",
-    "date": "2026-12-07T02:00:33Z",
+    "date": "2026-12-07T03:18:12Z",
     "qsmxt": {
      "ref": "v13.0.0",
      "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
@@ -29935,9 +29915,9 @@
      {
       "dataset": "s005001-site5-prisma-bridge-run1",
       "last": {
-       "date": "2026-12-07T02:00:33Z",
-       "result": "error",
-       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+       "date": "2026-12-07T03:18:12Z",
+       "result": "pass",
+       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47733422021",
        "qsmrs": {
         "ref": null,
         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -29946,19 +29926,18 @@
        "qsmxt": {
         "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
        },
-       "nrmse": null,
-       "max_abs": null,
-       "correlation": null,
+       "nrmse": 0.0032848493243563884,
+       "max_abs": 0.0001564621925354004,
+       "correlation": 0.9999999999046618,
        "dice": null,
-       "release": "v13.0.0",
-       "why": "no comparison: the job failed or was cancelled before `compare` ran"
+       "release": "v13.0.0"
       }
      }
     ],
     "badge": {
-     "kind": "failing",
-     "message": "failing \u00b7 v13.0.0",
-     "color": "red"
+     "kind": "current",
+     "message": "0.0033 % \u00b7 v13.0.0",
+     "color": "brightgreen"
     }
    },
    {
@@ -30172,7 +30151,7 @@
   "toolbox-pipeline-chisep-medi": [
    {
     "release": "v13.0.0",
-    "date": "2026-12-07T02:00:33Z",
+    "date": "2026-12-07T03:18:12Z",
     "qsmxt": {
      "ref": "v13.0.0",
      "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
@@ -30186,9 +30165,9 @@
      {
       "dataset": "s005001-site5-prisma-bridge-run1",
       "last": {
-       "date": "2026-12-07T02:00:33Z",
-       "result": "error",
-       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+       "date": "2026-12-07T03:18:12Z",
+       "result": "pass",
+       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47733422021",
        "qsmrs": {
         "ref": null,
         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -30197,19 +30176,18 @@
        "qsmxt": {
         "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
        },
-       "nrmse": null,
-       "max_abs": null,
-       "correlation": null,
+       "nrmse": 0.003284849324356396,
+       "max_abs": 0.0005083493888378143,
+       "correlation": 0.9999999999676404,
        "dice": null,
-       "release": "v13.0.0",
-       "why": "no comparison: the job failed or was cancelled before `compare` ran"
+       "release": "v13.0.0"
       }
      }
     ],
     "badge": {
-     "kind": "failing",
-     "message": "failing \u00b7 v13.0.0",
-     "color": "red"
+     "kind": "current",
+     "message": "0.0033 % \u00b7 v13.0.0",
+     "color": "brightgreen"
     }
    },
    {
@@ -30423,7 +30401,7 @@
   "toolbox-pipeline-decompose": [
    {
     "release": "v13.0.0",
-    "date": "2026-12-07T02:00:33Z",
+    "date": "2026-12-07T03:18:12Z",
     "qsmxt": {
      "ref": "v13.0.0",
      "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
@@ -30437,9 +30415,9 @@
      {
       "dataset": "s005001-site5-prisma-bridge-run1",
       "last": {
-       "date": "2026-12-07T02:00:33Z",
-       "result": "fail",
-       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+       "date": "2026-12-07T03:18:12Z",
+       "result": "pass",
+       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47733422021",
        "qsmrs": {
         "ref": null,
         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -30448,19 +30426,18 @@
        "qsmxt": {
         "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
        },
-       "nrmse": 9.014550934816844,
-       "max_abs": 0.15723801404237747,
-       "correlation": 0.995518131017674,
+       "nrmse": 8.14449871432464,
+       "max_abs": 0.16459500044584274,
+       "correlation": 0.99575491819634,
        "dice": null,
-       "release": "v13.0.0",
-       "why": "chimap max_abs 0.01787 ppm (limit <= 0.00803 ppm)"
+       "release": "v13.0.0"
       }
      }
     ],
     "badge": {
-     "kind": "failing",
-     "message": "failing \u00b7 v13.0.0",
-     "color": "red"
+     "kind": "current",
+     "message": "8.1 % \u00b7 v13.0.0",
+     "color": "brightgreen"
     }
    },
    {
@@ -30674,7 +30651,7 @@
   "toolbox-pipeline-medi-cornell": [
    {
     "release": "v13.0.0",
-    "date": "2026-12-07T02:00:33Z",
+    "date": "2026-12-07T03:18:12Z",
     "qsmxt": {
      "ref": "v13.0.0",
      "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
@@ -30688,9 +30665,9 @@
      {
       "dataset": "s005001-site5-prisma-bridge-run1",
       "last": {
-       "date": "2026-12-07T02:00:33Z",
-       "result": "fail",
-       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+       "date": "2026-12-07T03:18:12Z",
+       "result": "pass",
+       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47733422021",
        "qsmrs": {
         "ref": null,
         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -30699,19 +30676,18 @@
        "qsmxt": {
         "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
        },
-       "nrmse": 3.4995895764077205,
-       "max_abs": 0.08820462226867676,
-       "correlation": 0.9999999693921845,
+       "nrmse": 0.024394923220237695,
+       "max_abs": 0.0006666183471679688,
+       "correlation": 0.9999999693909684,
        "dice": null,
-       "release": "v13.0.0",
-       "why": "chimap max_abs 0.0882 ppm (limit <= 0.0008 ppm)"
+       "release": "v13.0.0"
       }
      }
     ],
     "badge": {
-     "kind": "failing",
-     "message": "failing \u00b7 v13.0.0",
-     "color": "red"
+     "kind": "current",
+     "message": "0.024 % \u00b7 v13.0.0",
+     "color": "brightgreen"
     }
    },
    {
@@ -30925,7 +30901,7 @@
   "toolbox-pipeline-qsmart": [
    {
     "release": "v13.0.0",
-    "date": "2026-12-07T02:00:33Z",
+    "date": "2026-12-07T03:18:12Z",
     "qsmxt": {
      "ref": "v13.0.0",
      "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
@@ -30939,9 +30915,9 @@
      {
       "dataset": "s005001-site5-prisma-bridge-run1",
       "last": {
-       "date": "2026-12-07T02:00:33Z",
+       "date": "2026-12-07T03:18:12Z",
        "result": "pass",
-       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47733422021",
        "qsmrs": {
         "ref": null,
         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -30950,9 +30926,9 @@
        "qsmxt": {
         "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
        },
-       "nrmse": 9.03180120049296,
-       "max_abs": 0.2916269265115261,
-       "correlation": 0.9963327398600765,
+       "nrmse": 8.57894054771267,
+       "max_abs": 0.29367223754525185,
+       "correlation": 0.9963327369293428,
        "dice": null,
        "release": "v13.0.0"
       }
@@ -30960,7 +30936,7 @@
     ],
     "badge": {
      "kind": "current",
-     "message": "9 % \u00b7 v13.0.0",
+     "message": "8.6 % \u00b7 v13.0.0",
      "color": "brightgreen"
     }
    },
@@ -31173,7 +31149,7 @@
   "toolbox-pipeline-sti": [
    {
     "release": "v13.0.0",
-    "date": "2026-12-07T02:00:33Z",
+    "date": "2026-12-07T03:18:12Z",
     "qsmxt": {
      "ref": "v13.0.0",
      "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
@@ -31187,9 +31163,9 @@
      {
       "dataset": "s005001-site5-prisma-bridge-run1",
       "last": {
-       "date": "2026-12-07T02:00:33Z",
-       "result": "fail",
-       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+       "date": "2026-12-07T03:18:12Z",
+       "result": "pass",
+       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47733422021",
        "qsmrs": {
         "ref": null,
         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -31198,19 +31174,18 @@
        "qsmxt": {
         "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
        },
-       "nrmse": 3.5206696858840654,
-       "max_abs": 0.020344732329249382,
-       "correlation": 0.999995559077141,
+       "nrmse": 0.2980281643902167,
+       "max_abs": 0.0196500513702631,
+       "correlation": 0.9999955590620916,
        "dice": null,
-       "release": "v13.0.0",
-       "why": "chimap nrmse 3.521% (limit <= 0.4%)"
+       "release": "v13.0.0"
       }
      }
     ],
     "badge": {
-     "kind": "failing",
-     "message": "failing \u00b7 v13.0.0",
-     "color": "red"
+     "kind": "current",
+     "message": "0.3 % \u00b7 v13.0.0",
+     "color": "brightgreen"
     }
    },
    {
@@ -31424,7 +31399,7 @@
   "toolbox-pipeline-ukb": [
    {
     "release": "v13.0.0",
-    "date": "2026-12-07T02:00:33Z",
+    "date": "2026-12-07T03:18:12Z",
     "qsmxt": {
      "ref": "v13.0.0",
      "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
@@ -31438,9 +31413,9 @@
      {
       "dataset": "s005001-site5-prisma-bridge-run1",
       "last": {
-       "date": "2026-12-07T02:00:33Z",
-       "result": "fail",
-       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47711990794",
+       "date": "2026-12-07T03:18:12Z",
+       "result": "pass",
+       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47733422021",
        "qsmrs": {
         "ref": null,
         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
@@ -31449,19 +31424,18 @@
        "qsmxt": {
         "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
        },
-       "nrmse": 3.5089168240331916,
-       "max_abs": 0.01738414168357849,
-       "correlation": 0.9999999999966577,
+       "nrmse": 0.0026572426095822542,
+       "max_abs": 1.3649463653564453e-05,
+       "correlation": 0.9999999999965885,
        "dice": null,
-       "release": "v13.0.0",
-       "why": "chimap max_abs 0.01738 ppm (limit <= 3e-05 ppm)"
+       "release": "v13.0.0"
       }
      }
     ],
     "badge": {
-     "kind": "failing",
-     "message": "failing \u00b7 v13.0.0",
-     "color": "red"
+     "kind": "current",
+     "message": "0.0027 % \u00b7 v13.0.0",
+     "color": "brightgreen"
     }
    },
    {
