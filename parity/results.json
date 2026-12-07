@@ -47913,6 +47913,54 @@
   },
   {
    "pair": "rts",
+   "dataset": "s002001-site1-achieva-bridge-run1",
+   "track": "released",
+   "release": "v13.1.0",
+   "date": "2026-12-07T08:36:24Z",
+   "run_id": "47781915653",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47781915653",
+   "qsmci_commit": "70b542121abdf9bdb2a4dfb455dfd2d31cfb21b4",
+   "thresholds": "794155767651",
+   "reference": {
+    "slug": "rts-qsmjl",
+    "image": "ghcr.io/astewartau/qsm-ci/julia-qsm@sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "digest": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "id": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185"
+   },
+   "candidate": {
+    "slug": "rts-qsmrs",
+    "image": "qsmxt-under-test:47781915653-j0",
+    "digest": "sha256:bc39b98eecb6d7c1fd67ac4765e7d2a9f7a1f6575b50acc26b214449a36828e4",
+    "qsmxt": "qsmxt 13.1.0"
+   },
+   "qsmrs": {
+    "ref": null,
+    "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+    "version": "0.46.0"
+   },
+   "qsmxt": {
+    "ref": "v13.1.0",
+    "commit": "a0173440a783123e14bd2b1ed73370e9b5a12652"
+   },
+   "set": {
+    "candidate": {
+     "check_first_iteration": "true"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.0,
+     "correlation": 1.0,
+     "max_abs": 0.0,
+     "p99_abs": 0.0,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "rts",
    "dataset": "sim",
    "track": "dev",
    "date": "2026-10-31T11:57:25Z",
@@ -48582,6 +48630,54 @@
    "qsmxt": {
     "ref": "main",
     "commit": "a2c72cdf3a012aaa8d5ed35b257db2465a8e5220"
+   },
+   "set": {
+    "candidate": {
+     "check_first_iteration": "true"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 3.9323702093443537e-10,
+     "correlation": 0.9999999999999998,
+     "max_abs": 1.1641532182693481e-10,
+     "p99_abs": 0.0,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "rts",
+   "dataset": "sim",
+   "track": "released",
+   "release": "v13.1.0",
+   "date": "2026-12-07T08:36:24Z",
+   "run_id": "47781915653",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47781915653",
+   "qsmci_commit": "70b542121abdf9bdb2a4dfb455dfd2d31cfb21b4",
+   "thresholds": "5a316fbbe5d3",
+   "reference": {
+    "slug": "rts-qsmjl",
+    "image": "ghcr.io/astewartau/qsm-ci/julia-qsm@sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "digest": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "id": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185"
+   },
+   "candidate": {
+    "slug": "rts-qsmrs",
+    "image": "qsmxt-under-test:47781915653-j1",
+    "digest": "sha256:cd43647158b7a6bf38cac0de7661d2a0d23be277ed791a0e8649ad905c8dde04",
+    "qsmxt": "qsmxt 13.1.0"
+   },
+   "qsmrs": {
+    "ref": null,
+    "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+    "version": "0.46.0"
+   },
+   "qsmxt": {
+    "ref": "v13.1.0",
+    "commit": "a0173440a783123e14bd2b1ed73370e9b5a12652"
    },
    "set": {
     "candidate": {
