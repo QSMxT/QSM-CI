@@ -226,7 +226,8 @@ way score.yml commits `results/index.json`). Baselines, runs from other branches
 pinned images record nothing. A record holds:
 
 - its `track` (`released` or `dev`) and, on the released track, the `release` tag;
-- the date and the run's URL;
+- the date the run started (so a long run that records late does not replace a newer run's
+  record) and the run's URL;
 - the result (`pass`, `fail`, `unavailable` when the release has no such command or option, or
   `error` when the job ended before the comparison) and the metrics of every compared map, with
   the limits that failed;
