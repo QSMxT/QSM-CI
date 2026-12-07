@@ -18,8 +18,12 @@
     "version": "0.46.0",
     "commit": "13edc2b213b37863151d729d2d00dd37773d266a"
    },
-   "stale": [],
-   "rerun": [],
+   "stale": [
+    "rts"
+   ],
+   "rerun": [
+    "rts"
+   ],
    "pairs": [
     {
      "pair": "qsmart",
@@ -1251,7 +1255,7 @@
      "reference": "rts-qsmjl",
      "candidate": "rts-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-rts",
      "datasets": [
       {
@@ -1275,9 +1279,11 @@
         "release": "v13.0.0",
         "why": "chimap correlation 0.9759 (limit >= 0.989)"
        },
-       "rerun": false,
-       "stale": false,
-       "reasons": []
+       "rerun": true,
+       "stale": true,
+       "reasons": [
+        "the pair's settings or limits for this dataset changed since"
+       ]
       },
       {
        "dataset": "sim",
@@ -1299,11 +1305,14 @@
         "dice": null,
         "release": "v13.0.0"
        },
-       "rerun": false,
-       "stale": false,
-       "reasons": []
+       "rerun": true,
+       "stale": true,
+       "reasons": [
+        "the pair's settings or limits for this dataset changed since"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=rts -f dataset=configured -f qsmxt_release=v13.0.0",
      "badge": {
       "kind": "failing",
       "message": "failing \u00b7 v13.0.0",
@@ -3701,6 +3710,18 @@
     {
      "qsmxt": {
       "ref": "main",
+      "commit": "a2c72cdf3a012aaa8d5ed35b257db2465a8e5220"
+     },
+     "qsmrs": {
+      "version": null,
+      "commit": "ed45cf25b6dd861188c30cbba2b3bceda4bf638c"
+     },
+     "checks": 2,
+     "date": "2026-12-07T03:56:04Z"
+    },
+    {
+     "qsmxt": {
+      "ref": "main",
       "commit": "8e8fab84ee7c7a54189810745f68e2561724dc91"
      },
      "qsmrs": {
@@ -3719,7 +3740,7 @@
       "version": null,
       "commit": "13edc2b213b37863151d729d2d00dd37773d266a"
      },
-     "checks": 94,
+     "checks": 92,
      "date": "2026-12-07T02:46:00Z"
     },
     {
@@ -3735,9 +3756,7 @@
      "date": "2026-12-07T01:16:43Z"
     }
    ],
-   "stale": [
-    "rts"
-   ],
+   "stale": [],
    "pairs": [
     {
      "pair": "qsmart",
@@ -4899,47 +4918,44 @@
      "reference": "rts-qsmjl",
      "candidate": "rts-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-rts",
      "datasets": [
       {
        "dataset": "s002001-site1-achieva-bridge-run1",
        "last": {
-        "date": "2026-12-07T02:46:00Z",
-        "result": "fail",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47717420887",
+        "date": "2026-12-07T03:56:04Z",
+        "result": "pass",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47745721756",
         "qsmrs": {
          "ref": "main",
-         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+         "commit": "ed45cf25b6dd861188c30cbba2b3bceda4bf638c",
          "version": null
         },
         "qsmxt": {
-         "commit": "57db2cd7d78143391d2a3c6016a7815970a1c133"
+         "commit": "a2c72cdf3a012aaa8d5ed35b257db2465a8e5220"
         },
-        "nrmse": 22.121901485082915,
-        "max_abs": 0.10450491309165955,
-        "correlation": 0.9758653028856339,
-        "dice": null,
-        "why": "chimap correlation 0.9759 (limit >= 0.989)"
+        "nrmse": 0.0,
+        "max_abs": 0.0,
+        "correlation": 1.0,
+        "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "the last check failed: chimap correlation 0.9759 (limit >= 0.989)"
-       ]
+       "stale": false,
+       "reasons": []
       },
       {
        "dataset": "sim",
        "last": {
-        "date": "2026-12-07T02:46:00Z",
+        "date": "2026-12-07T03:56:04Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47717420887",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47745721756",
         "qsmrs": {
          "ref": "main",
-         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+         "commit": "ed45cf25b6dd861188c30cbba2b3bceda4bf638c",
          "version": null
         },
         "qsmxt": {
-         "commit": "57db2cd7d78143391d2a3c6016a7815970a1c133"
+         "commit": "a2c72cdf3a012aaa8d5ed35b257db2465a8e5220"
         },
         "nrmse": 3.9323702093443537e-10,
         "max_abs": 1.1641532182693481e-10,
@@ -4950,11 +4966,10 @@
        "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=rts -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "failing",
-      "message": "failing \u00b7 7 Dec",
-      "color": "red"
+      "kind": "current",
+      "message": "< 0.001 % \u00b7 7 Dec",
+      "color": "brightgreen"
      }
     },
     {

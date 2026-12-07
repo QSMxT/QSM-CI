@@ -45,8 +45,8 @@ The latest QSMxT release against each verified original. A release does not chan
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 2.024e-16% | ✅ current |
 | `nltv` | `nltv-qsmjl` → `nltv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 7.299e-15% | ✅ current |
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 1.944e-10% | ✅ current |
-| `rts` | `rts-qsmjl` → `rts-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ❌ fail | 22.12% | ✅ current |
-|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 3.932e-10% | ✅ current |
+| `rts` | `rts-qsmjl` → `rts-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ❌ fail | 22.12% | ⚠️ stale: the pair's settings or limits for this dataset changed since |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 3.932e-10% | ⚠️ stale: the pair's settings or limits for this dataset changed since |
 | `ismv` | `ismv-qsmjl` → `ismv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 2.687e-09% | ✅ current |
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 6.026e-09% | ✅ current |
 | `sharp` | `sharp-sepia` → `sharp-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 7.098e-09% | ✅ current |
@@ -118,9 +118,15 @@ The latest QSMxT release against each verified original. A release does not chan
 | `tfi` | `tfi-cornell` → `tfi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47737933069) | v0.46.0 `13edc2b` | ✅ pass | 7.415% | ✅ current |
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47737933069) | v0.46.0 `13edc2b` | ✅ pass | 3.606% | ✅ current |
 
+Run the flagged pairs against v13.0.0:
+
+```bash
+gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=rts -f dataset=configured -f qsmxt_release=v13.0.0
+```
+
 ## Development: QSMxT main × QSM.rs main
 
-Tested: QSMxT main `8e8fab8` with qsm-core at QSM.rs main `ed45cf2` (2 older build(s) for pairs not rerun since).
+Tested: QSMxT main `a2c72cd` with qsm-core at QSM.rs main `ed45cf2` (3 older build(s) for pairs not rerun since).
 
 A check is **stale** when the reference image changed, QSM.rs `main` changed the port's source files or `Cargo.lock`, QSMxT `main` changed the step's wiring or `Cargo.lock`, the pair's limits changed, or it failed. There is no age limit. A **gap** is a pair whose port does not match its original yet: it is not enabled, and has no limits that would pass it.
 
@@ -161,8 +167,8 @@ A check is **stale** when the reference image changed, QSM.rs `main` changed the
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 2.024e-16% | ✅ current |
 | `nltv` | `nltv-qsmjl` → `nltv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 7.299e-15% | ✅ current |
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 1.944e-10% | ✅ current |
-| `rts` | `rts-qsmjl` → `rts-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ❌ fail | 22.12% | ⚠️ stale: the last check failed: chimap correlation 0.9759 (limit >= 0.989) |
-|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 3.932e-10% | ✅ current |
+| `rts` | `rts-qsmjl` → `rts-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47745721756) | `ed45cf2` | ✅ pass | 0% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47745721756) | `ed45cf2` | ✅ pass | 3.932e-10% | ✅ current |
 | `ismv` | `ismv-qsmjl` → `ismv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 2.687e-09% | ✅ current |
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 6.026e-09% | ✅ current |
 | `sharp` | `sharp-sepia` → `sharp-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 7.098e-09% | ✅ current |
@@ -233,12 +239,6 @@ A check is **stale** when the reference image changed, QSM.rs `main` changed the
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0007665% | ✅ current |
 | `tfi` | `tfi-cornell` → `tfi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47737928383) | `ed45cf2` | ✅ pass | 7.415% | ✅ current |
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47737928383) | `ed45cf2` | ✅ pass | 3.606% | ✅ current |
-
-Refresh every stale pair against QSM.rs `main`:
-
-```bash
-gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=rts -f dataset=configured -f qsmrs_ref=main
-```
 
 ## No original
 
