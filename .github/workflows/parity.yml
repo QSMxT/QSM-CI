@@ -365,7 +365,7 @@ jobs:
               print(f"zipkey=osf-bids-{osf}")
               print("zip=.osfcache/bids.zip")
           else:
-              print(f"zipkey=osf-{ph}-{osf}")
+              print(f"zipkey=osf-{ph}-{osf}" + (f"-{d['sha256'][:12]}" if d.get('sha256') else ""))
               print(f"zip=.osfcache/{ph}.zip")
           print(f"path={d['path']}")
           PY
