@@ -237,13 +237,13 @@ A check is **stale** when the reference image changed, QSM.rs `main` changed the
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.01461% | ✅ current |
 | `lbv` | `lbv-cornell` → `lbv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.001138% | ✅ current |
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0007665% | ✅ current |
-| `tfi` | `tfi-cornell` → `tfi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ❌ fail | 7.472% | ⚠️ stale: the pair's settings or limits for this dataset changed since; the last check failed: chimap nrmse 7.472% (limit <= 4%) |
-|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 3.606% | ✅ current |
+| `tfi` | `tfi-cornell` → `tfi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47737928383) | `ed45cf2` | ✅ pass | 7.415% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47737928383) | `ed45cf2` | ✅ pass | 3.606% | ✅ current |
 
 Refresh every stale pair against QSM.rs `main`:
 
 ```bash
-gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=rts,tfi -f dataset=configured -f qsmrs_ref=main
+gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=rts -f dataset=configured -f qsmrs_ref=main
 ```
 
 ## No original
