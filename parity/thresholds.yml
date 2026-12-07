@@ -882,6 +882,12 @@ pairs:
     # Both sides at their defaults, QSM.jl's fast-FFT padding included (astewartau/QSM.rs#323;
     # until then the pair set QSM.jl's pad to -1). Measured before the change (run 41019310531,
     # QSM.jl pad -1 vs QSM.rs's padding): NRMSE sim 1.02 %, EMTP 5.8e-06 % (the EMTP grid needs no padding).
+    # QSM.jl checks convergence from ADMM iteration 1, which can stop it before the TV step; QSM.rs
+    # starts the check at iteration 2 (astewartau/QSM.rs#469) and keeps QSM.jl's as a parity option,
+    # `qsmxt invert rts --rts-check-first-iteration` (QSMxT/QSMxT#712). On the Site 1 Achieva input
+    # after 30204e4 (laplacian-qsmrs removes phase offsets) QSM.jl stops at iteration 1: 22 % NRMSE
+    # without the switch, from QSMxT v12.3.0 on. Releases without the flag drop the setting.
+    candidate_set: { check_first_iteration: "true" }
     qsmrs_paths: [src/fft.rs, src/grid.rs, src/inversion/rts.rs, src/kernels/,
                   src/pipeline/inversion.rs, src/pipeline/rules.rs, src/utils/gradient.rs,
                   src/utils/mask.rs, src/utils/padding.rs]
