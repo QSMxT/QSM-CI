@@ -13008,6 +13008,49 @@
   },
   {
    "pair": "ilsqr",
+   "dataset": "s002001-site1-achieva-bridge-run1",
+   "track": "released",
+   "release": "v13.0.0",
+   "date": "2026-12-07T00:44:36Z",
+   "run_id": "47723205306",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47723205306",
+   "qsmci_commit": "3b7ab3d3b92f8218c18a8fb27a2512ac08a2974f",
+   "thresholds": "a4e2c25fe1d2",
+   "reference": {
+    "slug": "ilsqr-sti",
+    "image": "ghcr.io/astewartau/qsm-ci/matlab-sti-ilsqr@sha256:fa2660014473dbff51a6ddd6aba0840074349ce6d97be9efd0cb8afe6c1c597c",
+    "digest": "sha256:fa2660014473dbff51a6ddd6aba0840074349ce6d97be9efd0cb8afe6c1c597c",
+    "id": "sha256:fa2660014473dbff51a6ddd6aba0840074349ce6d97be9efd0cb8afe6c1c597c"
+   },
+   "candidate": {
+    "slug": "ilsqr-qsmrs",
+    "image": "qsmxt-under-test:47723205306-j0",
+    "digest": "sha256:9b76e3d4fa867b660f4b2ff2700ca7aebd3c5bcc856e5dc4e21d343d405ba93f",
+    "qsmxt": "qsmxt 13.0.0"
+   },
+   "qsmrs": {
+    "ref": null,
+    "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+    "version": "0.46.0"
+   },
+   "qsmxt": {
+    "ref": "v13.0.0",
+    "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.02506946140973753,
+     "correlation": 0.9999999688583859,
+     "max_abs": 0.0003642551600933075,
+     "p99_abs": 2.5793910026550293e-05,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "ilsqr",
    "dataset": "sim",
    "track": "released",
    "release": "v10.0.0",
@@ -13519,6 +13562,49 @@
    "failed": [
     "no comparison: the job failed or was cancelled before `compare` ran"
    ]
+  },
+  {
+   "pair": "ilsqr",
+   "dataset": "sim",
+   "track": "released",
+   "release": "v13.0.0",
+   "date": "2026-12-07T00:44:36Z",
+   "run_id": "47723205306",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47723205306",
+   "qsmci_commit": "3b7ab3d3b92f8218c18a8fb27a2512ac08a2974f",
+   "thresholds": "e8d3ce2131df",
+   "reference": {
+    "slug": "ilsqr-sti",
+    "image": "ghcr.io/astewartau/qsm-ci/matlab-sti-ilsqr@sha256:fa2660014473dbff51a6ddd6aba0840074349ce6d97be9efd0cb8afe6c1c597c",
+    "digest": "sha256:fa2660014473dbff51a6ddd6aba0840074349ce6d97be9efd0cb8afe6c1c597c",
+    "id": "sha256:fa2660014473dbff51a6ddd6aba0840074349ce6d97be9efd0cb8afe6c1c597c"
+   },
+   "candidate": {
+    "slug": "ilsqr-qsmrs",
+    "image": "qsmxt-under-test:47723205306-j1",
+    "digest": "sha256:5c846f92b4eef7decb34c144caf91684e9c6eb68be474f970606491f7d327c26",
+    "qsmxt": "qsmxt 13.0.0"
+   },
+   "qsmrs": {
+    "ref": null,
+    "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+    "version": "0.46.0"
+   },
+   "qsmxt": {
+    "ref": "v13.0.0",
+    "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.0023784845504688287,
+     "correlation": 0.9999999999993617,
+     "max_abs": 8.988380432128906e-05,
+     "p99_abs": 2.175569534301758e-06,
+     "nonfinite": 0
+    }
+   }
   },
   {
    "pair": "iqfm",
@@ -60461,6 +60547,49 @@
   },
   {
    "pair": "xqsm",
+   "dataset": "s002001-site1-achieva-bridge-run1",
+   "track": "released",
+   "release": "v13.0.0",
+   "date": "2026-12-07T00:44:36Z",
+   "run_id": "47723205306",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47723205306",
+   "qsmci_commit": "3b7ab3d3b92f8218c18a8fb27a2512ac08a2974f",
+   "thresholds": "4f330780622f",
+   "reference": {
+    "slug": "xqsm",
+    "image": "ghcr.io/astewartau/qsm-ci/xqsm@sha256:f28dabe6f7f41db967133a022f3eb5205d2a2bbb5fab78117d58b1fb84b26444",
+    "digest": "sha256:f28dabe6f7f41db967133a022f3eb5205d2a2bbb5fab78117d58b1fb84b26444",
+    "id": "sha256:f28dabe6f7f41db967133a022f3eb5205d2a2bbb5fab78117d58b1fb84b26444"
+   },
+   "candidate": {
+    "slug": "xqsm-qsmrs",
+    "image": "qsmxt-under-test:47723205306-j2-models",
+    "digest": "sha256:d0aeb11a32f45354624f14e396ea9761ff89e0e90f72e241b644ca89cd41354a",
+    "qsmxt": "qsmxt 13.0.0"
+   },
+   "qsmrs": {
+    "ref": null,
+    "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+    "version": "0.46.0"
+   },
+   "qsmxt": {
+    "ref": "v13.0.0",
+    "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.0018464701772611086,
+     "correlation": 0.9999999998285508,
+     "max_abs": 3.460049629211426e-05,
+     "p99_abs": 2.7492642402648926e-06,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "xqsm",
    "dataset": "sim",
    "track": "dev",
    "date": "2026-11-03T13:28:56Z",
@@ -61055,6 +61184,49 @@
    "failed": [
     "no comparison: the job failed or was cancelled before `compare` ran"
    ]
+  },
+  {
+   "pair": "xqsm",
+   "dataset": "sim",
+   "track": "released",
+   "release": "v13.0.0",
+   "date": "2026-12-07T00:44:36Z",
+   "run_id": "47723205306",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47723205306",
+   "qsmci_commit": "3b7ab3d3b92f8218c18a8fb27a2512ac08a2974f",
+   "thresholds": "204f55c25115",
+   "reference": {
+    "slug": "xqsm",
+    "image": "ghcr.io/astewartau/qsm-ci/xqsm@sha256:f28dabe6f7f41db967133a022f3eb5205d2a2bbb5fab78117d58b1fb84b26444",
+    "digest": "sha256:f28dabe6f7f41db967133a022f3eb5205d2a2bbb5fab78117d58b1fb84b26444",
+    "id": "sha256:f28dabe6f7f41db967133a022f3eb5205d2a2bbb5fab78117d58b1fb84b26444"
+   },
+   "candidate": {
+    "slug": "xqsm-qsmrs",
+    "image": "qsmxt-under-test:47723205306-j3-models",
+    "digest": "sha256:086eaac134f21e51d417af637b002715cc6750c4d8b4883716a42fefba9a8392",
+    "qsmxt": "qsmxt 13.0.0"
+   },
+   "qsmrs": {
+    "ref": null,
+    "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+    "version": "0.46.0"
+   },
+   "qsmxt": {
+    "ref": "v13.0.0",
+    "commit": "1946aa16a45334894d2b383be1b00ac02a2c008f"
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.001641430456129324,
+     "correlation": 0.9999999998700017,
+     "max_abs": 1.4964491128921509e-05,
+     "p99_abs": 1.5702098608016968e-06,
+     "nonfinite": 0
+    }
+   }
   }
  ]
 }
