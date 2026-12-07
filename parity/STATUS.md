@@ -126,23 +126,23 @@ gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=ilsqr,toolbox-pipeline-c
 
 ## Development: QSMxT main × QSM.rs main
 
-Tested: QSMxT main `8e8fab8` with qsm-core at QSM.rs main `ed45cf2` (3 older build(s) for pairs not rerun since).
+Tested: QSMxT main `57db2cd` with qsm-core at QSM.rs main `13edc2b` (1 older build(s) for pairs not rerun since).
 
 A check is **stale** when the reference image changed, QSM.rs `main` changed the port's source files or `Cargo.lock`, QSMxT `main` changed the step's wiring or `Cargo.lock`, the pair's limits changed, or it failed. There is no age limit. A **gap** is a pair whose port does not match its original yet: it is not enabled, and has no limits that would pass it.
 
 | Pair | Original → port | Dataset | Last check | QSM.rs | Result | NRMSE | Status |
 |---|---|---|---|---|---|---|---|
-| `qsmart` | `qsmart-matlab` → `qsmart-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `ilsqr` | `ilsqr-sti` → `ilsqr-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47723209492) | `ed45cf2` | ✅ pass | 0.02507% | ✅ current |
-|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47723209492) | `ed45cf2` | ✅ pass | 0.002378% | ✅ current |
-| `vsharp` | `vsharp-sti` → `vsharp-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `iharperella` | `iharperella-sti` → `iharperella-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `star` | `star-sti` → `star-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `medi` | `medi-cornell` → `medi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
+| `qsmart` | `qsmart-matlab` → `qsmart-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.7794% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.3588% | ✅ current |
+| `ilsqr` | `ilsqr-sti` → `ilsqr-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ❌ fail | 0.02507% | ⚠️ stale: the pair's settings or limits for this dataset changed since; the last check failed: chimap max_abs 0.0003643 ppm (limit <= 0.000292 ppm) |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.002378% | ✅ current |
+| `vsharp` | `vsharp-sti` → `vsharp-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0002406% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0009001% | ✅ current |
+| `iharperella` | `iharperella-sti` → `iharperella-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0002709% | ✅ current |
+| `star` | `star-sti` → `star-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.002033% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.002332% | ✅ current |
+| `medi` | `medi-cornell` → `medi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0225% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.02896% | ✅ current |
 | `toolbox-pipeline-medi-cornell` | `toolbox-pipeline-medi-cornell` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47721755528) | `13edc2b` | ✅ pass | 0.003219% | ✅ current |
 | `toolbox-pipeline-chisep-ilsqr` | `toolbox-pipeline-chisep` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47721755528) | `13edc2b` | ✅ pass | 0.003285% | ✅ current |
 | `toolbox-pipeline-chisep-medi` | `toolbox-pipeline-chisep` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47721755528) | `13edc2b` | ✅ pass | 0.003285% | ✅ current |
@@ -150,100 +150,100 @@ A check is **stale** when the reference image changed, QSM.rs `main` changed the
 | `toolbox-pipeline-qsmart` | `toolbox-pipeline-qsmart` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47721755528) | `13edc2b` | ✅ pass | 8.579% | ✅ current |
 | `toolbox-pipeline-sti` | `toolbox-pipeline-sti` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47721755528) | `13edc2b` | ✅ pass | 0.298% | ✅ current |
 | `toolbox-pipeline-ukb` | `toolbox-pipeline-ukb` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47721755528) | `13edc2b` | ✅ pass | 0.002657% | ✅ current |
-| `fit-ppm-complex` | `fit-ppm-complex-cornell` → `fit-ppm-complex-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `amp-pe` | `amp-pe` → `amp-pe-qsmrs` | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `decompose` | `decompose-qsm` → `decompose-qsmrs` | chisep-mc | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `chisep-ilsqr` | `chisep-ilsqr` → `chisep-ilsqr-qsmrs` | chisep-mc | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `chisep-medi` | `chisep-medi` → `chisep-medi-qsmrs` | chisep-mc | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `wavesep` | `wavesep` → `wavesep-qsmrs` | chisep-mc | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `tkd` | `tkd-qsmjl` → `tkd-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47732655705) | `ed45cf2` | ✅ pass | 0% | ✅ current |
-| `tsvd` | `tsvd-qsmjl` → `tsvd-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `tikhonov` | `tikhonov-qsmjl` → `tikhonov-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `tv` | `tv-qsmjl` → `tv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `nltv` | `nltv-qsmjl` → `nltv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `rts` | `rts-qsmjl` → `rts-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `ismv` | `ismv-qsmjl` → `ismv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `sharp` | `sharp-sepia` → `sharp-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `sharp-qsmjl` | `sharp-qsmjl` → `sharp-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `vsharp-qsmjl` | `vsharp-qsmjl` → `vsharp-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `laplacian` | `laplacian-qsmjl` → `laplacian-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `romeo` | `romeo-romeojl` → `romeo-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `tgv` | `tgv-tgvjl` → `tgv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `xqsm` | `xqsm` → `xqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47723209492) | `ed45cf2` | ✅ pass | 0.001846% | ✅ current |
-|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47723209492) | `ed45cf2` | ✅ pass | 0.0008659% | ✅ current |
-| `qsmnet` | `qsmnet` → `qsmnet-qsmrs` | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `qsmnet-plus` | `qsmnet-plus` → `qsmnet-plus-qsmrs` | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `lpcnn` | `lpcnn` → `lpcnn-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `qsmgan` | `qsmgan` → `qsmgan-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `modl-qsm` | `modl-qsm` → `modl-qsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `ir2qsm` | `ir2qsm` → `ir2qsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `autoqsm` | `autoqsm` → `autoqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `nextqsm` | `nextqsm` → `nextqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `bfrnet` | `bfrnet` → `bfrnet-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `chisepnet` | `chisepnet` → `chisepnet-qsmrs` | chisep-mc | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `qsmnetme` | `qsmnetme` → `qsmnetme-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `susep-net` | `susep-net` → `susep-net-qsmrs` | chisep-mc | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `hd-bet` | `hd-bet-qsmci` → `hd-bet-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `mindgrab` | `mindgrab` → `mindgrab-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `r2primenet` | `r2primenet` → `r2primenet-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `iqsm` | `iqsm` → `iqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `iqsm-plus` | `iqsm-plus` → `iqsm-plus-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `iqfm` | `iqfm` → `iqfm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `lsqr` | `lsqr` → `lsqr-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `heidi` | `heidi` → `heidi-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `ndi` | `ndi` → `ndi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `fansi-nltv` | `fansi-nltv` → `fansi-nltv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `fansi-nltgv` | `fansi-nltgv` → `fansi-nltgv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `l1qsm` | `l1qsm` → `l1qsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `whqsm` | `whqsm` → `whqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `hdqsm` | `hdqsm` → `hdqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `resharp` | `resharp` → `resharp-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `pdf` | `pdf-cornell` → `pdf-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `lbv` | `lbv-cornell` → `lbv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
-| `tfi` | `tfi-cornell` → `tfi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the pair's settings or limits for this dataset changed since; the last check ended without a result |
-|  |  | sim | [2026-12-06](https://github.com/QSMxT/QSM-CI/actions/runs/47714043798) | `13edc2b` | ❌ error | — | ⚠️ stale: the last check ended without a result |
+| `fit-ppm-complex` | `fit-ppm-complex-cornell` → `fit-ppm-complex-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0% | ✅ current |
+| `amp-pe` | `amp-pe` → `amp-pe-qsmrs` | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.4767% | ✅ current |
+| `decompose` | `decompose-qsm` → `decompose-qsmrs` | chisep-mc | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 4.89% | ✅ current |
+| `chisep-ilsqr` | `chisep-ilsqr` → `chisep-ilsqr-qsmrs` | chisep-mc | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 8.808e-09% | ✅ current |
+| `chisep-medi` | `chisep-medi` → `chisep-medi-qsmrs` | chisep-mc | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.6334% | ✅ current |
+| `wavesep` | `wavesep` → `wavesep-qsmrs` | chisep-mc | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 2.138e-07% | ✅ current |
+| `tkd` | `tkd-qsmjl` → `tkd-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0% | ✅ current |
+| `tsvd` | `tsvd-qsmjl` → `tsvd-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0% | ✅ current |
+| `tikhonov` | `tikhonov-qsmjl` → `tikhonov-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0% | ✅ current |
+| `tv` | `tv-qsmjl` → `tv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 2.024e-16% | ✅ current |
+| `nltv` | `nltv-qsmjl` → `nltv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 7.299e-15% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 1.944e-10% | ✅ current |
+| `rts` | `rts-qsmjl` → `rts-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ❌ fail | 22.12% | ⚠️ stale: the last check failed: chimap correlation 0.9759 (limit >= 0.989) |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 3.932e-10% | ✅ current |
+| `ismv` | `ismv-qsmjl` → `ismv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 2.687e-09% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 6.026e-09% | ✅ current |
+| `sharp` | `sharp-sepia` → `sharp-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 7.098e-09% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 1.058e-08% | ✅ current |
+| `sharp-qsmjl` | `sharp-qsmjl` → `sharp-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 6.322e-12% | ✅ current |
+| `vsharp-qsmjl` | `vsharp-qsmjl` → `vsharp-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 5.971e-15% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 5.205e-12% | ✅ current |
+| `laplacian` | `laplacian-qsmjl` → `laplacian-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 4.62e-06% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 4.767e-14% | ✅ current |
+| `romeo` | `romeo-romeojl` → `romeo-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 1.498% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 1.645% | ✅ current |
+| `tgv` | `tgv-tgvjl` → `tgv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0002267% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.000367% | ✅ current |
+| `xqsm` | `xqsm` → `xqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ❌ fail | 0.002446% | ⚠️ stale: the pair's settings or limits for this dataset changed since; the last check failed: chimap max_abs 8.725e-05 ppm (limit <= 8.4e-05 ppm) |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0008659% | ✅ current |
+| `qsmnet` | `qsmnet` → `qsmnet-qsmrs` | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0001349% | ✅ current |
+| `qsmnet-plus` | `qsmnet-plus` → `qsmnet-plus-qsmrs` | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0002059% | ✅ current |
+| `lpcnn` | `lpcnn` → `lpcnn-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.009142% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 3.711e-05% | ✅ current |
+| `qsmgan` | `qsmgan` → `qsmgan-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0001073% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.005643% | ✅ current |
+| `modl-qsm` | `modl-qsm` → `modl-qsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 6.164e-05% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.01412% | ✅ current |
+| `ir2qsm` | `ir2qsm` → `ir2qsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.001195% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0005049% | ✅ current |
+| `autoqsm` | `autoqsm` → `autoqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0001102% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0001443% | ✅ current |
+| `nextqsm` | `nextqsm` → `nextqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.152% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0163% | ✅ current |
+| `bfrnet` | `bfrnet` → `bfrnet-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0001554% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0002169% | ✅ current |
+| `chisepnet` | `chisepnet` → `chisepnet-qsmrs` | chisep-mc | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 4.001e-05% | ✅ current |
+| `qsmnetme` | `qsmnetme` → `qsmnetme-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 9.876e-05% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 6.011e-05% | ✅ current |
+| `susep-net` | `susep-net` → `susep-net-qsmrs` | chisep-mc | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 2.434e-05% | ✅ current |
+| `hd-bet` | `hd-bet-qsmci` → `hd-bet-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | — | ✅ current |
+| `mindgrab` | `mindgrab` → `mindgrab-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | — | ✅ current |
+| `r2primenet` | `r2primenet` → `r2primenet-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 2.033e-05% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 2.047e-05% | ✅ current |
+| `iqsm` | `iqsm` → `iqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0002244% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0002708% | ✅ current |
+| `iqsm-plus` | `iqsm-plus` → `iqsm-plus-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0001166% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0001695% | ✅ current |
+| `iqfm` | `iqfm` → `iqfm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0001829% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.000216% | ✅ current |
+| `lsqr` | `lsqr` → `lsqr-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.1148% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.1322% | ✅ current |
+| `heidi` | `heidi` → `heidi-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.1403% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0004536% | ✅ current |
+| `ndi` | `ndi` → `ndi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 7.136e-05% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.001103% | ✅ current |
+| `fansi-nltv` | `fansi-nltv` → `fansi-nltv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.003329% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.006892% | ✅ current |
+| `fansi-nltgv` | `fansi-nltgv` → `fansi-nltgv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.003378% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.006343% | ✅ current |
+| `l1qsm` | `l1qsm` → `l1qsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.002982% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.002205% | ✅ current |
+| `whqsm` | `whqsm` → `whqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.003295% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.001819% | ✅ current |
+| `hdqsm` | `hdqsm` → `hdqsm-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0008301% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.001482% | ✅ current |
+| `resharp` | `resharp` → `resharp-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 3.551e-09% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 1.49e-08% | ✅ current |
+| `pdf` | `pdf-cornell` → `pdf-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 1.841e-05% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.01461% | ✅ current |
+| `lbv` | `lbv-cornell` → `lbv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.001138% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 0.0007665% | ✅ current |
+| `tfi` | `tfi-cornell` → `tfi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ❌ fail | 7.472% | ⚠️ stale: the pair's settings or limits for this dataset changed since; the last check failed: chimap nrmse 7.472% (limit <= 4%) |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47717420887) | `13edc2b` | ✅ pass | 3.606% | ✅ current |
 
 Refresh every stale pair against QSM.rs `main`:
 
 ```bash
-gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=qsmart,vsharp,iharperella,star,medi,fit-ppm-complex,amp-pe,decompose,chisep-ilsqr,chisep-medi,wavesep,tkd,tsvd,tikhonov,tv,nltv,rts,ismv,sharp,sharp-qsmjl,vsharp-qsmjl,laplacian,romeo,tgv,qsmnet,qsmnet-plus,lpcnn,qsmgan,modl-qsm,ir2qsm,autoqsm,nextqsm,bfrnet,chisepnet,qsmnetme,susep-net,hd-bet,mindgrab,r2primenet,iqsm,iqsm-plus,iqfm,lsqr,heidi,ndi,fansi-nltv,fansi-nltgv,l1qsm,whqsm,hdqsm,resharp,pdf,lbv,tfi -f dataset=configured -f qsmrs_ref=main
+gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=ilsqr,rts,xqsm,tfi -f dataset=configured -f qsmrs_ref=main
 ```
 
 ## No original
