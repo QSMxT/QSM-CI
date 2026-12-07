@@ -115,13 +115,13 @@ The latest QSMxT release against each verified original. A release does not chan
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.01461% | ✅ current |
 | `lbv` | `lbv-cornell` → `lbv-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.001138% | ✅ current |
 |  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 0.0007665% | ✅ current |
-| `tfi` | `tfi-cornell` → `tfi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ❌ fail | 7.415% | ⚠️ stale: the pair's settings or limits for this dataset changed since |
-|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47711990794) | v0.46.0 `13edc2b` | ✅ pass | 3.606% | ✅ current |
+| `tfi` | `tfi-cornell` → `tfi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47737933069) | v0.46.0 `13edc2b` | ✅ pass | 7.415% | ✅ current |
+|  |  | sim | [2026-12-07](https://github.com/QSMxT/QSM-CI/actions/runs/47737933069) | v0.46.0 `13edc2b` | ✅ pass | 3.606% | ✅ current |
 
 Run the flagged pairs against v13.0.0:
 
 ```bash
-gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=ilsqr,toolbox-pipeline-chisep-ilsqr,toolbox-pipeline-chisep-medi,xqsm,qsmnet,tfi -f dataset=configured -f qsmxt_release=v13.0.0
+gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=ilsqr,toolbox-pipeline-chisep-ilsqr,toolbox-pipeline-chisep-medi,xqsm,qsmnet -f dataset=configured -f qsmxt_release=v13.0.0
 ```
 
 ## Development: QSMxT main × QSM.rs main
@@ -308,7 +308,7 @@ No original code to check against (QSMxT/QSM-CI#302; tested against ground truth
 | `sharp-qsmjl` | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 · no variant |
 | `star` | 0.0023 % · v13.0.0 | 0.0023 % · v12.3.1 | 0.0023 % · v12.3.0 | 0.0023 % · v12.2.0 | 0.0023 % · v12.1.0 | 0.0023 % · v12.0.0 | 0.0023 % · v11.0.0 | not in v10.0.0 |
 | `susep-net` | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | < 0.001 % · v10.0.0 |
-| `tfi` | failing · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 3.6 % · v12.2.0 | 3.6 % · v12.1.0 | 3.6 % · v12.0.0 | 3.6 % · v11.0.0 | failing · v10.0.0 |
+| `tfi` | 7.4 % · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 3.6 % · v12.2.0 | 3.6 % · v12.1.0 | 3.6 % · v12.0.0 | 3.6 % · v11.0.0 | failing · v10.0.0 |
 | `tgv` | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 · no reference_divergence, no reference_edge_erosion, no reference_output_box |
 | `tikhonov` | identical · v13.0.0 | identical · v12.3.1 | identical · v12.3.0 | identical · v12.2.0 | identical · v12.1.0 | identical · v12.0.0 | identical · v11.0.0 | failing · v10.0.0 |
 | `tkd` | identical · v13.0.0 | identical · v12.3.1 | identical · v12.3.0 | identical · v12.2.0 | identical · v12.1.0 | identical · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
