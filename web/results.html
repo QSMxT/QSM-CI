@@ -113,6 +113,32 @@
     /* Narrower than the page container itself, there is nothing to break out of. */
     @media (max-width:75rem){.repro-wide{width:100%;margin-left:0;transform:none}}
 
+    /* Combination matrices (in-silico and harmonization): the card grows past the 72rem page towards
+       the viewport, as far as its columns need (--need, set from the matrix by matrixNeed()) and no
+       further, centred on the page. Never narrower than the page container, so small screens are
+       unchanged; when even the viewport is too narrow the grid scrolls horizontally with the row
+       labels pinned. Percentages in --mw resolve against the containing block for both width and
+       margin, so the card stays centred without a transform. */
+    .matrix-wide{--mw:max(100%,min(calc(100vw - 4rem),var(--need,100%)));width:var(--mw);max-width:none;margin-left:calc((100% - var(--mw)) / 2)}
+    .matrix-wide .mx-text{max-width:72rem}
+    /* Column headers read bottom-to-top so columns only need to be as wide as the cell values; the
+       full name is in the tooltip when a long one is cut. */
+    .mx-colhead{writing-mode:vertical-rl;transform:rotate(180deg);align-self:end;justify-self:center;line-height:1.15}
+    /* A variant ("· mask eroded 3 voxels before BFR") gets its own lighter line beside the method
+       name, wrapping to a second one if needed, so variants of one method stay distinguishable. */
+    .mx-colhead > span{display:block;max-height:11rem;overflow:hidden}
+    .mx-name{white-space:nowrap;text-overflow:ellipsis}
+    .mx-variant{font-size:10px;font-weight:500;opacity:.8;max-width:2.4em}
+    /* Row labels (and the empty corner) stay put while the grid scrolls sideways; the shadow covers
+       the 0.25rem grid gap so scrolled cells don't peek through it. */
+    .mx-sticky{--mx-bg:#fff;position:sticky;left:0;z-index:20;background:var(--mx-bg);box-shadow:.25rem 0 0 var(--mx-bg),0 .25rem 0 var(--mx-bg),.25rem .25rem 0 var(--mx-bg)}
+    html.dark .mx-sticky{--mx-bg:#111827}
+    /* The grid is as wide as its columns (not the scrollport), or the pinned labels would be pushed
+       off with the grid's own box once it scrolls past it. */
+    .mx-grid{width:max-content;min-width:100%}
+    /* On a phone the pinned labels would take half the screen: cap them (full name in the tooltip). */
+    @media (max-width:40rem){.mx-rowlabel{max-width:7.5rem}.mx-rowlabel > span{min-width:0;overflow:hidden;text-overflow:ellipsis}}
+
     /* Combination-matrix cells (heatScale() supplies --heat; pastel wash in light, as-is in dark). */
     .heat-cell{background:color-mix(in srgb,var(--heat) 38%,#fff);color:color-mix(in srgb,var(--heat) 55%,#1f2937)}
     .heat-legend{background:linear-gradient(90deg,
@@ -278,9 +304,9 @@
     <template x-if="lbView==='pipelines' && pipeView==='matrix'">
     <div>
         <template x-if="matrix.rows.length">
-          <div class="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+          <div class="matrix-wide mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm" :style="{'--need': matrixNeed(matrix)}">
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <div>
+              <div class="mx-text">
                 <h2 class="font-semibold text-gray-900">Combination matrix</h2>
                 <p class="mt-0.5 text-xs text-gray-500">Dipole inversion <span class="text-gray-400">↓</span> × background removal <span class="text-gray-400">→</span>, chained end-to-end · best methods top-left · click a cell to inspect.</p>
               </div>
@@ -301,15 +327,15 @@
             </div>
 
             <div class="mt-5 overflow-x-auto">
-              <div class="grid gap-1" :style="`grid-template-columns: auto repeat(${matrix.cols.length}, minmax(3.5rem,1fr))`">
+              <div class="mx-grid grid gap-1" :style="`grid-template-columns: auto repeat(${matrix.cols.length}, minmax(2.75rem,1fr))`">
                 <template x-for="g in matrix.cells" :key="g.k">
                   <div style="display:contents">
-                    <template x-if="g.t==='corner'"><div></div></template>
+                    <template x-if="g.t==='corner'"><div class="mx-sticky"></div></template>
                     <template x-if="g.t==='header'">
-                      <div class="pb-1 text-center text-xs font-semibold text-gray-500 truncate" style="cursor:help" :data-tip="g.label" x-text="g.label"></div>
+                      <div class="mx-colhead pb-1.5 text-xs font-semibold text-gray-500" style="cursor:help" :data-tip="g.label"><span class="mx-name" x-text="g.label.split(' · ')[0]"></span><span class="mx-variant" x-show="g.label.includes(' · ')" x-text="g.label.split(' · ').slice(1).join(' · ')"></span></div>
                     </template>
                     <template x-if="g.t==='rowlabel'">
-                      <div class="flex h-9 items-center justify-end pr-2 text-[11px] font-semibold text-gray-500 whitespace-nowrap" x-text="g.label"></div>
+                      <div class="mx-sticky mx-rowlabel flex h-9 items-center justify-end pr-2 text-[11px] font-semibold text-gray-500 whitespace-nowrap" :title="g.label"><span x-text="g.label"></span></div>
                     </template>
                     <template x-if="g.t==='cell'">
                       <button @click="go(g.run)"
@@ -1316,16 +1342,16 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
         </p>
 
         <!-- Combination matrix: dipole inversion x background removal, field mapping pulled out -->
-        <div x-show="reproPipeView==='matrix'" x-cloak class="mt-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div x-show="reproPipeView==='matrix'" x-cloak class="matrix-wide mt-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm" :style="{'--need': matrixNeed(reproMatrix)}">
           <div class="flex flex-wrap items-start justify-between gap-3">
-            <div>
+            <div class="mx-text">
               <h3 class="font-semibold text-gray-900">Combination matrix</h3>
               <p class="mt-0.5 text-xs text-gray-500">Dipole inversion <span class="text-gray-400">&darr;</span> &times; background removal <span class="text-gray-400">&rarr;</span> &middot; best combinations top-left &middot; bar length = in-silico accuracy &middot; click a cell to inspect the pipeline.</p>
             </div>
             <div class="flex flex-wrap items-center gap-3">
               <div class="inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
                 <span class="has-tip" data-tip="Field mapping is the harmonization factorial's third axis. Rather than a third matrix dimension it is selected here, as on the in-silico combination matrix.">Field mapping</span>
-                <select @change="reproFmap=$event.target.value" class="rounded-lg border-gray-300 text-sm py-1.5 focus:border-emerald-500 focus:ring-emerald-500">
+                <select @change="reproFmap=$event.target.value" style="max-width:min(20rem,60vw)" class="rounded-lg border-gray-300 text-sm py-1.5 focus:border-emerald-500 focus:ring-emerald-500">
                   <template x-for="f in reproFmaps()" :key="f"><option :value="f" :selected="f===_reproFmap()" x-text="algoName(f)"></option></template>
                 </select>
               </div>
@@ -1337,20 +1363,20 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
               </div>
             </div>
           </div>
-          <p class="mt-2 text-xs text-gray-500" x-text="REPRO_MATRIX_METRICS[reproSortKey].tip"></p>
+          <p class="mx-text mt-2 text-xs text-gray-500" x-text="REPRO_MATRIX_METRICS[reproSortKey].tip"></p>
 
           <template x-if="reproMatrix.rows.length">
             <div>
               <div class="mt-5 overflow-x-auto">
-                <div class="grid gap-1" :style="`grid-template-columns: auto repeat(${reproMatrix.cols.length}, minmax(3.5rem,1fr))`">
+                <div class="mx-grid grid gap-1" :style="`grid-template-columns: auto repeat(${reproMatrix.cols.length}, minmax(2.75rem,1fr))`">
                   <template x-for="g in reproMatrix.cells" :key="g.k">
                     <div style="display:contents">
-                      <template x-if="g.t==='corner'"><div></div></template>
+                      <template x-if="g.t==='corner'"><div class="mx-sticky"></div></template>
                       <template x-if="g.t==='header'">
-                        <div class="pb-1 text-center text-xs font-semibold text-gray-500 truncate" style="cursor:help" :data-tip="g.label" x-text="g.label"></div>
+                        <div class="mx-colhead pb-1.5 text-xs font-semibold text-gray-500" style="cursor:help" :data-tip="g.label"><span class="mx-name" x-text="g.label.split(' · ')[0]"></span><span class="mx-variant" x-show="g.label.includes(' · ')" x-text="g.label.split(' · ').slice(1).join(' · ')"></span></div>
                       </template>
                       <template x-if="g.t==='rowlabel'">
-                        <div class="flex h-9 items-center justify-end pr-2 text-[11px] font-semibold text-gray-500 whitespace-nowrap" x-text="g.label"></div>
+                        <div class="mx-sticky mx-rowlabel flex h-9 items-center justify-end pr-2 text-[11px] font-semibold text-gray-500 whitespace-nowrap" :title="g.label"><span x-text="g.label"></span></div>
                       </template>
                       <template x-if="g.t==='cell'">
                         <button @click="goRepro(g.slug)" :title="g.title"
@@ -3602,6 +3628,13 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
                 return this.sortDir === "asc" ? av - bv : bv - av;
               });
             });
+        },
+        // How wide a combination matrix's card wants to be (the .matrix-wide --need): its longest row
+        // label, a comfortable 3.25rem per column (cells shrink to 2.75rem before the grid scrolls)
+        // and the card's padding. A CSS length, so the browser does the rem maths.
+        matrixNeed(m) {
+          const label = Math.max(0, ...m.cells.filter((g) => g.t === "rowlabel").map((g) => String(g.label).length));
+          return `calc(${(label * 0.45 + 1).toFixed(2)}rem + ${m.cols.length} * 3.25rem + 3rem)`;
         },
         get matrix() {
           return _cache("matrix", this.fmap + "|" + this.metric + "|" + this.showIncomplete + "|" + this.runs.length + "|" + this.algos.length, () => {
