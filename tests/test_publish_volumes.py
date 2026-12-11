@@ -424,6 +424,7 @@ import re  # noqa: E402
 import sys  # noqa: E402
 from collections import Counter  # noqa: E402
 import repro_format as rf  # noqa: E402
+import pytest  # noqa: E402
 
 
 def test_repro_runs_keep_the_acquisition_directory_the_viewer_builds_urls_from():
@@ -685,7 +686,7 @@ def test_a_focused_rescore_never_deletes_another_runs_only_copy_in_a_bucket_it_t
 
 # ---- harmonization track: liveness is pipeline × acquisition, derived the way the viewer derives URLs --
 # No index row names these files, so --prune-repro rebuilds the viewer's exact name set from each
-# cohort's payload (results/repro.json, results/repro_pilot.json) and the acquisition registry. These
+# cohort's payload (results/repro.json & co.) and the acquisition registry. These
 # pin that derivation (a drift here deletes live files).
 
 ACQS = frozenset({"cima-bridge-run1", "prisma-local-run2"})
@@ -746,9 +747,11 @@ def test_no_manifest_slug_contains_an_underscore():
 def test_the_real_repro_json_and_registry_derive_soundly():
     acqs = pv.repro_acq_ids()
     registry = json.loads((ROOT / "scripts" / "datasets.json").read_text())
-    assert acqs == {k for k, v in registry.items() if v.get("track") == "repro"}
+    assert acqs == {k for k, v in registry.items() if v.get("track") == "repro" and not rf.is_retired(v)}
+    # a retired group's acquisitions are unknown to the prune, so it leaves their volumes alone
+    assert not acqs & {k for k, v in registry.items() if rf.is_retired(v)}
     groups = pv.repro_acq_groups()
-    assert set(groups) == acqs and set(groups.values()) == {"harmonization", "harmonization-pilot"}
+    assert set(groups) == acqs and set(groups.values()) == set(rf.REPRO_GROUPS)
     # Hub names are `<pipe>-cmp-<acq>__<kind>`: an acquisition id must not contain either separator.
     assert all(re.fullmatch(r"[a-z0-9-]+-run\d", a) and "-cmp-" not in a for a in acqs)
     for g in set(groups.values()):
@@ -843,29 +846,36 @@ def test_prune_repro_refuses_an_empty_or_unrepresentative_pipeline_list(tmp_path
 
 # Two cohorts, each payload naming its own pipelines: liveness is per cohort (its pipelines × its
 # acquisitions), so neither list can vouch for, or condemn, files on the other cohort's acquisitions.
-HEAD_ACQ, PILOT_ACQ = "s002001-site1-achieva-bridge-run1", "cima-bridge-run1"
+# The registry has one cohort today, so the second is a stand-in added to REPRO_GROUPS for the test.
+HEAD_ACQ, OTHER_ACQ = "s002001-site1-achieva-bridge-run1", "s009001-site9-x-bridge-run1"
 COHORTS = {"harmonization": ({HEAD_ACQ}, ["romeo-qsmrs+vsharp-qsmrs+rts-qsmrs", "iqsm"]),
-           "harmonization-pilot": ({PILOT_ACQ}, ["romeo-qsmrs+vsharp-qsmrs+rts-qsmrs"])}
+           "other-cohort": ({OTHER_ACQ}, ["romeo-qsmrs+vsharp-qsmrs+rts-qsmrs"])}
 
 
-def test_prune_repro_judges_each_cohort_by_its_own_payload(tmp_path, monkeypatch):
+@pytest.fixture
+def second_cohort(monkeypatch):
+    monkeypatch.setitem(rf.REPRO_GROUPS, "other-cohort",
+                        {"key": "repro-other", "label": "Other", "stem": "repro_other", "description": "Other"})
+
+
+def test_prune_repro_judges_each_cohort_by_its_own_payload(tmp_path, monkeypatch, second_cohort):
     live = (pv.repro_live_names(COHORTS["harmonization"][1], {HEAD_ACQ})
-            | pv.repro_live_names(COHORTS["harmonization-pilot"][1], {PILOT_ACQ}))
-    # iqsm is live on the heads only; its pilot files are built from a live method, so unharvested
-    pilot_iqsm = f"repro/{PILOT_ACQ}/iqsm-cmp-{PILOT_ACQ}__recon.nii.gz"
-    assert pilot_iqsm not in live
-    retired = f"repro/{PILOT_ACQ}/romeo-qsmrs_retired-bfr_rts-qsmrs-cmp-{PILOT_ACQ}__recon.nii.gz"
-    hub = FakeHub(live | {pilot_iqsm, retired})
+            | pv.repro_live_names(COHORTS["other-cohort"][1], {OTHER_ACQ}))
+    # iqsm is live on the heads only; its other-cohort files are built from a live method, so unharvested
+    other_iqsm = f"repro/{OTHER_ACQ}/iqsm-cmp-{OTHER_ACQ}__recon.nii.gz"
+    assert other_iqsm not in live
+    retired = f"repro/{OTHER_ACQ}/romeo-qsmrs_retired-bfr_rts-qsmrs-cmp-{OTHER_ACQ}__recon.nii.gz"
+    hub = FakeHub(live | {other_iqsm, retired})
     _prune_repro(tmp_path, monkeypatch, hub, None, cohorts=COHORTS)
-    assert live <= hub.files and pilot_iqsm in hub.files and retired not in hub.files
+    assert live <= hub.files and other_iqsm in hub.files and retired not in hub.files
 
 
-def test_prune_repro_refuses_when_a_cohort_payload_is_missing(tmp_path, monkeypatch):
-    """Without the pilot's list every file on its acquisitions would look orphaned."""
+def test_prune_repro_refuses_when_a_cohort_payload_is_missing(tmp_path, monkeypatch, second_cohort):
+    """Without a cohort's list every file on its acquisitions would look orphaned."""
     before = pv.repro_live_names(COHORTS["harmonization"][1], {HEAD_ACQ}) | {
-        f"repro/{PILOT_ACQ}/romeo-qsmrs_retired-bfr_rts-qsmrs-cmp-{PILOT_ACQ}__recon.nii.gz"}
+        f"repro/{OTHER_ACQ}/romeo-qsmrs_retired-bfr_rts-qsmrs-cmp-{OTHER_ACQ}__recon.nii.gz"}
     hub = FakeHub(before)
-    cohorts = {**COHORTS, "harmonization-pilot": ({PILOT_ACQ}, None)}
+    cohorts = {**COHORTS, "other-cohort": ({OTHER_ACQ}, None)}
     _prune_repro(tmp_path, monkeypatch, hub, None, cohorts=cohorts)
     assert hub.files == before
 

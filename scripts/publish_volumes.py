@@ -78,7 +78,7 @@ evidence:
     Only after a publish whose every upload landed, so a failure can never be read as retirement.
 
 The harmonization track is judged differently, because it is addressed differently: each cohort's
-payload (results/repro.json for the traveling heads, results/repro_pilot.json for the MGH pilot)
+payload (results/repro.json for the traveling heads)
 names every live pipeline on that cohort's acquisitions (repro_eval.py drops methods retired from the
 manifest), and the viewer derives every URL from pipeline id × acquisition — recon and sidecars per pipeline, a total field per
 field-mapping method, a local field per (field-mapping, bfr) pair, a magnitude per acquisition. So
@@ -114,7 +114,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from qsm_ci.stages import STAGES  # noqa: E402 — the stage graph, for produced-artifact lookups
 sys.path.insert(0, str(ROOT / "scripts"))
-from repro_format import group_of, payload_names  # noqa: E402 — the harmonization cohorts' payloads
+from repro_format import group_of, is_retired, payload_names  # noqa: E402 — the harmonization cohorts' payloads
 import repro_campaign  # noqa: E402 — the harmonization matrix's methods, for --prune-repro
 
 # Per-run volume kinds. Ground truth is handled separately (shared per phantom, see module doc).
@@ -555,15 +555,16 @@ REPRO_KINDS = frozenset(k for k, _ in REPRO_RUN_KINDS) | frozenset(REPRO_SHARED_
 
 def repro_acq_ids() -> frozenset:
     """Harmonization acquisition ids: the repro-track keys of scripts/datasets.json, the registry
-    repro_eval.py and the site both read."""
+    repro_eval.py and the site both read, minus retired groups (repro_format.RETIRED_GROUPS). A
+    retired group's volume directories are then unknown, so the prune leaves them alone."""
     reg = json.loads((ROOT / "scripts" / "datasets.json").read_text())
-    return frozenset(k for k, v in reg.items() if v.get("track") == "repro")
+    return frozenset(k for k, v in reg.items() if v.get("track") == "repro" and not is_retired(v))
 
 
 def repro_acq_groups() -> dict:
     """{acquisition id: cohort} for every harmonization acquisition in scripts/datasets.json."""
     reg = json.loads((ROOT / "scripts" / "datasets.json").read_text())
-    return {k: group_of(v) for k, v in reg.items() if v.get("track") == "repro"}
+    return {k: group_of(v) for k, v in reg.items() if v.get("track") == "repro" and not is_retired(v)}
 
 
 def repro_live_names(pipelines, acqs) -> set:

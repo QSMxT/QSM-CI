@@ -7,7 +7,7 @@ results/<stem>_regions.json (a small index) + results/<stem>_regions.bin: the L/
 (ppb, 1 dp) of every structure for every run on that cohort's acquisitions, as one float32 grid
 [pipeline x acquisition x structure] with NaN where a pipeline has no run (or no value) on an
 acquisition — the layout scripts/repro_format.py describes. So results/repro_regions.* are the
-traveling heads and results/repro_pilot_regions.* the MGH pilot. The web computes every regional
+traveling heads. The web computes every regional
 figure live from them, same deploy path as the cohort's results/<stem>.json, so re-running it on
 each harmonization publish keeps the figures current.
 
@@ -22,7 +22,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from repro_format import REPRO_GROUPS, group_of, payload_names, write_columns  # noqa: E402
+from repro_format import REPRO_GROUPS, group_of, is_retired, payload_names, write_columns  # noqa: E402
 
 IN = sys.argv[1] if len(sys.argv) > 1 else "results/repro_rois.json"
 OUT_DIR = Path(sys.argv[2] if len(sys.argv) > 2 else "results")
@@ -84,7 +84,7 @@ if not out:
 
 # Acquisition metadata and cohort for every repro-track acquisition (same fields repro.json carries).
 reg = json.load(open(REGISTRY)) if os.path.exists(REGISTRY) else {}
-repro_reg = {k: v for k, v in sorted(reg.items()) if v.get("track") == "repro"}
+repro_reg = {k: v for k, v in sorted(reg.items()) if v.get("track") == "repro" and not is_retired(v)}
 unknown = sorted({group_of(v) for v in repro_reg.values()} - set(REPRO_GROUPS))
 if unknown:
     sys.exit(f"scripts/datasets.json names harmonization group(s) {unknown} that "

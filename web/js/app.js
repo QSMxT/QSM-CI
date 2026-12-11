@@ -421,7 +421,7 @@ async function loadDatasets() { return (await loadAlgoManifest()).datasets || {}
 // `repro_groups` (scripts/repro_format.py REPRO_GROUPS via gen_manifest.py), each
 //   { id, key, label, description, repro: "results/<stem>.json", regions: "results/<stem>_regions.json" }
 // `id` is the registry `group` of the cohort's acquisitions, `key` its dataset key on results.html
-// (?dataset=repro is the traveling heads, ?dataset=repro-pilot the MGH pilot). Each cohort is its own
+// (?dataset=repro is the traveling heads). Each cohort is its own
 // dataset: its own payloads, subjects, rankings and figures; nothing pools across cohorts. A manifest
 // predating the field gets the one combined payload under the default cohort.
 const REPRO_DEFAULT_GROUP = "harmonization";
@@ -635,8 +635,6 @@ function heatText(rgb) {
 // algorithms.json): nothing here parses an acquisition id. This map only supplies display names and colours per scanner tag; an unknown tag falls back to
 // the tag itself and a stable colour from the fallback palette.
 const REPRO_SCANNER_META = {
-  prisma:            { label: "Prisma",          long: "MGH · Siemens MAGNETOM Prisma Fit",       c: "#db2777" },
-  cima:              { label: "Cima.X",          long: "MGH · Siemens MAGNETOM Cima.X",            c: "#2563eb" },
   "site1-achieva":   { label: "Site 1 Achieva",  long: "Site 1 · Philips Achieva dStream · 3 T",   c: "#0d9488" },
   "site1-elition":   { label: "Site 1 Elition X", long: "Site 1 · Philips Ingenia Elition X · 3 T", c: "#65a30d" },
   "site5-mr750":     { label: "Site 5 MR750",    long: "Site 5 · GE Discovery MR750 · 3 T",        c: "#d97706" },
@@ -650,7 +648,6 @@ const REPRO_SCANNER_META = {
   "site3-prisma":    { label: "Site 3 Prisma",   long: "Site 3 · Siemens MAGNETOM Prisma · 3 T",         c: "#047857" },
 };
 const REPRO_FALLBACK_COLOURS = ["#4f46e5", "#be123c", "#15803d", "#a16207", "#7c3aed", "#0e7490", "#c2410c", "#475569"];
-const REPRO_SUBJECT_LABEL = { mgh: "MGH pilot" };
 function reproScannerLabel(tag) { return REPRO_SCANNER_META[tag]?.label || tag; }
 function reproScannerLong(tag) { return REPRO_SCANNER_META[tag]?.long || tag; }
 function reproScannerColour(tag) {
@@ -659,11 +656,11 @@ function reproScannerColour(tag) {
   for (let i = 0; i < String(tag).length; i++) h = (h * 31 + String(tag).charCodeAt(i)) >>> 0;
   return REPRO_FALLBACK_COLOURS[h % REPRO_FALLBACK_COLOURS.length];
 }
-function reproProtoLabel(p) { return String(p).replace("pulseq-online", "Pulseq (online)").replace("pulseq-offline", "Pulseq (offline)"); }
-function reproSubjectLabel(s) { return REPRO_SUBJECT_LABEL[s] || s; }
+function reproProtoLabel(p) { return String(p); }
+function reproSubjectLabel(s) { return s; }
 // id -> {subject, scanner, protocol, run} for every harmonization acquisition, in REGISTRY order
-// (the order repro_eval.py pairs scanners in: the pilot's Prisma before Cima.X, each traveling
-// head's home (Site 1) session first). `payload` is a cohort's repro or regions payload (either may carry
+// (the order repro_eval.py pairs scanners in: each traveling head's home (Site 1) session
+// first). `payload` is a cohort's repro or regions payload (either may carry
 // `acquisitions`); registry entries fill in anything the payload lacks. With `group`, only that
 // cohort's registry entries count, so one cohort's views never list another's acquisitions.
 function reproAcquisitions(datasetsReg, payload, group) {
