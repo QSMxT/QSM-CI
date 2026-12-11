@@ -15,7 +15,7 @@ full reference — this file only says what each one is for and who calls it.
 | `provenance.py` | When each row was scored and which version of each method it ran (`scored_at` / `method_versions`, shown on the submission page). `pipeline.py` stamps new rows with it; as a script it backfills rows scored before that | `score.yml` merge job; imported by `pipeline.py` |
 | `publish_volumes.py` | Uploads per-run viewer volumes (and each phantom's truth, once) to the Hugging Face volumes repo and stamps their URLs into the index | `score.yml`, `repro.yml`, `hf-check.yml` |
 | `publish_repro_intermediates.py` | Publishes the harmonization track's shared total-/local-field intermediates to the same HF repo | `repro.yml` |
-| `repro_eval.py` | The no-ground-truth harmonization analysis (`register` / `stats` / `fits`) → one payload per cohort: `results/repro.json` + `repro_fits*.bin` (EMTP traveling heads), `results/repro_pilot.json` + `repro_pilot_fits*.bin` (MGH pilot) | `repro.yml`; Bunya via `repro_slurm/` |
+| `repro_eval.py` | The no-ground-truth harmonization analysis (`register` / `stats` / `fits`) → one payload per cohort: `results/repro.json` + `repro_fits*.bin` (EMTP traveling heads); acquisitions of a retired group (`RETIRED_GROUPS` in `repro_format.py`) are skipped | `repro.yml`; Bunya via `repro_slurm/` |
 | `repro_format.py` | The harmonization cohorts (`REPRO_GROUPS`: each cohort's site dataset key, label and payload file stem) and the binary columnar layout of their payloads (JSON index + float32 `.bin` columns): writer, reader, and `load_repro` / `load_regions` back to the nested form | imported by `repro_eval.py`, `gen_repro_regions.py` |
 | `squash_hf_history.py` | Collapses the HF volumes repo's history to one commit to reclaim LFS storage (old versions and pruned paths stay in history until then). Best-effort: never fails its caller | `score.yml` merge job after every FULL rescore; `hf-housekeeping.yml` (`workflow_dispatch`) for a one-off; `repro_slurm/squash.slurm` on Bunya |
 | `runner_cleanup.py` | Frees disk on the self-hosted runner box: QSM-CI container images no container uses and nothing pulled/tagged for 7 days (main's pins kept unless `--drop-pinned`; parity's `qsmxt-under-test` builds once their run finished), idle `.work/` / `.parity/` scratch (2 days) and old `_diag` logs (7 days), for every runner directory on the box. Safe alongside running jobs (tested by `tests/test_runner_cleanup.py`) | `runner-cleanup.yml` (weekly + `workflow_dispatch`) |
@@ -58,7 +58,7 @@ How each shipped dataset was made; re-run only to rebuild one.
 |---|---|
 | `crosscheck_qsmrs.sh` | Drift guard: scores one recon with `qsm-eval` and with QSM.rs's own `ChallengeMetrics` and checks they agree (needs a QSM.rs checkout and the `qsm-ci` CLI) |
 | `check_r2prime_consistency.py` | Is a phantom's shipped R2′ ground truth consistent with its shipped GRE/SE signal? (fits R2\* − R2 and correlates) |
-| `gen_repro_regions.py` | Compacts `results/repro_rois.json` into one regional payload per cohort (`results/repro_regions.json` + `.bin`, `results/repro_pilot_regions.json` + `.bin`) that the harmonization Findings figures read; re-run after a harmonization publish |
+| `gen_repro_regions.py` | Compacts `results/repro_rois.json` into one regional payload per cohort (`results/repro_regions.json` + `.bin`) that the harmonization Findings figures read; re-run after a harmonization publish |
 
 ## HPC (Bunya)
 

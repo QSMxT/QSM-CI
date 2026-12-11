@@ -27,7 +27,7 @@ from qsm_ci.runner import _consumes  # noqa: E402
 from qsm_ci.stages import BASELINE_ONLY_ARTIFACTS, STAGES  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "scripts"))
-from repro_format import REPRO_GROUPS, group_of, payload_names  # noqa: E402
+from repro_format import REPRO_GROUPS, group_of, is_retired, payload_names  # noqa: E402
 import repro_campaign  # noqa: E402
 
 
@@ -151,9 +151,11 @@ def build() -> dict:
     # repro_eval.py keep only pipelines built from methods listed here, so each version is listed
     # under its own slug, marked with its base and the settings it runs.
     algos += repro_campaign.manifest_entries({a["slug"]: a for a in algos}, repro_campaign.load())
-    # The dataset/phantom registry, verbatim — the web needs the label/track/default fields to name
-    # phantoms and pick each track's default (a run row without a `phantom` field is the default).
-    datasets = json.loads((ROOT / "scripts" / "datasets.json").read_text())
+    # The dataset/phantom registry — the web needs the label/track/default fields to name phantoms
+    # and pick each track's default (a run row without a `phantom` field is the default). Retired
+    # harmonization groups (repro_format.RETIRED_GROUPS) are left out: the site never shows them.
+    datasets = {k: v for k, v in json.loads((ROOT / "scripts" / "datasets.json").read_text()).items()
+                if not is_retired(v)}
     return {"algorithms": algos, "datasets": datasets, "repro_groups": repro_groups(datasets)}
 
 

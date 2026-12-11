@@ -42,19 +42,18 @@ def test_every_registry_scanner_has_a_display_label():
     app = (WEB / "js" / "app.js").read_text()
     meta = app[app.index("const REPRO_SCANNER_META"):app.index("};", app.index("const REPRO_SCANNER_META"))]
     known = set(re.findall(r'^\s*"?([a-z0-9-]+)"?\s*:', meta, re.M))
-    scanners = {v["scanner"] for v in REGISTRY.values() if v.get("track") == "repro"}
+    scanners = {v["scanner"] for v in REGISTRY.values() if v.get("track") == "repro" and not rf.is_retired(v)}
     assert scanners and not scanners - known, f"scanners without a label in app.js: {sorted(scanners - known)}"
 
 
 def test_regional_sidecar_carries_acquisition_metadata(tmp_path):
     """gen_repro_regions.py writes one regional payload per cohort, each carrying only its own
     acquisitions' metadata and its own subjects' registration targets."""
-    repro = {k: v for k, v in REGISTRY.items() if v.get("track") == "repro"}
+    repro = {k: v for k, v in REGISTRY.items() if v.get("track") == "repro" and not rf.is_retired(v)}
     by_subject = {}
     for k, v in repro.items():
         by_subject.setdefault(v["subject"], []).append(k)
     picked = [ids[0] for ids in by_subject.values()][:3]       # one acquisition from three subjects
-    assert len({rf.group_of(repro[a]) for a in picked}) == 2   # ...spanning both cohorts
     manifest = json.loads((WEB / "algorithms.json").read_text())
     pipe = next(a["slug"] for a in manifest["algorithms"] if a.get("stage") == "end-to-end")
     stats = {"12": {"n": 100, "mean": 0.02}, "13": {"n": 80, "mean": 0.05}}
@@ -77,16 +76,19 @@ def test_regional_sidecar_carries_acquisition_metadata(tmp_path):
 
 
 def test_every_repro_acquisition_names_a_known_cohort():
-    """`group` on every repro-track entry, from REPRO_GROUPS; one subject never spans two cohorts; and
-    the manifest lists the cohorts the site builds its Harmonization datasets from."""
+    """`group` on every repro-track entry, from REPRO_GROUPS or RETIRED_GROUPS; one subject never spans
+    two cohorts; the manifest lists the cohorts the site builds its Harmonization datasets from; and a
+    retired group's acquisitions are inactive and absent from the manifest the site reads."""
     repro = {k: v for k, v in REGISTRY.items() if v.get("track") == "repro"}
-    assert all(v.get("group") in rf.REPRO_GROUPS for v in repro.values())
+    assert all(v.get("group") in (*rf.REPRO_GROUPS, *rf.RETIRED_GROUPS) for v in repro.values())
     owner = {}
     for v in repro.values():
         assert owner.setdefault(v["subject"], v["group"]) == v["group"], v["subject"]
-    assert {v["group"] for v in repro.values() if v["subject"] == "mgh"} == {"harmonization-pilot"}
-    assert {v["group"] for v in repro.values() if v["subject"] != "mgh"} == {"harmonization"}
+    retired = {k for k, v in repro.items() if rf.is_retired(v)}
+    assert not any(repro[k].get("active") for k in retired)
     manifest = json.loads((WEB / "algorithms.json").read_text())
+    assert not retired & set(manifest["datasets"])
+    assert not set(rf.RETIRED_GROUPS) & {g["id"] for g in manifest["repro_groups"]}
     assert [g["id"] for g in manifest["repro_groups"]] == list(rf.REPRO_GROUPS)
     for g in manifest["repro_groups"]:
         names = rf.payload_names(g["id"])

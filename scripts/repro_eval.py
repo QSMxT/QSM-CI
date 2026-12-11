@@ -2,9 +2,8 @@
 """Reproducibility evaluation for the no-ground-truth harmonization track.
 
 The `repro` track reconstructs each subject from many acquisitions (scanner x protocol x run), in
-two independent cohorts (the registry's `group`, see scripts/repro_format.py REPRO_GROUPS): the EMTP
-traveling heads (six subjects, home-site Philips plus GE/Siemens/Philips sessions at other sites) and the
-MGH pilot (one subject, two Siemens scanners). There is no truth map; the question is how
+cohorts (the registry's `group`, see scripts/repro_format.py REPRO_GROUPS): the EMTP traveling heads
+(six subjects, home-site Philips plus GE/Siemens/Philips sessions at other sites). There is no truth map; the question is how
 reproducible each pipeline's χ values are across acquisitions of the same subject — the analysis Marta Lancione ran with two pipelines (per-ROI orthogonal ax+b fits,
 Bland-Altman agreement), generalized over the whole QSM-CI combination matrix.
 
@@ -23,7 +22,7 @@ Stages (subcommands), all idempotent:
              per-ROI means -> results/repro_rois.json. ROIs with <90% valid coverage are dropped
              (brain coverage differs between acquisitions).
   fits       Pairwise comparisons per pipeline, always within one subject, written per cohort
-             -> results/repro.json (traveling heads), results/repro_pilot.json (MGH pilot), each
+             -> results/<stem>.json (results/repro.json for the traveling heads), each
              with its fit columns (the web payloads):
                test-retest      same scanner+protocol, run i vs run j
                inter-scanner    same protocol, every pair of scanners the subject visited and every
@@ -53,7 +52,7 @@ import nibabel as nib
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from repro_format import (FIT_DECIMALS, REPRO_GROUPS, SUMMARY_FIELDS, fit_files, group_of,  # noqa: E402
+from repro_format import (FIT_DECIMALS, REPRO_GROUPS, SUMMARY_FIELDS, fit_files, group_of, is_retired,  # noqa: E402
                            payload_names, write_columns)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -85,7 +84,7 @@ def repro_acquisitions() -> dict[str, dict]:
     reg = json.loads((ROOT / "scripts" / "datasets.json").read_text())
     out = {}
     for key, v in reg.items():
-        if v.get("track") != "repro":
+        if v.get("track") != "repro" or is_retired(v):
             continue
         missing = [f for f in ACQ_FIELDS if not v.get(f)]
         if missing:
@@ -504,7 +503,7 @@ def comparison_plan(acqs: dict[str, dict]) -> list[tuple[str, str, str, str, str
     plan: list[tuple[str, str, str, str, str]] = []
     for subj in subjects:
         mine = [a for a in acqs.values() if a["subject"] == subj]
-        # Registry order, not alphabetical: it keeps the pilot's prisma-vs-cima direction and puts
+        # Registry order, not alphabetical: it puts
         # each traveling head's home (Site 1) session first, so slopes read "other scanner vs home".
         scanners = list(dict.fromkeys(a["scanner"] for a in mine))
         protocols = sorted({a["protocol"] for a in mine})

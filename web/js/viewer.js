@@ -28,7 +28,7 @@ const DATASET_BADGE = {
 // ── Harmonization (repro) dataset ──────────────────────────────────────────────────────────────
 // The repro track is a first-class dataset here: for the current acquisition we synthesise one
 // composed-run object per pipeline (from the payload of the acquisition's cohort: results/repro.json
-// for the traveling heads, results/repro_pilot.json for the MGH pilot) and splice them into allRuns, so the SAME
+// for the traveling heads) and splice them into allRuns, so the SAME
 // pipelines sidebar / selectRun / method-card machinery renders it exactly like in-silico. There's
 // no ground truth, so those runs are recon-only (χ map streamed from the deterministic HF path
 // repro/<acq>/<pipeline>-cmp-<acq>__recon.nii.gz) and carry reproducibility stats instead of accuracy
@@ -138,7 +138,7 @@ async function enterRepro(pipe, acq) {
 }
 // Every harmonization acquisition's {subject, scanner, protocol, run}, cohort by cohort in display
 // order (each from its payload's `acquisitions`, else the registry): the pickers and defaults read
-// these, never the id's spelling. The pickers span both cohorts (the MGH pilot is one more subject);
+// these, never the id's spelling. The pickers span every cohort;
 // the stats panel keeps each cohort's numbers apart.
 const reproAcqs = () => Object.assign({}, ...reproGroups.map((g) => reproAcquisitions(datasetsReg, reproJsons?.[g.id], g.id)));
 const reproAllTargets = (acqs) => Object.assign({}, ...reproGroups.map((g) =>
@@ -1014,7 +1014,7 @@ function selectRun(id) {
   reproMode = domain === "repro";
   if (reproMode) {
     reproPipe = run.pipelineId; reproAcq = run.phantom;   // deep-link by pipeline + acquisition
-    const key = reproGroupMeta(acqGroup(reproAcq)).key;   // repro (traveling heads) or repro-pilot
+    const key = reproGroupMeta(acqGroup(reproAcq)).key;   // repro (traveling heads)
     history.replaceState(null, "", `?pipeline=${encodeURIComponent(reproPipe)}&dataset=${key}&acq=${reproAcq}`);
   } else {
     if (domain === "chisep") {
@@ -1937,7 +1937,7 @@ async function init() {
   try {
     [allRuns, algos, registry, datasetsReg] = await Promise.all([loadRuns(), loadAlgos(), loadRegistry(), loadDatasets()]);
   } catch (e) { showBootError(e); return; }
-  // The harmonization cohorts' payloads (results/repro.json, results/repro_pilot.json) only tell this
+  // The harmonization cohorts' payloads (results/repro.json & co.) only tell this
   // page whether a pipeline has a harmonization analog (and its summaries; the per-pair fit columns
   // are never fetched here), so they are NOT awaited at boot any more — the first run used to render
   // behind them. Pull them on idle and re-render the two surfaces that read them once they land.
@@ -1957,7 +1957,7 @@ async function init() {
   document.querySelectorAll("#domain-toggle button").forEach((b) => b.addEventListener("click", () => browseDataset(b.dataset.domain)));
 
   // Harmonization entry: ?pipeline=<id>&dataset=<cohort key>&acq=<acquisition> (dataset=repro for the
-  // traveling heads, repro-pilot for the MGH pilot; the acquisition decides which cohort's stats
+  // traveling heads; the acquisition decides which cohort's stats
   // lead). Generate the acquisition's pipeline pool (see ensureReproRuns) and open the requested
   // pipeline. From here it's the same Pipelines machinery as in-silico.
   const dq = q.get("dataset"), reproKey = dq && (await loadReproGroups()).find((g) => g.key === dq);

@@ -39,7 +39,7 @@ function reproDecodeColumns(desc, buffers, fields) {
 }
 
 // The pipeline payload the pages read, from one harmonization cohort's results/<stem>.json (repro.json
-// for the traveling heads, repro_pilot.json for the MGH pilot) + the decoded fit columns (or none:
+// for the traveling heads) + the decoded fit columns (or none:
 // the submission page needs only the per-pipeline summary). Shape:
 //   { group, targets, acquisitions, comparisons, exclusion_rules,
 //     pairs: [{class, group, key, a, b}], nPairs,

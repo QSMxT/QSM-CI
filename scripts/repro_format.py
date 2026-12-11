@@ -1,11 +1,11 @@
 """Binary columnar storage for the harmonization payloads the site reads.
 
 The harmonization acquisitions fall into independent COHORTS, named by each repro-track registry
-entry's `group` (scripts/datasets.json) and described in REPRO_GROUPS below: the EMTP traveling heads
-(`harmonization`) and the MGH pilot (`harmonization-pilot`). Each cohort is its own dataset on the
-site, so each gets its own payload set, named from the cohort's file stem (`repro` for the traveling
-heads, `repro_pilot` for the pilot). Nothing in one cohort's files counts or ranks anything of
-another's. Per cohort, two payloads, each a small JSON index plus raw float32 files beside it:
+entry's `group` (scripts/datasets.json) and described in REPRO_GROUPS below: today only the EMTP
+traveling heads (`harmonization`). Each cohort is its own dataset on the site, so each gets its own
+payload set, named from the cohort's file stem (`repro` for the traveling heads). Nothing in one
+cohort's files counts or ranks anything of another's. A group in RETIRED_GROUPS keeps its registry
+entries (other tools still fetch those acquisitions) but is never evaluated, published or shown. Per cohort, two payloads, each a small JSON index plus raw float32 files beside it:
 
   results/<stem>.json            index: group, targets, acquisitions, comparisons, exclusion_rules,
                                  `pairs` (the ordered comparison list), `pipelines` (ordered ids),
@@ -54,15 +54,22 @@ CLASSES = ("test_retest", "inter_scanner", "inter_protocol")
 REPRO_GROUPS = {
     "harmonization": {"key": "repro", "label": "Harmonization (2026)", "stem": "repro",
                       "description": "EMTP traveling heads"},
-    "harmonization-pilot": {"key": "repro-pilot", "label": "Harmonization pilot (MGH)",
-                            "stem": "repro_pilot", "description": "MGH pilot"},
 }
 DEFAULT_GROUP = "harmonization"
+# Registry groups whose acquisitions stay in scripts/datasets.json (the fidelity harnesses fetch some
+# of them as test cases) but are no longer part of the harmonization results: the evaluation, the
+# payloads, the volume publisher and the site all leave them out.
+RETIRED_GROUPS = ("harmonization-pilot",)
 
 
 def group_of(entry: dict) -> str:
     """The cohort a repro-track registry entry belongs to."""
     return entry.get("group") or DEFAULT_GROUP
+
+
+def is_retired(entry: dict) -> bool:
+    """A repro-track registry entry of a retired group (see RETIRED_GROUPS)."""
+    return entry.get("track") == "repro" and group_of(entry) in RETIRED_GROUPS
 
 
 def fit_files(stem: str) -> tuple:

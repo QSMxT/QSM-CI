@@ -1,6 +1,6 @@
 """The harmonization payloads' binary columnar layout (scripts/repro_format.py).
 
-Each harmonization cohort (REPRO_GROUPS: the EMTP traveling heads, the MGH pilot) has its own
+Each harmonization cohort (REPRO_GROUPS: the EMTP traveling heads) has its own
 results/<stem>.json and results/<stem>_regions.json, small JSON indexes; the per-pair fit stats and
 the per-run regional χ live beside them as float32 columns. These pin that the layout loses nothing:
 every value the old all-JSON payload stored comes back bit-identical through the reader, the index
@@ -128,10 +128,10 @@ def test_cohorts_are_isolated(repro_payload):
     plan = repro_eval.comparison_plan(acqs)
     assert all_pairs == {(a, b) for *_, a, b in plan}
     assert all_runs == {(p, a) for p, by in rois.items() if "retired-bfr" not in p for a in by}
-    # a pipeline that only ran on the traveling heads is in their payload and not the pilot's
-    heads = json.loads((out / rf.payload_names("harmonization")["repro"]).read_text())["pipelines"]
-    pilot = json.loads((out / rf.payload_names("harmonization-pilot")["repro"]).read_text())["pipelines"]
-    assert "tgv-qsmrs" in heads and "tgv-qsmrs" not in pilot
+    # a retired group's acquisitions are in no payload
+    retired = {k for k, v in json.loads((ROOT / "scripts" / "datasets.json").read_text()).items()
+               if rf.is_retired(v)}
+    assert retired and not retired & set(acqs)
 
 
 @pytest.mark.parametrize("group", list(rf.REPRO_GROUPS))
@@ -154,12 +154,12 @@ def test_regions_reproduce_every_run_value(repro_payload, group):
 
 
 def test_payload_names_are_the_committed_files():
-    """The traveling heads keep the original names (results/repro.json & co.), the pilot gets its own
-    stem, and every payload file is whitelisted for the workflows to commit."""
+    """The traveling heads keep the original names (results/repro.json & co.), a retired group has no
+    payload, and every payload file is whitelisted for the workflows to commit."""
     assert rf.payload_names("harmonization") == {
         "repro": "repro.json", "fits": ["repro_fits.bin", "repro_fits_extra.bin"],
         "regions": "repro_regions.json", "regions_bin": "repro_regions.bin"}
-    assert rf.payload_names("harmonization-pilot")["repro"] == "repro_pilot.json"
+    assert not set(rf.RETIRED_GROUPS) & set(rf.REPRO_GROUPS)
     keys = [g["key"] for g in rf.REPRO_GROUPS.values()]
     stems = [g["stem"] for g in rf.REPRO_GROUPS.values()]
     assert len(set(keys)) == len(keys) and len(set(stems)) == len(stems)

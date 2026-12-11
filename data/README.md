@@ -64,11 +64,13 @@ carries:
   entry except `sim` is prepacked.
 - `group` (repro entries only) — the harmonization cohort: `harmonization` for the 72 EMTP
   traveling-head acquisitions, `harmonization-pilot` for the 23 MGH pilot acquisitions. Each cohort
-  is analysed on its own and is its own dataset on the site, with its own payloads
-  (`results/repro*.json` for the traveling heads, `results/repro_pilot*.json` for the pilot); the
-  cohorts are defined in `REPRO_GROUPS` in [`scripts/repro_format.py`](../scripts/repro_format.py).
+  in `REPRO_GROUPS` ([`scripts/repro_format.py`](../scripts/repro_format.py)) is analysed on its own
+  and is its own dataset on the site, with its own payloads (`results/repro*.json` for the traveling
+  heads). `harmonization-pilot` is in `RETIRED_GROUPS`: its entries stay (they are `active: false`;
+  the fidelity harnesses still fetch some of them as test cases) but no evaluation, payload, volume
+  publish or site page includes them, and `gen_manifest.py` leaves them out of `web/algorithms.json`.
 
-[`scripts/gen_manifest.py`](../scripts/gen_manifest.py) embeds the whole registry into
+[`scripts/gen_manifest.py`](../scripts/gen_manifest.py) embeds the registry (minus retired harmonization groups) into
 `web/algorithms.json` as its `datasets` block; that is how the site labels and filters runs by
 phantom. It also writes the harmonization cohorts there as `repro_groups`, which the site builds its
 Harmonization datasets from.
@@ -217,6 +219,6 @@ the sidecars lack from the exam-card PDFs and the Pulseq sequence definition —
 [`scripts/publish_harmonization_osf.sh`](../scripts/publish_harmonization_osf.sh). Each zip holds
 `inputs/` only: there is no `groundtruth/`. Scoring is cross-acquisition agreement per pipeline,
 computed by [`scripts/repro_eval.py`](../scripts/repro_eval.py) (register → stats → fits) into one
-payload per cohort (`results/repro.json` for the traveling heads, `results/repro_pilot.json` for the
-MGH pilot, each with its fit columns); the Bunya job sequence that runs the full matrix is documented in
+payload per cohort (`results/repro.json` for the traveling heads, with its fit columns; the retired
+pilot is not evaluated); the Bunya job sequence that runs the full matrix is documented in
 [`scripts/repro_slurm/README.md`](../scripts/repro_slurm/README.md).

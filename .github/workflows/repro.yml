@@ -183,8 +183,7 @@ jobs:
           import json
           reg = json.load(open('scripts/datasets.json'))
           # Every subject's registration target (`repro_target: true`, repro_eval.subject_targets):
-          # `register --target-only` builds one frame per subject, so it needs all of them, not just
-          # the MGH pilot's.
+          # `register --target-only` builds one frame per subject, so it needs all of them.
           for k, v in reg.items():
               if v.get('track') == 'repro' and v.get('active') and v.get('repro_target'):
                   print(k, v['path'])
@@ -466,9 +465,9 @@ jobs:
 
       # No recons on disk — fits reads the ROI means straight from the merged index.json run rows.
       # One payload set per harmonization cohort (scripts/repro_format.py REPRO_GROUPS):
-      # results/repro.json + repro_fits*.bin (traveling heads), results/repro_pilot.json +
-      # repro_pilot_fits*.bin (MGH pilot). A cohort with no runs keeps its committed payload.
-      - name: Pairwise fits -> results/repro.json, results/repro_pilot.json (+ fit columns)
+      # results/repro.json + repro_fits*.bin (traveling heads). A cohort with no runs keeps its
+      # committed payload.
+      - name: Pairwise fits -> results/repro.json (+ fit columns)
         run: python scripts/repro_eval.py fits
 
       # Each cohort's payload names its live pipelines (fits drops methods retired from the
@@ -516,7 +515,7 @@ jobs:
           # --hard` below would silently revert the fits just computed (it did, for every run before
           # this: the file never made it to main). Park them with the index and put them back after
           # the reset.
-          REPRO_FILES="results/repro.json results/repro_fits.bin results/repro_fits_extra.bin results/repro_pilot.json results/repro_pilot_fits.bin results/repro_pilot_fits_extra.bin"
+          REPRO_FILES="results/repro.json results/repro_fits.bin results/repro_fits_extra.bin"
           mkdir -p /tmp/scored-repro && cp $REPRO_FILES /tmp/scored-repro/
           for attempt in 1 2 3 4 5; do
             git fetch origin main -q
