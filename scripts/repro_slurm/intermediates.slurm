@@ -21,7 +21,7 @@ umask 077   # campaign run dirs hold unpublished inputs and results: owner-only 
 # The matrix runs deleted their work dirs, so nothing here is recoverable from the earlier passes;
 # this recomputes the columns with the same submissions, inputs and masks, which is what the
 # published recons were built on.
-source ~/venvs/qsmci/bin/activate
+source /scratch/user/uqaste15/projects/qsm-ci/env/bin/activate
 set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 export APPTAINER_CACHEDIR=${APPTAINER_CACHEDIR:-/scratch/user/uqaste15/cache/apptainer}

@@ -7,7 +7,7 @@
 #SBATCH --mem=16G
 #SBATCH --time=12:00:00
 #SBATCH --output=/scratch/user/uqaste15/qsmci-repro/hf-upload-%j.out
-source ~/venvs/qsmci/bin/activate
+source /scratch/user/uqaste15/projects/qsm-ci/env/bin/activate
 set -uo pipefail
 cd /scratch/user/uqaste15/qsmci-repro
 export HF_TOKEN="${HF_QSMXT_KEY:-}"

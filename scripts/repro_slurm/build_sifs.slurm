@@ -13,7 +13,7 @@
 # ptrace failure). Sandboxes are ruled out here — the MATLAB runtimes are ~285k inodes EACH and blow
 # the 1M-inode quota; a .sif is a single file. Output goes to the Bollmann project space (1 TB, huge
 # inode headroom). The runner ($QSMCI_SANDBOX_DIR → prefers <name>.sif) execs these. Idempotent.
-source ~/venvs/qsmci/bin/activate
+source /scratch/user/uqaste15/projects/qsm-ci/env/bin/activate
 set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:-.}"
 # One image per array task: every image an active (non-ci_skip) algorithm.yml pins. LIST=1 prints

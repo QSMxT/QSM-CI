@@ -13,7 +13,7 @@ umask 077   # campaign run dirs hold unpublished inputs and results: owner-only 
 # SynthSeg each target, once. Each shard's `repro_eval.py stats --runs` then only reads the transforms
 # and segmentations; without this, the 16 shards of one acquisition would each register it at once and
 # race on the same .tfm. Idempotent: existing transforms and segmentations are kept.
-source ~/venvs/qsmci/bin/activate
+source /scratch/user/uqaste15/projects/qsm-ci/env/bin/activate
 set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 

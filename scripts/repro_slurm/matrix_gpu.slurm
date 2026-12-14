@@ -17,7 +17,7 @@ umask 077   # campaign run dirs hold unpublished inputs and results: owner-only 
 # the GPU (QSMCI_GPU=1 -> apptainer --nv). Distinct --runs-out (runs-repro-gpu-*) so it never collides
 # with the CPU matrix's shard files; the post-merge globs runs-repro-*.json and picks up both.
 # inr-qsm is memory-hungry (full-volume SIREN) -> QSM_CI_JOBS=2, --mem=256G.
-source ~/venvs/qsmci/bin/activate
+source /scratch/user/uqaste15/projects/qsm-ci/env/bin/activate
 set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 export APPTAINER_CACHEDIR=${APPTAINER_CACHEDIR:-/scratch/user/uqaste15/cache/apptainer}
