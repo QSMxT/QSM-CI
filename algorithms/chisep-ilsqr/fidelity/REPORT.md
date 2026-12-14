@@ -48,7 +48,7 @@ friends) and a `medfilt3`, which shadow Jimmy Shen's and the Image Processing To
 
 **Toolbox source.** The SNU-LIST χ-separation toolbox is obtained through its Google Form and is
 not public. The copy used (`functions/`, `utils/`; files dated 2025-07-02, the v1.1.3 that v1's
-BUILD.md names) is on Bunya at `/scratch/project_mnt/S0169/uqaste15_exp/matlab-fidelity/src/chisep-toolbox`,
+BUILD.md names) is on Bunya at `/scratch/project_mnt/S0169/uqaste15/projects/qsm-ci/work/2026-10-28-matlab-fidelity/src/chisep-toolbox`,
 copied from `/scratch/user/uqaste15/projects/chisep/work/2026-07-28-ilsqr-variants/toolbox`.
 
 
