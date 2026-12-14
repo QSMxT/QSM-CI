@@ -12,7 +12,7 @@ umask 077   # campaign run dirs hold unpublished inputs and results: owner-only 
 # Upload every staged harmonization intermediate (results/_intermediates/<acq>/) into the same
 # qsmxt/qsm-ci-volumes `repro/<acq>/` directory as that acquisition's recons, where the viewer's
 # Field map / Local field layers look for them. The HF write token is read from a 0600 file.
-source ~/venvs/qsmci/bin/activate
+source /scratch/user/uqaste15/projects/qsm-ci/env/bin/activate
 set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 pip install -q huggingface_hub 2>&1 | tail -1

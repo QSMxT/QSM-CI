@@ -10,7 +10,7 @@
 
 # Serially convert every submission image into the apptainer cache BEFORE the matrix array runs —
 # concurrent array tasks racing to convert the same docker:// image corrupt the shared cache.
-source ~/venvs/qsmci/bin/activate
+source /scratch/user/uqaste15/projects/qsm-ci/env/bin/activate
 set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 export APPTAINER_CACHEDIR=/scratch/user/uqaste15/cache/apptainer

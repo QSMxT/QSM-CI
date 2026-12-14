@@ -87,12 +87,8 @@ rsync -a --info=progress2 --exclude .work --exclude 'results/*/' \
     ./ bunya:/scratch/user/uqaste15/qsmci-repro/
 ssh bunya                                                            # login node, see below
 cd /scratch/user/uqaste15/qsmci-repro
-# Bunya's miniconda (conda 4.7) can no longer solve new envs: the jobs use a venv on the system
-# Python 3.9 instead (QSM-CI needs >= 3.9).
-[ -x ~/venvs/qsmci/bin/python ] || /usr/bin/python3.9 -m venv ~/venvs/qsmci
-source ~/venvs/qsmci/bin/activate
-SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0 pip install -e .                # qsm-ci CLI (no .git after rsync)
-pip install SimpleITK matplotlib                                     # repro_eval register/stats, figures
+# The jobs activate the uv env /scratch/user/uqaste15/projects/qsm-ci/env (Python 3.9.25), built in a job
+# from envs/qsmci.lock.txt, with qsm-ci installed editable from this checkout: see envs/README.md.
 # Bunya's apptainer can't convert OCI images on the fly (mksquashfs under proot), so every image is
 # prebuilt as a fakeroot .sif in /scratch/project_mnt/S0169/uqaste15/projects/qsm-ci/data/2026-11-07-qsmci-ghcr-sifs (QSMCI_SANDBOX_DIR), one array
 # task per image; existing .sifs are skipped. MUST finish before the matrix.

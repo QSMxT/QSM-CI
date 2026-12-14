@@ -14,7 +14,7 @@
 # --focus amp-pe-qsmrs => the dipole stage is pinned to amp-pe-qsmrs while every field-mapping x bfr
 # combo still runs (matching the coverage the ci_skip'd MATLAB `amp-pe` had). Run this AFTER the main
 # eroded matrix (27871761) finishes so it doesn't perturb that run. One shard per acq (fast: one dipole).
-source ~/venvs/qsmci/bin/activate
+source /scratch/user/uqaste15/projects/qsm-ci/env/bin/activate
 set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 export APPTAINER_CACHEDIR=/scratch/user/uqaste15/cache/apptainer

@@ -24,7 +24,7 @@ umask 077   # campaign run dirs hold unpublished inputs and results: owner-only 
 # CAMPAIGN overrides), its gpu methods left to matrix_gpu.slurm. 16 shards per acquisition keep each
 # task to ~60 pipelines, so with STREAM_PUBLISH=1 (stats, upload, delete per shard) a running task
 # holds a few GB, not the whole acquisition's volumes and work directory.
-source ~/venvs/qsmci/bin/activate
+source /scratch/user/uqaste15/projects/qsm-ci/env/bin/activate
 set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 export APPTAINER_CACHEDIR=${APPTAINER_CACHEDIR:-/scratch/user/uqaste15/cache/apptainer}

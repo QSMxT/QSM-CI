@@ -13,7 +13,7 @@
 # mksquashfs step runs under proot and the kernel blocks its ptrace ("Operation not permitted").
 # A sandbox skips squashfs entirely. The runner ($QSMCI_SANDBOX_DIR, qsm_ci/containers.py) then
 # execs these dirs instead of pulling docker://. Idempotent: existing sandboxes are skipped.
-source ~/venvs/qsmci/bin/activate
+source /scratch/user/uqaste15/projects/qsm-ci/env/bin/activate
 set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 export APPTAINER_CACHEDIR=/scratch/user/uqaste15/cache/apptainer
