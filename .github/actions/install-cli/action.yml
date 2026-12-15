@@ -1,0 +1,40 @@
+name: Install the qsm-ci CLI and the scoring deps
+description: >
+  Install eval/requirements.txt plus the qsm-ci CLI onto PATH. `pipeline.py --runner docker`
+  delegates every run to `qsm-ci run …`, so the CLI has to be importable and on PATH for scoring to
+  work at all — there is no CI-side container build path.
+
+inputs:
+  extras:
+    description: >
+      Extra pip requirements to install alongside eval/requirements.txt, space-separated
+      (e.g. "huggingface_hub SimpleITK"). Empty for the plain scorer.
+    required: false
+    default: ""
+  cli:
+    description: >
+      Also build and install the qsm-ci CLI itself ("true"/"false"). The merge jobs only read and
+      rewrite result JSON, so they take the deps without the build; every job that RUNS a method
+      needs the CLI on PATH. Either way the scoring dependencies come from one requirements file,
+      which is the point — metric values depend on the numpy/scipy the job resolved.
+    required: false
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - name: Install eval deps
+      shell: bash
+      env:
+        EXTRAS: ${{ inputs.extras }}
+      run: pip install -r eval/requirements.txt $EXTRAS   # unquoted: EXTRAS is a list of packages
+
+    - name: Build and install the qsm-ci CLI
+      if: inputs.cli == 'true'
+      shell: bash
+      run: |
+        # The hosted runners' build tools are too old for setuptools-scm, and the self-hosted ones
+        # pick up whatever they last cached; upgrade first, then build the CLI without isolation so
+        # it actually uses them.
+        pip install --upgrade setuptools setuptools_scm vcs-versioning wheel
+        pip install --no-build-isolation .

@@ -1,0 +1,25 @@
+name: Kill this job's containers
+description: >
+  Kill the containers this job started, by their `qsmci.job` label. Runs at the end of a self-hosted
+  job (with `if: always()`) so a cancelled or timed-out job does not leave its method container
+  holding memory on the shared runner until the next job's reaper gets to it.
+
+inputs:
+  job-tag:
+    description: >
+      This job's container tag. Defaults to the job's own `QSMCI_JOB_TAG` — the variable that tagged
+      the containers in the first place — so the scoring workflows need not repeat it.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Kill this job's containers
+      shell: bash
+      env:
+        JOB_TAG_IN: ${{ inputs.job-tag }}
+      run: |
+        command -v docker >/dev/null 2>&1 || exit 0
+        TAG="${JOB_TAG_IN:-${QSMCI_JOB_TAG:-}}"
+        [ -n "$TAG" ] && docker ps -q --filter "label=qsmci.job=$TAG" | xargs -r docker kill || true

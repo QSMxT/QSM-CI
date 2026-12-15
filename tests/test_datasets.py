@@ -83,8 +83,72 @@ def test_non_default_phantom_suffixes_ids(pipeline, tmp_path, monkeypatch):
 
 
 def test_unknown_phantom_raises(pipeline):
-    with pytest.raises(KeyError):
+    """A SystemExit naming the registry, not a bare KeyError: this is reachable from the CLI."""
+    with pytest.raises(SystemExit, match="unknown phantom"):
         pipeline.phantom_suffix("nope-not-a-phantom")
+
+
+# ---- pipeline.py: resolve_phantom, the whole --phantom policy in one pure function (#226) -----
+#
+# Previously main() assigned `phantom_sfx`/`phantom_track` onto the argparse namespace and eight
+# call sites read them back through `getattr(args, …, "")`, so the default lived at every call site
+# and none of this was reachable without driving the CLI end to end.
+
+REG = {
+    "sim":        {"track": "sim", "default": True, "path": "data/sim/scoring"},
+    "chisep-mc":  {"track": "chisep", "default": True, "path": "data/chisep-mc/scoring"},
+    "ridani-7t":  {"track": "chisep", "path": "data/ridani-7t/scoring"},
+}
+
+
+def test_no_phantom_is_the_legacy_invocation(pipeline):
+    """Bare ids, no track override, and the sim dev dataset — what every pre-phantom call did."""
+    p = pipeline.resolve_phantom(None, None, {})
+    assert (p.sfx, p.track) == ("", None)
+    assert p.dataset == pipeline.ROOT / "data/sim/dev"
+
+
+def test_a_default_phantom_keeps_bare_ids_but_still_carries_its_track(pipeline):
+    p = pipeline.resolve_phantom("chisep-mc", None, REG)
+    assert p.sfx == ""                       # published run ids survive a re-score
+    assert p.track == "chisep"               # …and still select the GRE-only composed matrix
+    assert p.dataset == pipeline.ROOT / "data/chisep-mc/scoring"
+
+
+def test_a_non_default_phantom_gets_a_disjoint_id_space(pipeline):
+    p = pipeline.resolve_phantom("ridani-7t", None, REG)
+    assert (p.sfx, p.track) == ("-ridani-7t", "chisep")
+
+
+@pytest.mark.parametrize("phantom", [None, "sim", "ridani-7t"])
+def test_an_explicit_dataset_always_wins(pipeline, phantom, tmp_path):
+    """So a registered phantom can be scored against a local copy of its data."""
+    assert pipeline.resolve_phantom(phantom, tmp_path, REG).dataset == tmp_path
+
+
+def test_an_unregistered_phantom_is_refused(pipeline):
+    with pytest.raises(SystemExit, match="unknown phantom 'nope'"):
+        pipeline.resolve_phantom("nope", None, REG)
+
+
+def test_a_pathless_registry_entry_is_refused_rather_than_guessed(pipeline):
+    """Falling back to the sim dev data would score the wrong phantom under the right run id."""
+    with pytest.raises(SystemExit, match="no `path`"):
+        pipeline.resolve_phantom("broken", None, {"broken": {"track": "sim"}})
+
+
+def test_the_policy_is_frozen(pipeline):
+    """It is resolved once in main(); nothing downstream may edit it back into a mutable bag."""
+    p = pipeline.resolve_phantom("ridani-7t", None, REG)
+    with pytest.raises(Exception):
+        p.sfx = "-something-else"
+
+
+def test_the_derived_attributes_exist_before_any_phantom_is_resolved(pipeline):
+    """`args.phantom_sfx` is read outright at six call sites, so the parser must default it."""
+    args = pipeline._build_parser().parse_args([])
+    assert args.phantom_sfx == ""
+    assert args.phantom_track is None
 
 
 # ---- pipeline.py: tuned-parameter fallback ---------------------------------------------------

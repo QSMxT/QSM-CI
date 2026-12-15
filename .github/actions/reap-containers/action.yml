@@ -1,0 +1,38 @@
+name: Reap orphaned qsm-ci containers
+description: >
+  Kill qsm-ci containers on this (self-hosted, shared) runner whose owning run or job is provably no
+  longer alive, so a failed sibling job's leftover does not keep its memory and OOM the jobs after
+  it. Conservative by design: anything it cannot confirm dead is left running. See
+  scripts/reap_containers.py.
+
+inputs:
+  job-tag:
+    description: >
+      This job's container tag — `<run id>-<job suffix>`, where the suffix is whatever the matrix
+      names the job (e.g. the slug, or the task id). Containers carrying this tag are never reaped.
+      Defaults to the job's own `QSMCI_JOB_TAG`, which the scoring workflows already set at job level
+      (it is what tags the containers in the first place); pass this only to override it.
+    required: false
+    default: ""
+  token:
+    description: Token for the GitHub API run/job status lookups.
+    required: false
+    default: ${{ github.token }}
+
+runs:
+  using: composite
+  steps:
+    # Composite steps cannot carry `continue-on-error`, so the reaper swallows its own failure here:
+    # it is pure housekeeping and must never be what fails a scoring job. Callers additionally set
+    # `continue-on-error: true` on the `uses:` step.
+    - name: Reap orphaned qsm-ci containers (self-hosted)
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        REPO: ${{ github.repository }}
+        RUN_ID: ${{ github.run_id }}
+        JOB_TAG_IN: ${{ inputs.job-tag }}
+      run: |
+        command -v docker >/dev/null 2>&1 || exit 0
+        export QSMCI_JOB_TAG="${JOB_TAG_IN:-${QSMCI_JOB_TAG:-}}"
+        python3 "$GITHUB_WORKSPACE/scripts/reap_containers.py" || true

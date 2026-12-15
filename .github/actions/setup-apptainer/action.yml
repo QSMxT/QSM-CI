@@ -1,0 +1,38 @@
+name: Set up apptainer (and podman's runtime)
+description: >
+  Install apptainer on a hosted runner — docker and podman are preinstalled, apptainer is not — and
+  point podman at runc. The ubuntu-latest image ships a podman/crun combo that errors
+  "crun: unknown version specified" on `podman run`; runc is also preinstalled and handles the OCI
+  bundle fine.
+
+inputs:
+  version:
+    description: Apptainer release to install.
+    required: false
+    default: "1.3.6"
+  podman-runc:
+    description: Also select runc as podman's runtime ("true"/"false").
+    required: false
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - name: Install apptainer
+      shell: bash
+      env:
+        VER: ${{ inputs.version }}
+      run: |
+        curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 \
+          -o "apptainer_${VER}_amd64.deb" \
+          "https://github.com/apptainer/apptainer/releases/download/v${VER}/apptainer_${VER}_amd64.deb"
+        sudo apt-get update -qq
+        sudo apt-get install -y "./apptainer_${VER}_amd64.deb"
+
+    - name: Point podman at runc
+      if: inputs.podman-runc == 'true'
+      shell: bash
+      run: |
+        mkdir -p ~/.config/containers
+        printf '[engine]\nruntime = "runc"\n' > ~/.config/containers/containers.conf
+        podman info --format '{{.Host.OCIRuntime.Name}}' || true

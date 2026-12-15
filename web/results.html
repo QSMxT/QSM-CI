@@ -3379,13 +3379,9 @@ gen_chisep.py --multicompartment --dr-model fixed --dr-fixed 320 \
         _famC(slug) { return FAM[this._fam(slug)].c; },
         _runId(slug) { const r = this.runs.find((x) => x.mode === "isolated" && !this._isInvivo(x) && x.stage === "dipole" && x.slug === slug && (x.variant || "default") === "default"); return r ? r.id : ""; },
         _pt(slug, tip) { const id = this._runId(slug); return `data-tip="${this._esc(tip)}"` + (id ? ` data-run="${id}"` : ""); },
-        _heat(t) {
-          const st = [[190,107,107],[196,158,96],[110,168,134]];
-          const x = Math.max(0, Math.min(1, t)) * 2, i = Math.min(1, Math.floor(x)), f = x - i;
-          const c = st[i].map((a, k) => Math.round(a + (st[i + 1][k] - a) * f));
-          const lum = (0.299*c[0] + 0.587*c[1] + 0.114*c[2]) / 255;
-          return { fill: `rgb(${c[0]},${c[1]},${c[2]})`, text: lum > 0.62 ? "#1f2937" : "#fff" };
-        },
+        // {fill, text} from app.js's single heat ramp — the same one heatScale() paints the
+        // combination matrices with, so a cell and its rank pill can never disagree on the colour.
+        _heat(t) { return heatColors(t); },
         _diverge(r) {
           const neg = [225,29,72], mid = [226,232,240], pos = [16,185,129], t = Math.max(-1, Math.min(1, r));
           const c = mid.map((a, k) => Math.round(a + ((t >= 0 ? pos[k] : neg[k]) - a) * Math.abs(t)));

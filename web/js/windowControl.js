@@ -11,7 +11,10 @@
 // Every live control, so callers can repaint all histograms at once (resize / theme toggle).
 export const winControls = [];
 
-const autoWin = (vol) => { vol.cal_min = vol.robust_min ?? vol.global_min; vol.cal_max = vol.robust_max ?? vol.global_max; };
+// Reset a volume's window to NiiVue's robust range (its 2nd/98th percentiles), falling back to the
+// full range for a volume too small for percentiles to mean anything. Exported because viewer.js
+// applies the same reset when it swaps in a new map, and two copies of a windowing rule drift.
+export const autoWin = (vol) => { vol.cal_min = vol.robust_min ?? vol.global_min; vol.cal_max = vol.robust_max ?? vol.global_max; };
 const fmtWin = (v) => (Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 1 ? v.toFixed(2) : v.toPrecision(2));
 const fmtNum = (v) => String(+Number(v).toPrecision(4));
 

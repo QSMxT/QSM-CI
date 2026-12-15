@@ -130,6 +130,9 @@ const MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor
 
 // Metric metadata: label, unit, better direction, decimals, and a plain-language description
 // (surfaced as hover tooltips). Descriptions mirror eval/qsm_eval.py (ported from QSM.rs).
+// Every metric key a run can carry, with how to render and rank it. `mspe` and `mev` never occur
+// bare in index.json — they exist here as the base entries the para_/dia_ χ-separation forms are
+// generated from (see METRIC_FAMILIES below).
 const METRICS = {
   mspe:            { label: "MSPE",             unit: "%", better: "lower",  dp: 1,
     desc: "Mean squared percentage error of ROI means (Ridani et al., MRM 2026): a per-region quantification-bias metric, comparable to the paper's published χ-separation numbers." },
@@ -159,6 +162,8 @@ const METRICS = {
     desc: "High-Frequency Error Norm (%): error in a Laplacian-of-Gaussian high-pass of the map, i.e. how well fine edges/detail are recovered relative to the ground truth. 0 = perfect. The classic 2016 QSM Reconstruction Challenge fine-detail metric." },
   coverage:        { label: "Coverage",         unit: "",  better: "higher", dp: 3,
     desc: "Fraction of the brain mask where the method produced a finite, non-zero value. Every metric is scored over the whole mask, so an eroded rim or a failed region counts as error; coverage says how much of a score drop is missing brain rather than wrong values. 1 = the full mask." },
+  // These two predate the derived families below and stay untagged deliberately: they are already
+  // columns on the χ-separation table, and tagging them would drop them out of PREFERRED.
   para_leak:       { label: "χ−→χ+ leak",       unit: "",  better: "lower",  dp: 3,
     desc: "Whole-brain regression slope of χ+ on the χ− ground truth: the fraction of diamagnetic signal bleeding into the paramagnetic map. 0 = clean; magnitude = contamination. Unlike xSIM it isn't fooled by the shared R2' common mode." },
   dia_leak:        { label: "χ+→χ− leak",       unit: "",  better: "lower",  dp: 3,
@@ -170,10 +175,73 @@ const METRICS = {
   cpu_cores_avg:   { label: "Avg CPU",           unit: " cores", better: "higher", dp: 1,
     desc: "Average CPU cores busy over the run (CPU-time ÷ wall-time): how well the method parallelises. ~1 = single-threaded, higher = more cores used at once. A utilisation indicator, not a quality score; measured on the CI runners." },
 };
+
+// ---- derived metric families ------------------------------------------------------------------
+// Two tracks score the SAME measurement on a different map, and index.json spells that as a prefix
+// or a suffix on the base key:
+//
+//   para_* / dia_*  a χ-separation run scores its two sources independently (χ+ paramagnetic,
+//                   χ− diamagnetic). `mspe`/`mev` only ever occur in this prefixed form.
+//   *_sti           the in-vivo track scores every map twice — against COSMOS (bare keys) and
+//                   against an STI χ33 reference.
+//
+// They are generated from the base entries rather than hand-listed, so a new base metric is
+// described everywhere at once. Each carries `family`, which keeps it out of the default column
+// order: a page that wants these columns asks for the family by name (see metricsIn()), the way
+// results.html's χ-separation and in-vivo tables do. Without this, results.html had to keep its own
+// parallel catalogue of near-identical tooltips (#229).
+const METRIC_FAMILIES = {
+  chisep: {
+    para: { label: "χ+", of: "the paramagnetic (χ+) map",
+            keys: ["nrmse", "nrmse_detrend", "nrmse_blood", "nrmse_dgm", "dgm_linearity",
+                   "correlation", "xsim", "coverage", "mspe"] },
+    dia:  { label: "χ−", of: "the diamagnetic (χ−) map",
+            keys: ["nrmse", "nrmse_detrend", "calc_moment_dev", "calc_streak",
+                   "correlation", "xsim", "coverage", "mspe", "mev"] },
+  },
+  sti: {
+    "": { label: "STI", of: "the STI χ33 reference (instead of COSMOS)",
+          keys: ["nrmse", "nrmse_detrend", "hfen", "correlation", "xsim", "coverage"] },
+  },
+};
+for (const [family, groups] of Object.entries(METRIC_FAMILIES)) {
+  for (const [id, g] of Object.entries(groups)) {
+    for (const k of g.keys) {
+      const base = METRICS[k];
+      METRICS[family === "sti" ? `${k}_sti` : `${id}_${k}`] = {
+        ...base, family, group: id || family,
+        label: `${g.label} ${base.label}`,
+        desc: `${base.desc} Scored against ${g.of}.`,
+      };
+    }
+  }
+}
+// Cross-source contamination, and the two orientation-dependence diagnostics. Not derivations of a
+// base metric — each measures something that only exists once the sources are separated.
+Object.assign(METRICS, {
+  para_calc_leak:  { label: "χ+ calcification leak", unit: "", better: "lower", dp: 3,
+    family: "chisep", group: "para",
+    desc: "Mean |χ+| inside the calcification, where a clean separation puts no paramagnetic signal at all. Non-zero = diamagnetic structure bleeding into the χ+ map." },
+  dia_iron_leak:   { label: "χ− iron leak",          unit: "", better: "lower", dp: 3,
+    family: "chisep", group: "dia",
+    desc: "Mean |χ−| inside the iron-rich deep grey-matter nuclei, where a clean separation puts no diamagnetic signal. Non-zero = paramagnetic structure bleeding into the χ− map." },
+  dia_mspe_theta:  { label: "χ− MSPE vs θ",          unit: "%", better: "lower", dp: 1,
+    family: "chisep", group: "dia",
+    desc: "Per-ROI MSPE of χ− binned by white-matter fibre angle to B0: the profile MEV is derived from. A flat profile means the error is orientation-independent." },
+});
+
 // Metric column order for tables: the METRICS declaration order minus the top-level resource fields
-// (runtime / peak memory / avg CPU), which metricCols() appends as trailing columns in that order.
+// (runtime / peak memory / avg CPU), which metricCols() appends as trailing columns in that order,
+// and minus the derived families, which belong only to the pages that ask for them.
 const RESOURCE_COLS = ["runtime_s", "mem_peak_bytes", "cpu_cores_avg"];
-const PREFERRED = Object.keys(METRICS).filter((k) => !RESOURCE_COLS.includes(k));
+const PREFERRED = Object.keys(METRICS).filter((k) => !RESOURCE_COLS.includes(k) && !METRICS[k].family);
+
+// The keys of one derived family/group, in base order: metricsIn("chisep", "para") -> the χ+ columns.
+// Omit `group` for the whole family.
+function metricsIn(family, group) {
+  return Object.keys(METRICS).filter((k) => METRICS[k].family === family
+    && (group === undefined || METRICS[k].group === group));
+}
 
 const STAGE_LABEL = {
   "field-mapping": "Field mapping",
@@ -307,12 +375,17 @@ function robustRange(vals) {
   return lo < hi ? [lo, hi] : [s[0], s[n - 1]];
 }
 // Muted red → gold → sage for t in [0,1] (0 = worst, 1 = best): the combination-matrix heat scale.
-function heatScale(t) {
+// heatColors() also picks the legible text colour for a cell filled with it — the two must agree, so
+// the ramp is defined once here and every caller (the matrices on results.html, the rank pills on the
+// submission page) reads it from the same place.
+function heatColors(t) {
   const stops = [[190, 107, 107], [196, 158, 96], [110, 168, 134]];
   const x = Math.max(0, Math.min(1, t)) * 2, i = Math.min(1, Math.floor(x)), f = x - i;
   const c = stops[i].map((a, k) => Math.round(a + (stops[i + 1][k] - a) * f));
-  return `rgb(${c[0]},${c[1]},${c[2]})`;
+  const lum = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
+  return { fill: `rgb(${c[0]},${c[1]},${c[2]})`, text: lum > 0.62 ? "#1f2937" : "#fff" };
 }
+const heatScale = (t) => heatColors(t).fill;
 
 // Humanised duration: 3s · 1m 2s · 1h 4m 2s (matches the runtime style used across the leaderboard).
 function fmtDuration(v) {
@@ -407,4 +480,4 @@ function injectChrome() {
 document.addEventListener("DOMContentLoaded", injectChrome);
 
 // Exposed for module scripts (e.g. the NiiVue viewer, which must be a module for `import`).
-window.QSM = { GH, METRICS, STAGE_LABEL, MEDALS, loadRuns, loadAlgos, loadDatasets, loadRegistry, loadRunRegions, doiFor, val, fmt, fmtDuration, fmtBytes, metricCols, robustRange, heatScale };
+window.QSM = { GH, METRICS, STAGE_LABEL, MEDALS, loadRuns, loadAlgos, loadDatasets, loadRegistry, loadRunRegions, doiFor, val, fmt, fmtDuration, fmtBytes, metricCols, metricsIn, robustRange, heatScale, heatColors };

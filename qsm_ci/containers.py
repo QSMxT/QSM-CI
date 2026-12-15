@@ -289,6 +289,8 @@ def _param_env(input_dir: Path) -> "dict[str, str]":
             p = json.loads(pj.read_text())
         except Exception:  # noqa: BLE001
             p = {}
+        if not isinstance(p, dict):
+            p = {}  # valid JSON, wrong shape (a list/scalar) — .get() would be an AttributeError
         te = p.get("TE") or []
         if te:
             env["QSMCI_TE"] = " ".join(str(t) for t in te)

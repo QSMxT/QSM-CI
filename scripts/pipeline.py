@@ -28,6 +28,7 @@ import shutil
 import subprocess
 import sys
 import time
+from dataclasses import dataclass
 from pathlib import Path
 
 import yaml
@@ -293,10 +294,45 @@ def phantom_suffix(phantom: "str | None") -> str:
     """Run-id namespace for a phantom: a track's DEFAULT phantom keeps the historical bare ids
     (backward compatible — a re-score overwrites the existing leaderboard entry in place), while a
     non-default phantom of the same track appends `-<phantom-id>` so its runs live in a disjoint id
-    space. No phantom given (legacy invocation) means the default phantom: no suffix."""
+    space. No phantom given (legacy invocation) means the default phantom: no suffix.
+
+    Thin wrapper over resolve_phantom() so the rule lives in exactly one place."""
+    return resolve_phantom(phantom, None, load_datasets() if phantom else {}).sfx
+
+
+@dataclass(frozen=True)
+class PhantomPolicy:
+    """Everything `--phantom` decides, resolved once (#226).
+
+    `sfx` is the run-id namespace (see phantom_suffix), `track` the phantom's own track — which
+    picks the composed matrix, since a chisep phantom runs the GRE-only grid rather than the QSM
+    one — and `dataset` the directory the run reads. These used to be assigned onto the argparse
+    namespace in main() and read back through `getattr(args, …, "")` in eight places, which meant
+    the default lived at every call site rather than in one place, and that nothing could be tested
+    without driving the whole CLI.
+    """
+    sfx: str
+    track: "str | None"
+    dataset: Path
+
+
+def resolve_phantom(phantom: "str | None", dataset: "Path | None", registry: dict) -> PhantomPolicy:
+    """Resolve --phantom/--dataset against the phantom registry. Pure: the registry is passed in.
+
+    An explicit --dataset always wins, so a phantom's registry entry can be scored against a local
+    copy of its data; with neither given, the sim track's dev phantom is the historical default.
+    """
     if not phantom:
-        return ""
-    return "" if load_datasets()[phantom].get("default") else f"-{phantom}"
+        return PhantomPolicy("", None, dataset or ROOT / "data/sim/dev")
+    if phantom not in registry:
+        raise SystemExit(f"unknown phantom '{phantom}' — add it to scripts/datasets.json")
+    entry = registry[phantom]
+    if dataset is None:
+        if not entry.get("path"):
+            raise SystemExit(f"phantom '{phantom}' has no `path` in scripts/datasets.json — "
+                             "add one, or point --dataset at a local copy of its data")
+        dataset = ROOT / entry["path"]
+    return PhantomPolicy("" if entry.get("default") else f"-{phantom}", entry.get("track"), dataset)
 
 
 def _yaml_scalar(v) -> str:
@@ -1003,7 +1039,7 @@ def do_isolated(task, args, gt_sources, gt, mask):
     sfx = "" if variant == "default" else "-tuned"          # variant suffix (work paths)
     # + track namespace + phantom namespace (run ids): the track's default phantom adds nothing
     # (legacy ids preserved); a non-default phantom appends -<phantom-id>.
-    idsfx = sfx + id_suffix(args.track) + getattr(args, "phantom_sfx", "")
+    idsfx = sfx + id_suffix(args.track) + args.phantom_sfx
     idir = args.work / f"iso_{a['slug']}{idsfx}_in"
     odir = args.work / f"iso_{a['slug']}{idsfx}_out"
     try:
@@ -1147,7 +1183,7 @@ def do_dipole(task, args, gt_sources, gt, mask, lf_cache):
     (or a DNF row on failure)."""
     tfk, b, d = task
     combo = f"{b['slug']}+{d['slug']}" if tfk == "gt" else f"{tfk}+{b['slug']}+{d['slug']}"
-    cid = f"{tfk}~{b['slug']}~{d['slug']}-cmp" + getattr(args, "phantom_sfx", "")
+    cid = f"{tfk}~{b['slug']}~{d['slug']}-cmp" + args.phantom_sfx
     cinfo = {"field_mapping": tfk, "bfr": b["slug"], "dipole": d["slug"]}
     stage = "bfr+dipole" if tfk == "gt" else "field-mapping+bfr+dipole"
     try:
@@ -1211,7 +1247,7 @@ def do_span(task, args, gt_sources, gt, mask, tf_sources):
         cid = f"{s['slug']}-cmp" if tfk == "gt" else f"{tfk}~{s['slug']}-cmp"
     else:                                       # end-to-end: from GT phase, its own field-mapping
         stage, combo, cid = s["stage"], None, f"{s['slug']}-cmp"
-    cid += getattr(args, "phantom_sfx", "")     # non-default phantom -> disjoint id space
+    cid += args.phantom_sfx     # non-default phantom -> disjoint id space
     idir, odir = args.work / f"cmp_{cid}_in", args.work / f"cmp_{cid}_out"
     try:
         prepare_input(s["consumes"], src, idir)
@@ -1391,7 +1427,7 @@ def run_composed(args, algos, gt_sources, gt, mask, shard_i, shard_n, runs: list
     # Every pipeline an upstream DNF took down gets its own DNF row (reason = the upstream failure),
     # so a re-score REPLACES the previous score for that pipeline id instead of leaving it in
     # index.json as a stale "ok". Columns are enumerated exactly as the run stages below would have.
-    sfx = getattr(args, "phantom_sfx", "")
+    sfx = args.phantom_sfx
     upstream_dnf: list = []
     for tfk, why in failed_fm.items():
         reason = f"upstream field-mapping {tfk} DNF: {why}"
@@ -1485,7 +1521,7 @@ def do_chisep_composed(task, args, gt_sources, gt, mask, r2p_cache):
     combo={r2prime_generation, chi_separation}. The full brain mask is kept — an R2′ of 0 is a valid
     value, so (unlike an eroding BFR) a generator's zero voxels must not shrink the analysis region."""
     gk, c = task
-    cid = f"{gk}~{c['slug']}-cmp" + getattr(args, "phantom_sfx", "")
+    cid = f"{gk}~{c['slug']}-cmp" + args.phantom_sfx
     combo = {"r2prime_generation": gk, "chi_separation": c["slug"]}
     stage = "r2prime-generation+chi-separation"
     try:
@@ -1548,7 +1584,7 @@ def run_chisep_composed(args, algos, gt_sources, gt, mask, runs: list) -> None:
             r2p_cache[res[0]] = (res[1], res[2], res[3])
     # A failed generator's combos become DNF rows (not silent skips), so a re-score replaces their
     # previous scores instead of leaving stale "ok" rows — same rule as run_composed.
-    sfx = getattr(args, "phantom_sfx", "")
+    sfx = args.phantom_sfx
     for g, c in pairs:
         if g["slug"] in failed_gen:
             row = dnf(f"{g['slug']}~{c['slug']}-cmp{sfx}", c["slug"], c.get("name", c["slug"]),
@@ -1571,7 +1607,9 @@ def run_chisep_composed(args, algos, gt_sources, gt, mask, runs: list) -> None:
         flush_index(runs)
 
 
-def main() -> None:
+def _build_parser() -> argparse.ArgumentParser:
+    """The `scripts/pipeline.py` CLI surface, split out of main() so that policy — which phantom,
+    which track, which mode — reads as its own step rather than trailing 60 lines of flags (#226)."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", type=Path, default=None,
                     help="dataset dir with inputs/ + groundtruth/. Default: the --phantom's registry "
@@ -1626,50 +1664,24 @@ def main() -> None:
                     help="exit non-zero if any run in scope DNF'd (a submission that couldn't run or "
                          "produce a scorable artifact). Used by evaluate.yml so a broken run.sh / crash "
                          "surfaces as a red check instead of a silently-swallowed DNF.")
-    args = ap.parse_args()
+    # The phantom policy resolve_phantom() derives. Defaulted here so every consumer can read
+    # `args.phantom_sfx` outright: the attributes exist from parse time, whatever the invocation.
+    ap.set_defaults(phantom_sfx="", phantom_track=None)
+    return ap
 
-    # --shard i/n : this job runs shard i of n. shard_owns(index, ...) is a deterministic round-robin
-    # over a stable ordering, so the n shards partition the work with no overlap and no gaps.
-    shard_i, shard_n = parse_shard(args.shard)
 
-    # --phantom: validate against the registry and derive its run-id namespace ("" for the track's
-    # default phantom, "-<phantom-id>" otherwise) + the dataset path when --dataset wasn't given.
-    if args.phantom:
-        reg = load_datasets()
-        if args.phantom not in reg:
-            raise SystemExit(f"unknown phantom '{args.phantom}' — add it to scripts/datasets.json")
-        args.phantom_sfx = phantom_suffix(args.phantom)
-        args.phantom_track = reg[args.phantom].get("track")
-        if args.dataset is None:
-            args.dataset = ROOT / reg[args.phantom]["path"]
-    else:
-        args.phantom_sfx = ""
-        args.phantom_track = None
-    if args.dataset is None:
-        args.dataset = ROOT / "data/sim/dev"
-    if args.emit_intermediates and not args.phantom:
-        raise SystemExit("--emit-intermediates needs --phantom: the intermediates are shared across "
-                         "pipelines and namespaced by acquisition")
+def _apply_track_policy(args, algos: list) -> list:
+    """Force the mode/stage restrictions a track or flag implies, and return the surviving algos.
+
+    Each rule exists because the alternative is a run that produces nothing usable, so they are
+    applied (loudly) rather than refused.
+    """
     if args.columns_only and args.mode != "composed":
         # The columns exist only in the composed matrix; an isolated run would be computed and then
         # thrown away, since --columns-only writes no result rows.
         print("[columns-only] the field-mapping/background-removal columns are composed — forcing "
               "--mode composed")
         args.mode = "composed"
-
-    inputs, gt = args.dataset / "inputs", args.dataset / "groundtruth"
-    mask = inputs / "mask.nii.gz"
-    # No `params` local here: every consumer reaches acquisition parameters through gt_sources,
-    # which already maps the `params` artifact to inputs/params.json.
-    # GT-backed source map: inputs for raw artifacts, groundtruth for stage boundaries (shared helper).
-    gt_sources = _gt_sources(args.dataset)
-    algos = discover_algorithms(args.track, args.phantom)
-    if args.include:
-        keep = set(args.include.split(","))
-        algos = [a for a in algos if a["slug"] in keep]
-    if args.exclude:
-        drop = set(args.exclude.split(","))
-        algos = [a for a in algos if a["slug"] not in drop]
     # The in-vivo (2016 challenge) dataset ships only localfield + chimap ground truth, so ONLY the
     # dipole stage is scorable (ppm localfield -> ppm chimap). Restrict to dipole methods and force
     # isolated mode — there is no field-mapping/BFR GT to feed a composed matrix, so composed would
@@ -1685,6 +1697,38 @@ def main() -> None:
     if args.track in NO_GT_TRACKS and args.mode != "composed":
         print(f"[{args.track}] no ground truth — forcing --mode composed (runs collected, not scored)")
         args.mode = "composed"
+    return algos
+
+
+def main() -> None:
+    args = _build_parser().parse_args()
+
+    # --shard i/n : this job runs shard i of n. shard_owns(index, ...) is a deterministic round-robin
+    # over a stable ordering, so the n shards partition the work with no overlap and no gaps.
+    shard_i, shard_n = parse_shard(args.shard)
+
+    # --phantom: validate against the registry and derive its run-id namespace ("" for the track's
+    # default phantom, "-<phantom-id>" otherwise) + the dataset path when --dataset wasn't given.
+    policy = resolve_phantom(args.phantom, args.dataset, load_datasets() if args.phantom else {})
+    args.phantom_sfx, args.phantom_track, args.dataset = policy.sfx, policy.track, policy.dataset
+    if args.emit_intermediates and not args.phantom:
+        raise SystemExit("--emit-intermediates needs --phantom: the intermediates are shared across "
+                         "pipelines and namespaced by acquisition")
+
+    inputs, gt = args.dataset / "inputs", args.dataset / "groundtruth"
+    mask = inputs / "mask.nii.gz"
+    # No `params` local here: every consumer reaches acquisition parameters through gt_sources,
+    # which already maps the `params` artifact to inputs/params.json.
+    # GT-backed source map: inputs for raw artifacts, groundtruth for stage boundaries (shared helper).
+    gt_sources = _gt_sources(args.dataset)
+    algos = discover_algorithms(args.track, args.phantom)
+    if args.include:
+        keep = set(args.include.split(","))
+        algos = [a for a in algos if a["slug"] in keep]
+    if args.exclude:
+        drop = set(args.exclude.split(","))
+        algos = [a for a in algos if a["slug"] not in drop]
+    algos = _apply_track_policy(args, algos)
     print(f"discovered {len(algos)} submissions:",
           ", ".join(f"{a['slug']}[{a['stage']}]" for a in algos))
     # A shard/focus job (--runs-out) persists every row as it lands, so a job killed at its cap or
