@@ -18,6 +18,8 @@ The metrics are a 1:1 port of the QSM.rs reference implementation
   without demeaning (`demean=False`: χ+ and χ− have a true zero, so an offset is a false source),
   and relaxation maps (R2′, Hz) report no xsim. QSM.rs's `tests/common/mod.rs` must match for the
   cross-check below to hold.
+- χ-separation NRMSE stays demeaned (a deliberate choice, unlike its XSIM). For χ-separation, XSIM
+  is a secondary metric, reported beside the per-region MSPE.
 
 - `test_metrics.py` pins the invariants.
 - `qsm_eval.py --selfcheck` runs quick sanity checks.

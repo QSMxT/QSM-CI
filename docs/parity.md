@@ -80,6 +80,10 @@ matches `algorithm.yml`, fails the `plan` job with the reason. A disabled pair r
 is only left out of `enabled`. Watch a run with `gh run watch -R QSMxT/QSM-CI --exit-status <id>`
 (`gh run list -R QSMxT/QSM-CI -w parity -L 1` gives the id).
 
+A dispatched run uses the workflow and scripts as they were when it was dispatched, even if it
+waits in the queue. To run newer code, cancel the queued run and dispatch it again; cancelling
+a queued run is always safe (a cancelled run records nothing).
+
 With none of `qsmxt_release`, `qsmrs_ref`, `qsmxt_ref` and `qsmxt_image`, every QSM.rs step runs the
 qsmxt image its `algorithm.yml` pins (today v10.0.0), and nothing is recorded: use `qsmxt_release`
 for a release. With `qsmxt_release`, the `qsmxt` job downloads that release's musl binary instead
@@ -114,6 +118,11 @@ for the others. A pair whose two slugs are not an original and a port of one alg
 before anything runs. `parity.py pairs` also lists the algorithms that have an original and a port
 but no pair yet.
 
+A QSM.rs entry runs its method as QSMxT runs it, including the suggestions QSMxT makes for the
+scan's field strength (e.g. DECOMPOSE's echo unwrapping and χ bound at 6.5 T and above), so its
+scores are what a QSMxT user gets. Matched settings for a pair (below) apply to the parity run
+only.
+
 A pair is `enabled` once its original is verified (for MATLAB, the container's fidelity check) and
 it has limits. Only enabled pairs run before a release. A pair whose port does not match its
 original yet stays disabled with `blocked_by: <issue>`: the status shows it as a **gap**, never as a
@@ -144,6 +153,11 @@ Suite's V-SHARP radii for QSM.jl's `vsharp` (`reference_set`), or QSM.jl's iSMV,
 as an option next to its default (`candidate_set: {variant: qsmjl}`, passed on by the port's
 `run.sh`). For a Julia original they are its README's "QSM.rs-matched" column. Only the pair's own
 method gets them; prefix steps run with their defaults.
+
+An original keeps the constants its authors' code uses, the gyromagnetic ratio included; the
+port matches it through the pair's settings. Both SNU χ-separation wrappers use
+CF = 42.5774 MHz/T·B0 where qsmxt uses 42.576, so their pairs give the port
+`gamma: 42.5774` in `candidate_set`.
 
 `reference_env` / `candidate_env` (per pair, or per dataset) are environment variables for that
 side's own method (`qsm-ci run --env NAME=VALUE`), for a switch the original's code reads that is no
@@ -185,6 +199,10 @@ authors' code.
   fit only with ROMEO; since QSM.rs ports MEDI's region-growing `unwrapPhase`, the pair runs the
   candidate with it (`candidate_set: { unwrapping: medi-region-growing }`) and compares the total
   field as well.
+- **Phase to ppm.** Every run, the QSM-CI references and the toolbox pipelines included, converts
+  phase to ppm with the scanner's centre frequency (`ImagingFrequency`) where the metadata has it,
+  and with the nominal field strength only as a fallback. Where an original toolbox uses the
+  nominal field, this is a deliberate difference, listed in QSMxT's toolbox-pipeline pages.
 
 ## Isolating a step: `feed`
 
@@ -213,6 +231,10 @@ never loosened to hide a gap. To set or reset them, dispatch with `baseline=true
 limits derived from what it measured, ready to paste. Re-baseline when either side changes on
 purpose (a new original image, or a QSM.rs change that is meant to move the result), or when
 `feed:` or a `*_prefix:` changes what is measured, and say why in the PR.
+
+Limits are tight where both sides are deterministic; elsewhere they are the measured agreement (the
+baseline above), and anything questionably far off is investigated rather than baselined. A quirk
+of the original is copied into the port only when parity shows it matters.
 
 Limits are measured on the development track. A release older than the fixes they were measured
 with fails them, which is what the released track should show: QSMxT v10.0.0 (QSM.rs v0.39.0)
@@ -331,6 +353,25 @@ running (parity.yml's run name says `released <tag>`; `parity.py released-busy`)
 that is cancelled or being cancelled. Every enabled pair with no released record for the release,
 on any of its datasets, is due, whatever was dispatched before. A cancelled parity run records
 nothing (its unfinished jobs would otherwise be recorded as errors and count as the release's run).
+
+## Reading a result
+
+- **A MATLAB original's simulation residual of about 1e-8 to 0.07 %** comes from the container's
+  Ubuntu math library against the host's, not from MATLAB. Accept it as `result: residual` in
+  the original's fidelity record, with the reason (e.g. `algorithms/lsqr/algorithm.yml`).
+- **Whole pipelines are judged against the reference's own spread.** Brain extraction moves
+  thousands of edge voxels on float32 rounding, a left-right flip or N4's thread count, and χ
+  follows the mask. QSMART's reference differs from itself by 15 % NRMSE between N4 at one thread
+  and at many (QSM.rs `src/pipeline/qsmart.rs`), so a QSMART pipeline result within that is a
+  match. DECOMPOSE is judged against the floor set by the rounding of its amplitude solve
+  (stage 5.1).
+- **A floor that comes from the original's rounding is documented, not copied** (e.g. STI Suite's
+  single-precision V-SHARP mask, astewartau/QSM.rs#463).
+- **The HEIDI pipeline has no whole-pipeline pair:** its parity is the `heidi` pair plus QSMxT's
+  test that `--pipeline heidi` chooses the package's chain
+  (`the_heidi_pipeline_runs_the_packages_chain` in `qsmxt-engine`'s `pipelines.rs`).
+- **A score or parity run keeps the code it started with.** Merge `main` into an open PR before
+  running it again.
 
 ## Badges
 
