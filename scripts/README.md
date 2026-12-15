@@ -23,6 +23,19 @@ full reference — this file only says what each one is for and who calls it.
 | `fetch_dataset.sh` | Downloads a registry phantom's zip from OSF and unpacks it into `inputs/` + `groundtruth/` (flattening a BIDS tree with `pack_dataset.py` when needed) | `score.yml`, `evaluate.yml`, `pipeline.yml`, `repro.yml` |
 | `datasets.json` | The dataset/phantom registry — see [`data/README.md`](../data/README.md) | `fetch_dataset.sh`, `pipeline.py`, `gen_manifest.py`, the workflows |
 
+### Running `score.yml`
+
+- Each task has its own concurrency group, so a newer run cancels an older run's same tasks and
+  leaves its other tasks alone.
+- The merge job waits for every task, the self-hosted ones included, which can run for many hours.
+- A cancelled or timed-out task still publishes the rows it finished; the rest is owed to the next
+  run (`results/scoring-state.json`).
+- GitHub's cap on concurrent hosted jobs can hold the merge and pages jobs back for hours when
+  other runs are queued.
+- A run that started before a tuning prune can add stale `tuned` rows back; run
+  `scripts/prune_stale_tuned.py` again after it.
+- A run keeps the code it started with: merge `main` into an open PR before running it again.
+
 ## Dataset building and packing
 
 How each shipped dataset was made; re-run only to rebuild one.
