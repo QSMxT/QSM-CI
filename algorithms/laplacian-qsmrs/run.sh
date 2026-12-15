@@ -34,6 +34,12 @@ fi
 # QSMART's echo fit also writes its reliability map R_0, beside the field, for QSMART to read.
 [ "${B0EST:-weighted-avg}" = "qsmart-echofit" ] && SET="$SET --reliability-output $OUT/reliability.nii.gz"
 
+# The field map's own mask (the mask less voxels without a field, e.g. where MCPC-3D-S could not
+# estimate the phase offset): the composed pipeline narrows the next stage's mask with it.
+# --field-mask-output is in qsmxt v11.0.0 on; an older qsmxt writes none.
+if qsmxt fieldmap laplacian --help 2>/dev/null | grep -q -- '--field-mask-output'; then
+  SET="$SET --field-mask-output $OUT/fieldmask.nii.gz"
+fi
 qsmxt fieldmap laplacian "$IN/phase.nii.gz" \
   -m "$IN/mask.nii.gz" \
   --magnitude "$IN/magnitude.nii.gz" \

@@ -702,21 +702,53 @@ def _run_algo(algo: dict, input_dir: Path, output_dir: Path, runner: str,
     return time.time() - t0
 
 
-def _valid_mask(volume: Path, base_mask: Path, out: Path) -> Path:
-    """Write `base_mask ∧ (|volume| > 0)` — the region where a stage actually produced a value.
+# Largest cluster of zero voxels inside the mask that _valid_mask still treats as values: a stored
+# phase can be exactly 0 (Siemens phase has a level at exactly 0 rad), and a single-echo field map is
+# then exactly 0 ppm there too. Such voxels lie scattered through the brain in clusters of a few
+# voxels; a region a stage really dropped inside the brain is bigger than this.
+VALID_MASK_MAX_ISOLATED_ZEROS = 8
+
+
+def _valid_mask(volume: Path, base_mask: Path, out: Path, stage_mask: "Path | None" = None) -> Path:
+    """Write the region of `base_mask` where a stage actually produced a value.
 
     Eroding stages (SHARP/V-SHARP/RESHARP/iSMV, Laplacian field-mapping, …) zero exactly the voxels
-    they drop, so a field/χ's non-zero support IS the stage's valid region. Threading this as the
+    they drop, so a field/χ's non-zero support is the stage's valid region. Threading this as the
     mask into the next stage stops a dipole from deconvolving a zero-field rim (which smears a blurry
     boundary). It is NOT the score mask: every run is scored over the full brain mask, so the rim a
-    pipeline lost along the way counts against its final map. Empty output → keep the base mask so
-    the next stage still runs rather than crashing."""
+    pipeline lost along the way counts against its final map.
+
+    A zero (or non-finite) voxel counts as dropped when its cluster of such voxels touches the
+    outside of `base_mask` (the rim, or a hole in the mask) or is bigger than
+    VALID_MASK_MAX_ISOLATED_ZEROS voxels. A small cluster surrounded by values is a value that happens
+    to be 0 and stays in: a single-echo field map is exactly 0 wherever the stored phase is, and
+    holing the mask there made the next stage erode around each such voxel.
+
+    `stage_mask`, when the stage wrote one (a field map's `fieldmask.nii.gz`), narrows the result
+    further: it is the stage's own word on where its output is defined. Empty result → keep the base
+    mask so the next stage still runs rather than crashing."""
     import nibabel as nib
     import numpy as np
+    from scipy import ndimage
+
     v = nib.load(str(volume))
-    valid = np.abs(v.get_fdata()) > 0
+    data = v.get_fdata()
+    valid = np.isfinite(data) & (data != 0)
     base = nib.load(str(base_mask)).get_fdata() > 0.5
+    zero = base & ~valid
+    if zero.any():
+        conn = np.ones((3, 3, 3), bool)
+        lab, n = ndimage.label(zero, structure=conn)
+        size = np.bincount(lab.ravel(), minlength=n + 1)
+        rim = ndimage.binary_dilation(~base, structure=conn, border_value=1) & zero
+        touches = np.zeros(n + 1, bool)
+        touches[np.unique(lab[rim])] = True
+        keep = ~touches & (size <= VALID_MASK_MAX_ISOLATED_ZEROS)
+        keep[0] = False
+        valid |= keep[lab]
     m = valid & base
+    if stage_mask is not None and Path(stage_mask).exists():
+        m &= nib.load(str(stage_mask)).get_fdata() > 0.5
     if not m.any():
         m = base
     nib.save(nib.Nifti1Image(m.astype(np.uint8), v.affine), str(out))
@@ -1497,8 +1529,9 @@ def do_fieldmap(f, args, gt_sources, mask):
         prepare_input(f["consumes"], gt_sources, idir, f.get("optional", ()))
         fm_rt = run_algo(f, idir, odir, args.runner)
         tf = odir / "totalfield.nii.gz"
-        # A field-mapping method may erode (e.g. Laplacian unwrapping) — carry its valid region.
-        fm_mask = _valid_mask(tf, mask, odir / "validmask.nii.gz")
+        # A field-mapping method may erode (e.g. Laplacian unwrapping) or leave voxels without a
+        # field (MCPC-3D-S) — carry its valid region, narrowed by its own field mask if it wrote one.
+        fm_mask = _valid_mask(tf, mask, odir / "validmask.nii.gz", odir / "fieldmask.nii.gz")
         trace = [(f"field-mapping:{f['slug']}", odir / "resources.json", fm_rt)]
         return (f["slug"], tf, fm_mask, fm_rt, trace)
     except Exception as e:
