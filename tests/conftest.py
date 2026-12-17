@@ -19,6 +19,61 @@ def pipeline():
     return importlib.import_module("pipeline")
 
 
+EMPTY_FAILURES = {"reasons": {}, "cases": []}
+
+
+def _write_payloads(repro_eval, root, out, failures: dict) -> None:
+    """`repro_eval.py fits` + gen_repro_regions.py over out/repro_rois.json into `out`, with the
+    failure-case document `failures` (written to out/failure_cases.json) in place of the repo's."""
+    import json
+    import subprocess
+    import sys
+
+    import failure_cases
+
+    (out / "failure_cases.json").write_text(json.dumps(failures))
+    mp = pytest.MonkeyPatch()
+    mp.setattr(repro_eval, "RESULTS", out)
+    mp.setattr(failure_cases, "PATH", out / "failure_cases.json")
+    try:
+        repro_eval.cmd_fits(None)
+    finally:
+        mp.undo()
+    subprocess.run([sys.executable, str(root / "scripts" / "gen_repro_regions.py"),
+                    str(out / "repro_rois.json"), str(out), str(out / "failure_cases.json")],
+                   check=True, capture_output=True)
+
+
+@pytest.fixture(scope="session")
+def repro_payload_failures(repro_payload, tmp_path_factory):
+    """The `repro_payload` ROI means written again with failure cases: (without dir, with dir, the
+    failure document). The cases are one well-behaved pipeline on the first two acquisitions of each
+    cohort, plus the pipeline that misses an acquisition on a third, so a case can sit on a pair that
+    was fitted, rejected or never reconstructed."""
+    import importlib
+    import json
+    import shutil
+    from pathlib import Path
+
+    repro_eval = importlib.import_module("repro_eval")
+    root = Path(__file__).resolve().parent.parent
+    base, _ = repro_payload
+    out = tmp_path_factory.mktemp("repro_fail") / "results"
+    out.mkdir()
+    shutil.copy(base / "repro_rois.json", out / "repro_rois.json")
+    acqs = repro_eval.repro_acquisitions()
+    firsts = [sorted(k for k, a in acqs.items() if a["group"] == g) for g in repro_eval.REPRO_GROUPS]
+    cases = []
+    for f in firsts:
+        cases += [{"pipeline": "romeo-qsmrs+vsharp-qsmrs+rts-qsmrs", "acquisition": a, "reason": "wrap"} for a in f[:2]]
+        cases += [{"pipeline": "iqsm", "acquisition": f[1], "reason": "wrap", "note": "this one only"}]
+        cases += [{"pipeline": "laplacian-qsmrs+pdf-qsmrs+tv-qsmrs", "acquisition": f[2], "reason": "wrap"}]
+    failures = {"reasons": {"wrap": {"label": "Unwrapping failure", "explanation": "Off by one wrap."}},
+                "cases": cases}
+    _write_payloads(repro_eval, root, out, failures)
+    return base, out, failures
+
+
 @pytest.fixture(scope="session")
 def repro_payload(tmp_path_factory):
     """A small harmonization payload written by the real writers: synthetic per-ROI means for a few
@@ -69,14 +124,7 @@ def repro_payload(tmp_path_factory):
                       "roi_stats": {str(k): {"n": 100 + k, "mean": m} for k, m in v.items()}}
             for i, ((p, a), v) in enumerate(rois.items())}
     (out / "repro_rois.json").write_text(json.dumps({"runs": runs}))
-    mp = pytest.MonkeyPatch()
-    mp.setattr(repro_eval, "RESULTS", out)
-    try:
-        repro_eval.cmd_fits(None)
-    finally:
-        mp.undo()
-    subprocess.run([sys.executable, str(root / "scripts" / "gen_repro_regions.py"),
-                    str(out / "repro_rois.json"), str(out)], check=True, capture_output=True)
+    _write_payloads(repro_eval, root, out, EMPTY_FAILURES)
     by: dict = {}
     for (p, a), v in rois.items():
         by.setdefault(p, {})[a] = v

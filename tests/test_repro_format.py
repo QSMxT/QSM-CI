@@ -192,7 +192,9 @@ def test_committed_repro_payload_is_consistent(group):
     assert all(p["a"] in idx["acquisitions"] and p["b"] in idx["acquisitions"] for p in pairs)
     # ... and exactly this cohort's acquisitions
     assert set(idx["acquisitions"]) == set(_cohort_acqs(group))
-    assert set(idx["summary"]) == set(rf.SUMMARY_FIELDS)
+    # `n_failure` arrives with the first payload written since failure cases (scripts/failure_cases.py);
+    # until then the site masks them itself (web/js/reproBin.js)
+    assert set(rf.SUMMARY_FIELDS) - {"n_failure"} <= set(idx["summary"]) <= set(rf.SUMMARY_FIELDS)
     assert all(len(v) == len(pipes) for v in idx["summary"].values())
     assert all(n == len(pairs) for n in idx["summary"]["n_possible"])   # only this cohort's pairs
     assert set(idx["rejected"]) <= set(pipes)

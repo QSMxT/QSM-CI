@@ -7,7 +7,7 @@ import { renderResources } from "./resourceChart.js";
 import { autoWin, makeWindowControl, winControls } from "./windowControl.js";
 import { qsmxtCommand } from "./qsmxtCommand.js";
 
-const { GH, loadRuns, loadAlgos, loadDatasets, loadRegistry, loadRepro, loadReproGroups, reproGroupOf, loadRunRegions, doiFor, METRICS, METRIC_ORDER, STAGE_LABEL, val, fmt, metricVal, metricColumns, robustRange, heatScale, REGION_ORDER,
+const { GH, loadRuns, loadAlgos, loadDatasets, loadRegistry, loadRepro, loadReproGroups, loadFailureCases, reproGroupOf, loadRunRegions, doiFor, METRICS, METRIC_ORDER, STAGE_LABEL, val, fmt, metricVal, metricColumns, robustRange, heatScale, REGION_ORDER,
   reproScannerLabel, reproProtoLabel, reproSubjectLabel, reproAcquisitions, reproSubjects, reproTargets } = window.QSM;
 
 const STAGE_COLOR = {
@@ -38,6 +38,9 @@ const HF_VOL_BASE = "https://huggingface.co/datasets/qsmxt/qsm-ci-volumes/resolv
 // its payload (summary only), null until loaded. A run's stats and ranks come from its acquisition's
 // cohort alone.
 let reproMode = false, reproPipe = "", reproAcq = "", reproGroups = [], reproJsons = null;
+// The failure cases (failureCases.js failureIndex), loaded with the payloads: a failure case keeps its
+// page, with a red note saying what failed, and a pink outline wherever it is listed.
+let failures = null;
 const reproReconUrl = (pipe, acq) => `${HF_VOL_BASE}repro/${acq}/${pipe.replaceAll("+", "_")}-cmp-${acq}__recon.nii.gz`;
 // The CPU/RAM sampling trace for this pipeline×acquisition, published to the Hub alongside the recon
 // (same deterministic path). Carries the time series AND the peak-mem / avg-cpu / max-cpu summary.
@@ -88,7 +91,8 @@ function makeReproRun(pipe, acq, node) {
                       // background removal (3-part only). An end-to-end pipeline has neither.
                       ...(parts.length >= 2 ? { totalfield: reproTotalfieldUrl(parts[0], acq) } : {}),
                       ...(parts.length === 3 ? { localfield: reproLocalfieldUrl(parts[0], parts[1], acq) } : {}) },
-           resources_url: reproResourcesUrl(pipe, acq), regions_url: reproRegionsUrl(pipe, acq) };
+           resources_url: reproResourcesUrl(pipe, acq), regions_url: reproRegionsUrl(pipe, acq),
+           failure: failureOf(failures, pipe, acq) };
 }
 // (Re)generate the harmonization run pool for one acquisition and splice it into allRuns.
 function ensureReproRuns(acq) {
@@ -107,7 +111,8 @@ let _reproJsonsReq = null;
 function ensureReproJson() {
   if (reproJsons !== null) return Promise.resolve(reproJsons);
   _reproJsonsReq ||= loadReproGroups().then(async (gs) => {
-    const loaded = await Promise.all(gs.map((g) => loadRepro({ group: g.id })));
+    const [loaded, fc] = await Promise.all([Promise.all(gs.map((g) => loadRepro({ group: g.id }))), loadFailureCases()]);
+    failures = fc;
     reproGroups = gs;
     reproJsons = Object.fromEntries(gs.map((g, i) => [g.id, loaded[i] || {}]));
     return reproJsons;
@@ -545,8 +550,11 @@ function runItem(r, activeId, name) {
   if (r && r.track === "repro") {
     const label = m.repro_inter != null ? (100 * m.repro_inter).toFixed(1) + "%" : "—";
     const active = r.id === activeId;
-    return `<button data-id="${escapeHtml(r.id)}"
+    // A failure case on this acquisition: pink outline, and the reason on hover.
+    const fail = r.failure;
+    return `<button data-id="${escapeHtml(r.id)}" ${fail ? `title="Failure case: ${escapeHtml(fail.label)}"` : ""}
       class="run-item w-full text-left rounded-lg px-2.5 py-1.5 text-sm flex items-center justify-between gap-2 transition
+        ${fail ? "ring-2 ring-inset ring-pink-400 dark:ring-pink-500/70" : ""}
         ${active ? "bg-indigo-50 text-indigo-700 font-medium dark:bg-indigo-500/15 dark:text-indigo-300" : "text-gray-600 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-800"}">
       <span class="truncate">${label_}</span>
       <span class="shrink-0 tabular-nums text-xs ${active ? "text-indigo-500" : "text-gray-400"}" title="inter-scanner |a−1|">${label}</span>
@@ -817,7 +825,10 @@ function renderPipelineDatasetSwitch() {
       ${subjects.length > 1 ? sel("subject", subjects.map((s) => ({ v: s, l: escapeHtml(reproSubjectLabel(s)) })), cur.subject) : ""}
       ${sel("scanner", scanners.map((s) => ({ v: s, l: escapeHtml(reproScannerLabel(s)) })), cur.scanner)}
       ${sel("protocol", protos.map((p) => ({ v: p, l: escapeHtml(reproProtoLabel(p)) })), cur.protocol)}
-      ${sel("run", runs.map((r) => ({ v: r, l: escapeHtml(r) })), cur.run)}
+      ${sel("run", runs.map((r) => {
+        const id = Object.keys(acqs).find((k) => { const a = acqs[k]; return a.subject === cur.subject && a.scanner === cur.scanner && a.protocol === cur.protocol && a.run === r; });
+        return { v: r, l: escapeHtml(r) + (failureOf(failures, pipe, id) ? " · failure case" : "") };
+      }), cur.run)}
     </div>` : "";
   el.innerHTML = `<div class="flex flex-wrap items-center gap-3">
     <div class="inline-flex rounded-lg bg-gray-100 p-1 text-xs font-medium dark:bg-gray-800">
@@ -1161,6 +1172,17 @@ function variantToggleHTML() {
     title="Switch between the method's default parameters and the values optimised on the QSM-CI scoring phantom. Metrics and the volumes below update to match.">${btn("default", v.def.id, "Defaults")}${btn("tuned", v.tun.id, "⚙ Tuned")}</span>`;
 }
 
+// The red note on a failure case's own page: what failed and why, and that it is in no pooled figure.
+function renderFailureNote() {
+  const el = $("failure-note"), f = run?.failure;
+  if (!el) return;
+  el.classList.toggle("hidden", !f);
+  if (!f) { el.innerHTML = ""; return; }
+  el.innerHTML = `<p class="font-semibold">Failure case: ${escapeHtml(f.label)}</p>`
+    + (f.explanation ? `<p class="mt-1">${escapeHtml(f.explanation)}</p>` : "")
+    + (f.note ? `<p class="mt-1">${escapeHtml(f.note)}</p>` : "")
+    + `<p class="mt-1 text-red-700/80 dark:text-red-300/80">This map is shown for inspection only. It is left out of every pooled harmonization statistic and figure (the reproducibility fits, rankings and regional plots).</p>`;
+}
 async function loadRun() {
   $("sub-title").textContent = run.name;
   // No descriptive badges/meta in the title (dataset / stage / mode / artifact were noise); keep only a
@@ -1168,6 +1190,7 @@ async function loadRun() {
   $("sub-badges").innerHTML =
     (run.status === "DNF" ? badge("DNF", "bg-red-50 text-red-600 ring-red-100 dark:bg-red-500/10 dark:text-red-400 dark:ring-red-500/20") : "") +
     variantToggleHTML();
+  renderFailureNote();
   $("sub-badges").querySelectorAll("[data-variant-id]").forEach((b) =>
     b.addEventListener("click", () => selectRun(b.dataset.variantId)));
   renderMethodInfo();

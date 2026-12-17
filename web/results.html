@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="js/failureCases.js"></script>
   <script src="js/reproBin.js"></script>
   <script src="js/app.js"></script>
   <!-- Third-party assets are pinned AND subresource-integrity checked (tests/test_web_sri.py). To bump a
@@ -144,6 +145,10 @@
     .heat-legend{background:linear-gradient(90deg,
       color-mix(in srgb,#be6b6b 38%,#fff),color-mix(in srgb,#c49e60 38%,#fff),color-mix(in srgb,#6ea886 38%,#fff))}
     html.dark .heat-cell{background:var(--heat);color:#fff}
+    /* A link to a pipeline with failure cases (results/failure_cases.json): pink outline + corner mark. */
+    .fail-case{box-shadow:inset 0 0 0 2px #ec4899}
+    .fail-mark{position:absolute;top:2px;right:3px;font-size:9px;line-height:1;font-weight:700;color:#db2777}
+    html.dark .fail-mark{color:#f9a8d4}
     html.dark .heat-legend{background:linear-gradient(90deg,#be6b6b,#c49e60,#6ea886)}
     /* Lower-is-better metrics: the legend reads lo → hi left to right alongside "range lo – hi",
        so the bar runs best (sage) → worst (red) in that direction. */
@@ -1379,10 +1384,11 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
                         <div class="mx-sticky mx-rowlabel flex h-9 items-center justify-end pr-2 text-[11px] font-semibold text-gray-500 whitespace-nowrap" :title="g.label"><span x-text="g.label"></span></div>
                       </template>
                       <template x-if="g.t==='cell'">
-                        <button @click="goRepro(g.slug)" :title="g.title"
+                        <button @click="goRepro(g.slug)" :title="g.title" :class="g.fail ? 'fail-case' : ''"
                           class="heat-cell group relative h-9 w-full rounded-md font-semibold text-xs ring-1 ring-black/5 transition hover:z-10 hover:scale-[1.08] hover:shadow-md focus:outline-none"
                           :style="'--heat:'+heatScale(g.heat)">
                           <span x-text="g.text"></span>
+                          <span x-show="g.fail" class="fail-mark" aria-label="failure cases">!</span>
                           <template x-if="g.acc!=null && reproSortKey!=='xsim'">
                             <span><span class="acc-track"></span><span class="acc-bar" :style="'width:calc((100% - 10px) * '+g.acc+')'"></span></span>
                           </template>
@@ -1406,6 +1412,10 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
                   <span class="heat-legend inline-block h-2.5 w-24 rounded-full"></span>
                   better
                 </span>
+                <span x-show="reproFailShown()" class="inline-flex items-center gap-2 text-gray-500">
+                  <span class="fail-case inline-block h-3 w-5 rounded-sm"></span>
+                  has failure cases (left out of the values)
+                </span>
                 <span x-show="reproSortKey!=='xsim'" class="inline-flex items-center gap-2 text-gray-500">
                   <span class="acc-legend"></span>
                   bar = in-silico xSIM
@@ -1419,12 +1429,14 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
                   <p class="mt-1 text-xs text-gray-500">These span background removal and dipole inversion in one step (or the whole reconstruction), so they have no cell on the axes above. Same colour scale.</p>
                   <div class="mt-3 flex flex-wrap gap-2">
                     <template x-for="o in reproMatrixOther" :key="o.slug">
-                      <button @click="goRepro(o.slug)" :title="reproName(o.slug) + (o.acc!=null && reproSortKey!=='xsim' ? ' · in-silico xSIM: '+fmt(_simXsimMap().get(o.slug),'xsim') : '')"
+                      <button @click="goRepro(o.slug)" :title="reproName(o.slug) + (o.acc!=null && reproSortKey!=='xsim' ? ' · in-silico xSIM: '+fmt(_simXsimMap().get(o.slug),'xsim') : '') + reproFailTip(o.slug)"
+                        :class="reproFail(o.slug) ? 'fail-case' : ''"
                         class="heat-cell relative rounded-md px-3 pt-2 pb-3 text-xs font-semibold ring-1 ring-black/5 transition hover:scale-[1.04] hover:shadow-md"
                         :style="'--heat:'+heatScale(o.heat)">
                         <span x-text="o.label"></span>
                         <span class="ml-1.5 opacity-70" x-text="o.endToEnd ? 'end-to-end' : ''"></span>
                         <span class="ml-1.5" x-text="o.text"></span>
+                        <span x-show="reproFail(o.slug)" class="fail-mark" aria-label="failure cases">!</span>
                         <template x-if="o.acc!=null && reproSortKey!=='xsim'">
                           <span><span class="acc-track"></span><span class="acc-bar" :style="'width:calc((100% - 10px) * '+o.acc+')'"></span></span>
                         </template>
@@ -1458,7 +1470,8 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
                 <template x-for="(row,i) in reproPipeRows()" :key="row.slug">
                   <tr @click="goRepro(row.slug)" @keydown.enter.prevent="goRepro(row.slug)" @keydown.space.prevent="goRepro(row.slug)" role="link" tabindex="0" class="group cursor-pointer">
                     <td class="px-4 py-3 text-right tabular-nums text-gray-400 group-hover:bg-emerald-50/40" x-text="i+1"></td>
-                    <td class="px-5 py-3 text-left font-medium text-gray-900 group-hover:bg-emerald-50/40 group-hover:text-emerald-700" x-text="row.name"></td>
+                    <td class="px-5 py-3 text-left font-medium text-gray-900 group-hover:bg-emerald-50/40 group-hover:text-emerald-700"><span x-text="row.name"></span>
+                      <span x-show="row.fail" class="ml-2 rounded-full px-2 py-0.5 text-[11px] font-semibold text-pink-700 ring-1 ring-pink-400 dark:text-pink-300" :title="reproFailTip(row.slug).slice(3)" x-text="row.fail + ' failure case' + (row.fail===1 ? '' : 's')"></span></td>
                     <td class="px-4 py-3 text-right tabular-nums group-hover:bg-emerald-50/40" :class="reproSortKey==='tr'?'font-semibold text-gray-900':'text-gray-600'"><span x-text="row.tr"></span> <span class="text-xs text-gray-400" :title="_altStatLabel()" x-text="row.trAlt"></span></td>
                     <td class="px-4 py-3 text-right tabular-nums group-hover:bg-emerald-50/40" :class="reproSortKey==='inter'?'font-semibold text-gray-900':'text-gray-600'"><span x-text="row.inter"></span> <span class="text-xs text-gray-400" :title="_altStatLabel()" x-text="row.interAlt"></span></td>
                     <td class="px-4 py-3 text-right tabular-nums group-hover:bg-emerald-50/40" :class="reproSortKey==='iproto'?'font-semibold text-gray-900':'text-gray-600'"><span x-text="row.iproto"></span> <span class="text-xs text-gray-400" :title="_altStatLabel()" x-text="row.iprotoAlt"></span></td>
@@ -1690,7 +1703,11 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
               x-text="t.pct"></span>% are <em x-text="t.label"></em> comparisons<span x-show="i<reproExcl().top.length-1">, </span></span></template>,
             where a handful of solvers lose &chi; contrast entirely.<template x-if="reproExcl().noRecon"><span> A further
             <span x-text="reproExcl().noRecon"></span> pairs are missing because
-            <span x-text="reproExcl().noReconPipes"></span> pipelines failed to reconstruct an acquisition.</span></template>
+            <span x-text="reproExcl().noReconPipes"></span> pipelines failed to reconstruct an acquisition.</span></template><template x-if="reproExcl().failure"><span>
+            <span x-text="reproExcl().failure.toLocaleString()"></span> pairs are left out because one side is one of
+            <span x-text="reproExcl().failMaps"></span> <em>failure cases</em>: reconstructions known to be wrong for a
+            stated reason (a method failing on that input). They keep their pages, marked in red, and every link to
+            them is outlined in pink.</span></template>
             In total <strong><span x-text="reproExcl().kept.toLocaleString()"></span> of
             <span x-text="reproExcl().possible.toLocaleString()"></span> possible pairs
             (<span x-text="reproExcl().pctKept.toFixed(1)"></span>%)</strong> survive.</p>
@@ -2441,7 +2458,7 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
                         // the OTHER statistic, shown small beside each value so both are always visible
                         trAlt: this._altCell(tr), interAlt: this._altCell(inter), iprotoAlt: this._altCell(ip),
                         xsim: xs == null ? "—" : fmt(xs, "xsim"),
-                        n: tr.length + inter.length + ip.length,
+                        n: tr.length + inter.length + ip.length, fail: (node.failures || []).length,
                         _tr: this._stat(tr), _inter: this._stat(inter), _ip: this._stat(ip), _xsim: xs == null ? null : xs });
           }
           const key = { tr: "_tr", inter: "_inter", iproto: "_ip", xsim: "_xsim" }[this.reproSortKey] || "_inter";
@@ -2536,9 +2553,10 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
                   ? { k: "c|" + c + "|" + rw, t: "cell", slug: cell.slug, v: cell.v, heat: good(cell), acc: acc(cell.slug),
                       text: this.reproSortKey === "xsim" ? fmt(cell.v, "xsim") : this._pctDev(cell.v),
                       // xSIM is a single in-silico value, not pooled over pairs, so it carries no statistic
+                      fail: !!this.reproFail(cell.slug),
                       title: `${this.algoName(c)} → ${this.algoName(rw)} · ${this._devText(this.REPRO_MATRIX_METRICS[this.reproSortKey].label)}` +
                              (this.reproSortKey === "xsim" ? `: ${fmt(cell.v, "xsim")}` : ` (${this._statLabel()}): ${this._pctDev(cell.v)}`) +
-                             accTip(cell.slug) }
+                             accTip(cell.slug) + this.reproFailTip(cell.slug) }
                   : { k: "x|" + c + "|" + rw, t: "empty" });
               });
             });
@@ -2578,6 +2596,19 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
             return out.sort((a, b) => b.heat - a.heat);
           });
         },
+        // ---- failure cases (results/failure_cases.json) ----------------------------------------
+        // A pipeline's failure cases in the open cohort (or null): results known to be wrong, already
+        // left out of every number here (loadRepro masks them), so every link to the pipeline says so.
+        reproFail(slug) { const f = this._reproPipes()[slug]?.failures; return f && f.length ? f : null; },
+        reproFailTip(slug) {
+          const f = this.reproFail(slug);
+          if (!f) return "";
+          return ` · failure case on ${f.length} acquisition${f.length === 1 ? "" : "s"} (${[...new Set(f.map((x) => x.label))].join(", ")}), left out of these values`;
+        },
+        // Whether the matrix (or its combined-methods strip) shows a pipeline with failure cases.
+        reproFailShown() {
+          return this.reproMatrix.cells.some((c) => c.fail) || this.reproMatrixOther.some((o) => this.reproFail(o.slug));
+        },
         reproSortBy(k) {
           if (this.reproSortKey === k) this.reproDir = this.reproDir === "asc" ? "desc" : "asc";
           else { this.reproSortKey = k; this.reproDir = k === "xsim" ? "desc" : "asc"; }   // xSIM: higher is better
@@ -2589,7 +2620,7 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
           const pipes = this._reproPipes();
           return _cache("reproExcl", [Object.keys(pipes).length, this.algos.length,
                                       Object.keys(this._reproAcqs()).length, Object.keys(this._reproMeta().groups).length].join("|"), () => {
-            let possible = 0, rejected = 0, noRecon = 0;
+            let possible = 0, rejected = 0, noRecon = 0, failure = 0, failMaps = 0;
             const byProto = {}, devs = [], why = {};
             const A = Object.values(this._reproAcqs()), M = this._reproMeta();
             const acqs = A.length, subjects = new Set(A.map((a) => a.subject)).size, scanners = new Set(A.map((a) => a.scanner)).size;
@@ -2597,6 +2628,8 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
               possible += node.n_possible || 0;
               rejected += node.n_rejected || 0;
               noRecon += node.n_no_recon || 0;
+              failure += node.n_failure || 0;
+              failMaps += (node.failures || []).length;
               for (const r of node.rejected || []) {
                 // the protocol is what the caveat is about, whichever class the pair was in
                 const p = M.groups[r.class + "|" + r.group]?.protocol || r.group;
@@ -2605,10 +2638,10 @@ qsm-forward head ./qsm-challenge-2.0 bids_qsm --save-field</code></pre>
                 if (r.abs_slope_dev != null) devs.push(r.abs_slope_dev);
               }
             }
-            const attempted = possible - noRecon, kept = attempted - rejected;
+            const attempted = possible - noRecon - failure, kept = attempted - rejected;
             const top = Object.entries(byProto).sort((a, b) => b[1] - a[1]);
             return {
-              pipelines: Object.keys(pipes).length, acqs, subjects, scanners, possible, rejected, noRecon, kept, attempted,
+              pipelines: Object.keys(pipes).length, acqs, subjects, scanners, possible, rejected, noRecon, kept, attempted, failure, failMaps,
               // pipelines that could not reconstruct an acquisition at all (each loses several pairs)
               noReconPipes: Object.values(pipes).filter((n) => n.n_no_recon).length,
               pctRejected: attempted ? (100 * rejected / attempted) : 0,

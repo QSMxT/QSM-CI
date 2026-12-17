@@ -33,6 +33,8 @@ out/
 !/results/repro_regions.bin
 # score.yml's merge job commits scoring-state.json too: what was scored at which SHA (score_state.py).
 !/results/scoring-state.json
+# The hand-edited failure-case list (scripts/failure_cases.py): read by the payload writers and the site.
+!/results/failure_cases.json
 
 # Held-out ground truth + generated/downloaded datasets must never be committed
 data/**/groundtruth/
