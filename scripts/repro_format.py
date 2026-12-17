@@ -9,13 +9,14 @@ entries (other tools still fetch those acquisitions) but is never evaluated, pub
 
   results/<stem>.json            index: group, targets, acquisitions, comparisons, exclusion_rules,
                                  `pairs` (the ordered comparison list), `pipelines` (ordered ids),
-                                 `summary` (per-pipeline headline columns), `rejected`, and `fits`
-                                 (a descriptor)
+                                 `summary` (per-pipeline headline columns), `rejected`,
+                                 `failure_cases` (the ones left out, scripts/failure_cases.py) and
+                                 `fits` (a descriptor)
   results/<stem>_fits.bin        per-pair fit stats the web reads     [field][pipeline][pair]
   results/<stem>_fits_extra.bin  the remaining per-pair fit stats     [field][pipeline][pair]
 
   results/<stem>_regions.json    index: group, targets, acquisitions, structures, `pipelines`, `acqs`,
-                                 `values`
+                                 `failure_cases` (left out: NaN), `values`
   results/<stem>_regions.bin     L/R-merged mean chi (ppb)            [pipeline][acquisition][structure]
 
 A descriptor says how to read its files:
@@ -101,7 +102,7 @@ FIT_DECIMALS = {"slope": 4, "ba_bias_ppm": 6, "intercept_ppm": 6, "pearson_r": 4
                 "n_rois": 0}
 SUMMARY_FIELDS = tuple(f"{c}_{s}" for c in CLASSES
                        for s in ("median_abs_slope_dev", "mean_abs_slope_dev", "n_pairs", "n_possible")) \
-    + ("n_possible", "n_rejected", "n_no_recon")
+    + ("n_possible", "n_rejected", "n_no_recon", "n_failure")
 
 
 def _size(shape) -> int:

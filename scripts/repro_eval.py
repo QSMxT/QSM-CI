@@ -30,7 +30,8 @@ Stages (subcommands), all idempotent:
                                 numbers do not correspond between them)
                inter-protocol   same scanner+run, protocol vs bridge
              Each pair: orthogonal (total-least-squares) slope a + intercept b — |a-1| is the
-             headline —, Pearson r, Bland-Altman bias and limits of agreement.
+             headline —, Pearson r, Bland-Altman bias and limits of agreement. A pair with a
+             failure case (results/failure_cases.json) on either side gets no fit.
 
 Typical use (after pipeline runs have collected recons):
   python scripts/repro_eval.py register
@@ -52,6 +53,7 @@ import nibabel as nib
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import failure_cases  # noqa: E402
 from repro_format import (FIT_DECIMALS, REPRO_GROUPS, SUMMARY_FIELDS, fit_files, group_of, is_retired,  # noqa: E402
                            payload_names, write_columns)
 
@@ -547,6 +549,7 @@ def cmd_fits(args) -> None:
     for row in rows:
         by_pa[(row["pipeline"], row["acq"])] = row["rois"]
     live = live_algo_slugs()
+    failures = failure_cases.load()
     written = 0
     for group, mine in acquisitions_by_group(acqs).items():
         pipelines = drop_retired(sorted({p for p, a in by_pa if a in mine}), live,
@@ -555,16 +558,20 @@ def cmd_fits(args) -> None:
             # Don't overwrite a cohort's good payload with an empty one (no runs harvested for it yet).
             print(f"{group}: no runs on its acquisitions — left {payload_names(group)['repro']} as it is")
             continue
-        write_fits(group, mine, pipelines, by_pa)
+        write_fits(group, mine, pipelines, by_pa, failures)
         written += 1
     if not written:
         sys.exit("no harmonization runs to fit — nothing written.")
 
 
-def write_fits(group: str, acqs: dict[str, dict], pipelines: list[str], by_pa: dict) -> dict:
+def write_fits(group: str, acqs: dict[str, dict], pipelines: list[str], by_pa: dict,
+               failures: "dict | None" = None) -> dict:
     """Fit every comparison of one cohort (`acqs`) for `pipelines`; write results/<stem>.json and its
-    fit columns. Returns the index written."""
+    fit columns. Returns the index written. `failures` is the failure-case document
+    (scripts/failure_cases.py): a pair with a failure case on either side is not fitted but counted
+    in `n_failure`, so it is in no statistic."""
     plan = comparison_plan(acqs)
+    failed = failure_cases.keys(failures) if failures else set()
     names = payload_names(group)
 
     # The web reads pair membership and acquisition metadata from here rather than parsing ids.
@@ -583,9 +590,12 @@ def write_fits(group: str, acqs: dict[str, dict], pipelines: list[str], by_pa: d
         devs = {"test_retest": [], "inter_scanner": [], "inter_protocol": []}
         possible = {"test_retest": 0, "inter_scanner": 0, "inter_protocol": 0}
         rejected: list[dict] = []
-        no_recon = 0
+        no_recon = n_failure = 0
         for j, (cls, grp, key, a_id, b_id) in enumerate(plan):
             possible[cls] += 1
+            if (p, a_id) in failed or (p, b_id) in failed:
+                n_failure += 1              # a known-wrong map on one side: in no statistic
+                continue
             va, vb = by_pa.get((p, a_id)), by_pa.get((p, b_id))
             if not va or not vb:
                 no_recon += 1               # this pipeline failed to reconstruct one of the two
@@ -615,6 +625,7 @@ def write_fits(group: str, acqs: dict[str, dict], pipelines: list[str], by_pa: d
         summary["n_possible"].append(sum(possible.values()))
         summary["n_rejected"].append(len(rejected))
         summary["n_no_recon"].append(no_recon)
+        summary["n_failure"].append(n_failure)
         if rejected:
             rejected_by[p] = rejected
 
@@ -630,13 +641,18 @@ def write_fits(group: str, acqs: dict[str, dict], pipelines: list[str], by_pa: d
            "pipelines": pipelines,
            "summary": summary,
            "rejected": rejected_by,
+           # the failure cases this payload already leaves out, so the site need not mask them again
+           "failure_cases": sorted([{"pipeline": c["pipeline"], "acquisition": c["acquisition"],
+                                     "reason": c["reason"]} for c in (failures or {}).get("cases", [])
+                                    if c["pipeline"] in pipelines and c["acquisition"] in acqs],
+                                   key=lambda c: (c["pipeline"], c["acquisition"])),
            "fits": fits}
     (RESULTS / names["repro"]).write_text(json.dumps(out, separators=(",", ":")) + "\n")
-    poss, rej, nore = (sum(summary[f]) for f in ("n_possible", "n_rejected", "n_no_recon"))
+    poss, rej, nore, nfail = (sum(summary[f]) for f in ("n_possible", "n_rejected", "n_no_recon", "n_failure"))
     print(f"{group}: wrote {RESULTS / names['repro']} + {', '.join(f['file'] for f in fits['files'])} "
           f"({len(pipelines)} pipelines x {n_pairs} pairs)")
-    print(f"  pairs: {poss - rej - nore} kept of {poss} possible "
-          f"({rej} rejected fits, {nore} with no reconstruction)")
+    print(f"  pairs: {poss - rej - nore - nfail} kept of {poss} possible "
+          f"({rej} rejected fits, {nore} with no reconstruction, {nfail} on a failure case)")
     return out
 
 

@@ -15,7 +15,11 @@ Each index also carries its acquisitions' {subject, scanner, protocol, run} (fro
 scripts/datasets.json) and the per-subject registration targets, so the figures pair acquisitions
 from metadata rather than by parsing ids.
 
+Failure cases (results/failure_cases.json, scripts/failure_cases.py) get no values: they are in no
+regional figure.
+
 Usage: python scripts/gen_repro_regions.py [in=results/repro_rois.json] [out_dir=results]
+                                           [failure_cases=results/failure_cases.json]
 """
 import json, sys, math, os
 from collections import defaultdict
@@ -23,9 +27,12 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from repro_format import REPRO_GROUPS, group_of, is_retired, payload_names, write_columns  # noqa: E402
+import failure_cases  # noqa: E402
 
 IN = sys.argv[1] if len(sys.argv) > 1 else "results/repro_rois.json"
 OUT_DIR = Path(sys.argv[2] if len(sys.argv) > 2 else "results")
+FAILURES = failure_cases.load(sys.argv[3] if len(sys.argv) > 3 else None)
+FAILED = failure_cases.keys(FAILURES)
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(_ROOT, "web", "algorithms.json")
 REGISTRY = os.path.join(_ROOT, "scripts", "datasets.json")
@@ -57,6 +64,8 @@ for r in (runs_in.values() if isinstance(runs_in, dict) else runs_in):
         continue
     rs = r.get("roi_stats"); pipe = r.get("pipeline"); acq = r.get("acq")
     if not rs or not pipe or not acq:
+        continue
+    if (pipe, acq) in FAILED:
         continue
     if LIVE and not all(s in LIVE for s in pipe.split("+")):
         retired.update(s for s in pipe.split("+") if s not in LIVE)
@@ -118,8 +127,11 @@ for group in REPRO_GROUPS:
             grid[base + k] = r["m"].get(st)
     values = write_columns(OUT_DIR, [(names["regions_bin"], {"chi_ppb": grid})],
                            (len(pipes), len(acqs), len(structures)), {"chi_ppb": 1})
+    applied = sorted([{"pipeline": c["pipeline"], "acquisition": c["acquisition"], "reason": c["reason"]}
+                      for c in FAILURES["cases"] if c["acquisition"] in mine],
+                     key=lambda c: (c["pipeline"], c["acquisition"]))
     doc = {"group": group, "targets": targets, "acquisitions": acquisitions, "structures": structures,
-           "pipelines": pipes, "acqs": acqs, "values": values}
+           "pipelines": pipes, "acqs": acqs, "failure_cases": applied, "values": values}
     with open(OUT_DIR / names["regions"], "w") as fh:
         json.dump(doc, fh, separators=(",", ":"))
     print(f"{group}: wrote {OUT_DIR / names['regions']} + {names['regions_bin']}: {len(rows)} runs "

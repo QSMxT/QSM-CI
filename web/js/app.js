@@ -465,6 +465,18 @@ async function loadReproColumns(url, desc, fields) {
   }));
   return reproDecodeColumns(desc, buffers, fields);
 }
+// The failure cases (results/failure_cases.json) as failureCases.js failureIndex: fetched once and
+// shared by every page; an empty index when the file can't be read, so nothing is marked or masked.
+let _failures = null;
+function loadFailureCases() {
+  _failures ||= (async () => {
+    try {
+      const res = await fetch("results/failure_cases.json");
+      return failureIndex(res.ok ? await res.json() : {});
+    } catch (e) { console.error(e); return failureIndex({}); }
+  })();
+  return _failures;
+}
 async function _reproGroup(group) {
   const gs = await loadReproGroups();
   return gs.find((g) => g.id === group) || gs[0];
@@ -481,7 +493,16 @@ async function loadRepro({ fits = false, group } = {}) {
       index = res.ok ? await res.json() : {};
     } catch (e) { return {}; }
     if (!index || !index.fits) return {};
-    const data = reproFromIndex(index);
+    // Failure cases the payload does not leave out yet are masked from the fit columns, which the
+    // per-pipeline summary is then recomputed from: those columns are fetched up front even for the
+    // summary-only viewer (until the payload is regenerated with them applied).
+    const failures = await loadFailureCases();
+    let data = null;
+    if (reproFailuresPending(index, failures)) {
+      try { data = reproFromIndex(index, await loadReproColumns(G.repro, index.fits, ["slope", "ba_bias_ppm"]), failures); }
+      catch (e) { console.error(e); }
+    }
+    data ||= reproFromIndex(index, null, failures);
     data.group = data.group || id;
     _reproIndex.set(id, index);
     // Keep only pipelines whose every step is a live, visible method. The harvest (repro_eval.py) now
@@ -507,10 +528,10 @@ async function loadRepro({ fits = false, group } = {}) {
   if (!_reproFits.has(id)) _reproFits.set(id, (async () => {
     const data = await _repro.get(id);
     const index = _reproIndex.get(id);
-    if (!index) return data;
+    if (!index || data.fits) return data;
     try {
       const cols = await loadReproColumns(G.repro, index.fits, ["slope", "ba_bias_ppm"]);
-      data.fits = reproFromIndex(index, cols).fits;
+      data.fits = reproFromIndex(index, cols, await loadFailureCases()).fits;
     } catch (e) { console.error(e); }   // no fits: the views render as empty rather than wrong
     return data;
   })());
@@ -529,7 +550,7 @@ async function loadReproRegions({ group } = {}) {
       const res = await fetch(G.regions);
       const index = res.ok ? await res.json() : null;
       if (!index || !index.values) return { runs: {}, nRuns: 0 };
-      return reproRegionsFromIndex(index, await loadReproColumns(G.regions, index.values));
+      return reproRegionsFromIndex(index, await loadReproColumns(G.regions, index.values), await loadFailureCases());
     } catch (e) { console.error(e); return { runs: {}, nRuns: 0 }; }
   })());
   return _reproRegions.get(G.id);
@@ -778,5 +799,5 @@ function injectChrome() {
 document.addEventListener("DOMContentLoaded", injectChrome);
 
 // Exposed for module scripts (e.g. the NiiVue viewer, which must be a module for `import`).
-window.QSM = { GH, METRICS, METRIC_ORDER, STAGE_LABEL, loadRuns, loadAlgos, loadDatasets, loadRegistry, loadRepro, loadReproRegions, loadReproGroups, reproGroupOf, loadRunRegions, doiFor, val, fmt, fmtDuration, fmtBytes, metricCols, metricMeta, metricVal, metricColumns, robustRange, heatScale, heatText, REGION_ORDER,
+window.QSM = { GH, METRICS, METRIC_ORDER, STAGE_LABEL, loadRuns, loadAlgos, loadDatasets, loadRegistry, loadRepro, loadReproRegions, loadReproGroups, loadFailureCases, reproGroupOf, loadRunRegions, doiFor, val, fmt, fmtDuration, fmtBytes, metricCols, metricMeta, metricVal, metricColumns, robustRange, heatScale, heatText, REGION_ORDER,
   reproScannerLabel, reproScannerLong, reproScannerColour, reproProtoLabel, reproSubjectLabel, reproAcquisitions, reproSubjects, reproTargets };
