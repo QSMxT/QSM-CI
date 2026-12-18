@@ -20,6 +20,16 @@ if [ -f "$CFG" ]; then
     [ "$K" = depth ] && [ "$V" = "-1" ] && V=""   # -1: automatic, as LBV.m
     [ -n "$V" ] && grep -q -- "--$K" <<<"$HELP" && SET="$SET --$K $V"
   done
+  # offset_order: after background removal, subtract the least-squares polynomial of degree N
+  # over the mask from the local field, as `qsmxt run --bf-offset-order` (QSM.rs
+  # BgRemovalConfig::offset_order): a single echo's phase offset, which PDF, iSMV and LBV leave in.
+  # 0 (default): off. A qsmxt without the flag is an error, so the setting is never dropped.
+  V=$(jq -r '.offset_order // 0' "$CFG")
+  if [ "$V" != 0 ]; then
+    qsmxt bgremove lbv --help 2>/dev/null | grep -q -- '--bf-offset-order' \
+      || { echo "offset_order needs a qsmxt with bgremove lbv --bf-offset-order" >&2; exit 1; }
+    SET="$SET --bf-offset-order $V"
+  fi
 fi
 # erode_voxels: erode the mask by N voxels before background removal, as `qsmxt run
 # --bf-erode-voxels` does (the same 6-connected erosion); the field is left whole, and the local

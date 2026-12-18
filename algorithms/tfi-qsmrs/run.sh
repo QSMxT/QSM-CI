@@ -35,6 +35,16 @@ if [ -f "$CFG" ]; then
   HELP=$(qsmxt invert tfi --help 2>/dev/null || true)
   V=$(jq -r '.kernel // empty' "$CFG"); [ -n "$V" ] && grep -q -- '--kernel' <<<"$HELP" && SET="$SET --kernel $V"
   V=$(jq -r '.precision // empty' "$CFG"); [ -n "$V" ] && grep -q -- '--precision' <<<"$HELP" && SET="$SET --precision $V"
+  # offset_order: TFI's polynomial phase-offset term of degree N, solved with χ (QSM.rs
+  # TfiParams::offset_order, astewartau/QSM.rs#507): a single echo's phase offset, which TFI
+  # otherwise puts into χ. 0 (default): off. A qsmxt without the flag is an error, so the setting
+  # is never dropped.
+  V=$(jq -r '.offset_order // 0' "$CFG")
+  if [ "$V" != 0 ]; then
+    grep -q -- '--tfi-offset-order' <<<"$HELP" \
+      || { echo "offset_order needs a qsmxt with invert tfi --tfi-offset-order" >&2; exit 1; }
+    SET="$SET --tfi-offset-order $V"
+  fi
 fi
 
 # QSMxT after v10.0.0 runs TFI as the MEDI toolbox implements it (MEDI_L1 with a preconditioner,
