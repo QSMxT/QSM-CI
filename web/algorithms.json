@@ -1356,13 +1356,13 @@
       "parameters": [
         {
           "name": "alpha_l2",
-          "default": "3e-5",
+          "default": "6e-6",
           "description": "L2-stage TV weight"
         },
         {
           "name": "mu1_l2",
-          "default": "1e-2",
-          "description": "L2-stage gradient-consistency weight"
+          "default": "6e-4",
+          "description": "L2-stage gradient-consistency weight (default 100\u00b7alpha_l2)"
         },
         {
           "name": "max_iter_l1",
@@ -6287,13 +6287,13 @@
       "parameters": [
         {
           "name": "alpha_l2",
-          "default": "3e-5",
+          "default": "6e-6",
           "description": "L2-stage TV weight"
         },
         {
           "name": "mu1_l2",
-          "default": "1e-2",
-          "description": "L2-stage gradient-consistency weight"
+          "default": "6e-4",
+          "description": "L2-stage gradient-consistency weight (default 100\u00b7alpha_l2)"
         },
         {
           "name": "max_iter_l1",

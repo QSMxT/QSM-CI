@@ -16,8 +16,8 @@ qsmxt invert hdqsm /input/localfield.nii.gz -m /input/mask.nii.gz -o /output/chi
 
 | parameter | default | description |
 |---|---|---|
-| `alpha_l2` | 1e-4 | L2-stage TV weight |
-| `mu1_l2` | 1e-2 | L2-stage gradient-consistency weight |
+| `alpha_l2` | 6e-6 | L2-stage TV weight |
+| `mu1_l2` | 6e-4 | L2-stage gradient-consistency weight (default 100·alpha_l2) |
 | `max_iter_l1` | 20 | stage-1 (L1) iterations |
 | `max_iter_l2` | 80 | stage-2 (L2) iterations |
 
