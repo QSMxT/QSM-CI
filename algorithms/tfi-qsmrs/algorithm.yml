@@ -63,6 +63,9 @@ parameters:
 - name: precision
   default: double
   description: parity switch, arithmetic (double, or single as MEDI_L1.m runs)
+- name: offset_order
+  default: 0
+  description: "degree (0-3) of TFI's polynomial phase-offset term, solved with chi, for single-echo fields (QSM.rs TfiParams::offset_order, astewartau/QSM.rs#507; 0 = off; needs a qsmxt that has --tfi-offset-order)"
 
 # Parameter-tuning provenance (from the Bunya sweep). status: stale = re-sweep needed.
 tuning:

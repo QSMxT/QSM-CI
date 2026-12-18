@@ -2140,6 +2140,11 @@
           "name": "radius",
           "default": 5.0,
           "description": "SMV kernel radius (mm)"
+        },
+        {
+          "name": "offset_order",
+          "default": 0,
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": []
@@ -2493,6 +2498,11 @@
           "name": "erode_voxels",
           "default": 0,
           "description": "erode the brain mask by this many voxels (6-connected) before background removal, as qsmxt run --bf-erode-voxels; the field is left whole (uses qsmxt mask erode, also in v11.0.0)"
+        },
+        {
+          "name": "offset_order",
+          "default": 0,
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": []
@@ -3314,6 +3324,11 @@
           "name": "erode_voxels",
           "default": 0,
           "description": "erode the brain mask by this many voxels (6-connected) before background removal, as qsmxt run --bf-erode-voxels; the field is left whole (uses qsmxt mask erode, also in v11.0.0)"
+        },
+        {
+          "name": "offset_order",
+          "default": 0,
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": []
@@ -4448,6 +4463,11 @@
           "name": "precision",
           "default": "double",
           "description": "parity switch, arithmetic (double, or single as MEDI_L1.m runs)"
+        },
+        {
+          "name": "offset_order",
+          "default": 0,
+          "description": "degree (0-3) of TFI's polynomial phase-offset term, solved with chi, for single-echo fields (QSM.rs TfiParams::offset_order, astewartau/QSM.rs#507; 0 = off; needs a qsmxt that has --tfi-offset-order)"
         }
       ],
       "ci_notes": []
@@ -5381,6 +5401,11 @@
           "name": "radius",
           "default": 5.0,
           "description": "SMV kernel radius (mm)"
+        },
+        {
+          "name": "offset_order",
+          "default": 0,
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": [],
@@ -5788,6 +5813,11 @@
           "name": "erode_voxels",
           "default": 0,
           "description": "erode the brain mask by this many voxels (6-connected) before background removal, as qsmxt run --bf-erode-voxels; the field is left whole (uses qsmxt mask erode, also in v11.0.0)"
+        },
+        {
+          "name": "offset_order",
+          "default": 0,
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": [],
@@ -5863,6 +5893,11 @@
           "name": "erode_voxels",
           "default": 0,
           "description": "erode the brain mask by this many voxels (6-connected) before background removal, as qsmxt run --bf-erode-voxels; the field is left whole (uses qsmxt mask erode, also in v11.0.0)"
+        },
+        {
+          "name": "offset_order",
+          "default": 0,
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": [],
@@ -5927,6 +5962,11 @@
           "name": "erode_voxels",
           "default": 0,
           "description": "erode the brain mask by this many voxels (6-connected) before background removal, as qsmxt run --bf-erode-voxels; the field is left whole (uses qsmxt mask erode, also in v11.0.0)"
+        },
+        {
+          "name": "offset_order",
+          "default": 0,
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": [],
@@ -6281,6 +6321,11 @@
           "name": "precision",
           "default": "double",
           "description": "parity switch, arithmetic (double, or single as MEDI_L1.m runs)"
+        },
+        {
+          "name": "offset_order",
+          "default": 0,
+          "description": "degree (0-3) of TFI's polynomial phase-offset term, solved with chi, for single-echo fields (QSM.rs TfiParams::offset_order, astewartau/QSM.rs#507; 0 = off; needs a qsmxt that has --tfi-offset-order)"
         }
       ],
       "ci_notes": [],

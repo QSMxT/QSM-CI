@@ -19,5 +19,6 @@ qsmxt bgremove ismv /input/totalfield.nii.gz -m /input/mask.nii.gz -o /output/lo
 | `tol` | 1e-6 | tolerance |
 | `max_iter` | 50 | iterations |
 | `radius` | 5.0 | SMV kernel radius (mm) |
+| `offset_order` | 0 | after background removal, subtract the least-squares polynomial of this degree (0–3) over the mask from the local field (`qsmxt run --bf-offset-order`): a single echo's phase offset |
 
 _Citations/DOIs are auto-generated best-effort references and should be verified._
