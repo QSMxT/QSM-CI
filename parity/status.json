@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated": "2026-12-14",
+ "generated": "2026-12-18",
  "default_track": "released",
  "badges": "https://qsmxt.github.io/QSM-CI/parity/badges/",
  "tracks": {
@@ -19,9 +19,12 @@
     "commit": "13edc2b213b37863151d729d2d00dd37773d266a"
    },
    "stale": [
-    "toolbox-pipeline-qsmart"
+    "toolbox-pipeline-qsmart",
+    "hdqsm"
    ],
-   "rerun": [],
+   "rerun": [
+    "hdqsm"
+   ],
    "pairs": [
     {
      "pair": "qsmart",
@@ -3290,7 +3293,7 @@
      "reference": "hdqsm",
      "candidate": "hdqsm-qsmrs",
      "enabled": true,
-     "state": "current",
+     "state": "stale",
      "anchor": "pair-hdqsm",
      "datasets": [
       {
@@ -3313,9 +3316,11 @@
         "dice": null,
         "release": "v13.2.0"
        },
-       "rerun": false,
-       "stale": false,
-       "reasons": []
+       "rerun": true,
+       "stale": true,
+       "reasons": [
+        "the pair's settings or limits for this dataset changed since"
+       ]
       },
       {
        "dataset": "sim",
@@ -3337,15 +3342,18 @@
         "dice": null,
         "release": "v13.2.0"
        },
-       "rerun": false,
-       "stale": false,
-       "reasons": []
+       "rerun": true,
+       "stale": true,
+       "reasons": [
+        "the pair's settings or limits for this dataset changed since"
+       ]
       }
      ],
+     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=hdqsm -f dataset=configured -f qsmxt_release=v13.2.0",
      "badge": {
-      "kind": "current",
-      "message": "0.0015 % \u00b7 v13.2.0",
-      "color": "brightgreen"
+      "kind": "stale",
+      "message": "stale \u00b7 v13.2.0",
+      "color": "orange"
      }
     },
     {
@@ -3706,6 +3714,18 @@
     {
      "qsmxt": {
       "ref": "main",
+      "commit": "7464df9afb8c53911b88426503818229ec47ec66"
+     },
+     "qsmrs": {
+      "version": null,
+      "commit": "631f4f0903ecfb0df32f4edbbf0fc994700e359e"
+     },
+     "checks": 2,
+     "date": "2026-12-18T15:49:04Z"
+    },
+    {
+     "qsmxt": {
+      "ref": "main",
       "commit": "a2c72cdf3a012aaa8d5ed35b257db2465a8e5220"
      },
      "qsmrs": {
@@ -3736,7 +3756,7 @@
       "version": null,
       "commit": "13edc2b213b37863151d729d2d00dd37773d266a"
      },
-     "checks": 92,
+     "checks": 90,
      "date": "2026-12-07T02:46:00Z"
     },
     {
@@ -3811,7 +3831,6 @@
     "fansi-nltgv",
     "l1qsm",
     "whqsm",
-    "hdqsm",
     "resharp",
     "pdf",
     "lbv",
@@ -3848,7 +3867,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/config.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -3872,7 +3892,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/config.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -3913,7 +3934,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 8e8fab8 (15 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked ed45cf2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 8e8fab8 (21 commits)"
        ]
       },
       {
@@ -3937,7 +3959,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 8e8fab8 (15 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked ed45cf2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 8e8fab8 (21 commits)"
        ]
       }
      ],
@@ -3978,7 +4001,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/inversion/medi.rs`, `src/pipeline/bg_removal.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -4002,7 +4026,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/inversion/medi.rs`, `src/pipeline/bg_removal.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -4043,7 +4068,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/bg_removal.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -4084,7 +4110,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -4108,7 +4135,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -4149,7 +4177,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/inversion/medi.rs`, `src/inversion/tfi.rs`, `src/pipeline/inversion.rs`, `src/utils/multi_echo.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -4173,7 +4202,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/inversion/medi.rs`, `src/inversion/tfi.rs`, `src/pipeline/inversion.rs`, `src/utils/multi_echo.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -4214,7 +4244,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/compose.rs`, `crates/qsmxt-engine/src/config/dependencies.rs`, `crates/qsmxt-engine/src/dicom/classify.rs` \u2026 since the checked e76b026 (18 commits)"
+        "QSM.rs main changed `src/pipeline/bg_removal.rs`, `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs`, `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs`, `crates/qsmxt-engine/src/cache.rs` \u2026 since the checked e76b026 (24 commits)"
        ]
       }
      ],
@@ -4255,7 +4286,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/compose.rs`, `crates/qsmxt-engine/src/config/dependencies.rs`, `crates/qsmxt-engine/src/dicom/classify.rs` \u2026 since the checked e76b026 (18 commits)"
+        "QSM.rs main changed `src/pipeline/bg_removal.rs`, `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs`, `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs`, `crates/qsmxt-engine/src/cache.rs` \u2026 since the checked e76b026 (24 commits)"
        ]
       }
      ],
@@ -4296,7 +4328,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/compose.rs`, `crates/qsmxt-engine/src/config/dependencies.rs`, `crates/qsmxt-engine/src/dicom/classify.rs` \u2026 since the checked e76b026 (18 commits)"
+        "QSM.rs main changed `src/pipeline/bg_removal.rs`, `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs`, `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs`, `crates/qsmxt-engine/src/cache.rs` \u2026 since the checked e76b026 (24 commits)"
        ]
       }
      ],
@@ -4337,7 +4370,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/compose.rs`, `crates/qsmxt-engine/src/config/dependencies.rs`, `crates/qsmxt-engine/src/dicom/classify.rs` \u2026 since the checked e76b026 (18 commits)"
+        "QSM.rs main changed `src/pipeline/bg_removal.rs`, `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs`, `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs`, `crates/qsmxt-engine/src/cache.rs` \u2026 since the checked e76b026 (24 commits)"
        ]
       }
      ],
@@ -4378,7 +4412,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/compose.rs`, `crates/qsmxt-engine/src/config/dependencies.rs`, `crates/qsmxt-engine/src/dicom/classify.rs` \u2026 since the checked e76b026 (18 commits)"
+        "QSM.rs main changed `src/pipeline/bg_removal.rs`, `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs`, `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs`, `crates/qsmxt-engine/src/cache.rs` \u2026 since the checked e76b026 (24 commits)"
        ]
       }
      ],
@@ -4419,7 +4454,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/compose.rs`, `crates/qsmxt-engine/src/config/dependencies.rs`, `crates/qsmxt-engine/src/dicom/classify.rs` \u2026 since the checked e76b026 (18 commits)"
+        "QSM.rs main changed `src/pipeline/bg_removal.rs`, `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs`, `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs`, `crates/qsmxt-engine/src/cache.rs` \u2026 since the checked e76b026 (24 commits)"
        ]
       }
      ],
@@ -4460,7 +4496,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/compose.rs`, `crates/qsmxt-engine/src/config/dependencies.rs`, `crates/qsmxt-engine/src/dicom/classify.rs` \u2026 since the checked e76b026 (18 commits)"
+        "QSM.rs main changed `src/pipeline/bg_removal.rs`, `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs`, `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs`, `crates/qsmxt-engine/src/cache.rs` \u2026 since the checked e76b026 (24 commits)"
        ]
       }
      ],
@@ -4501,7 +4538,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/field_mapping.rs`, `src/utils/multi_echo.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -4525,7 +4563,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/field_mapping.rs`, `src/utils/multi_echo.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -4566,7 +4605,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -4607,7 +4647,7 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -4648,7 +4688,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/inversion/medi.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -4689,7 +4730,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/inversion/medi.rs`, `src/utils/multi_echo.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -4730,7 +4772,7 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -4771,7 +4813,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -4795,7 +4838,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -4836,7 +4880,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -4860,7 +4905,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -4901,7 +4947,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -4925,7 +4972,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -4966,7 +5014,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -4990,7 +5039,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -5031,7 +5081,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -5055,7 +5106,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -5096,7 +5148,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked a2c72cd (14 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked ed45cf2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked a2c72cd (20 commits)"
        ]
       },
       {
@@ -5120,7 +5173,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked a2c72cd (14 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked ed45cf2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked a2c72cd (20 commits)"
        ]
       }
      ],
@@ -5161,7 +5215,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/bg_removal.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -5185,7 +5240,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/bg_removal.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -5226,7 +5282,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/inversion/medi.rs`, `src/pipeline/bg_removal.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -5250,7 +5307,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/inversion/medi.rs`, `src/pipeline/bg_removal.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -5291,7 +5349,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/inversion/medi.rs`, `src/pipeline/bg_removal.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -5315,7 +5374,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/inversion/medi.rs`, `src/pipeline/bg_removal.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -5356,7 +5416,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/inversion/medi.rs`, `src/pipeline/bg_removal.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -5380,7 +5441,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/inversion/medi.rs`, `src/pipeline/bg_removal.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -5421,7 +5483,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/field_mapping.rs`, `src/utils/multi_echo.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -5445,7 +5508,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/field_mapping.rs`, `src/utils/multi_echo.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -5486,7 +5550,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/field_mapping.rs`, `src/utils/multi_echo.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -5510,7 +5575,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/field_mapping.rs`, `src/utils/multi_echo.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -5551,7 +5617,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/stages/inversion.rs` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -5575,7 +5642,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/stages/inversion.rs` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -5616,7 +5684,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 8e8fab8 (15 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked ed45cf2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 8e8fab8 (21 commits)"
        ]
       },
       {
@@ -5640,7 +5709,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 8e8fab8 (15 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked ed45cf2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 8e8fab8 (21 commits)"
        ]
       }
      ],
@@ -5681,7 +5751,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -5722,7 +5793,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -5763,7 +5835,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -5787,7 +5860,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -5828,7 +5902,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -5852,7 +5927,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -5893,7 +5969,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -5917,7 +5994,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -5958,7 +6036,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -5982,7 +6061,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -6023,7 +6103,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -6047,7 +6128,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -6088,7 +6170,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -6112,7 +6195,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -6153,7 +6237,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/bg_removal.rs`, `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -6177,7 +6262,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/bg_removal.rs`, `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -6218,7 +6304,7 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -6259,7 +6345,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -6283,7 +6370,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -6324,7 +6412,7 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -6365,7 +6453,7 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -6406,7 +6494,7 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -6447,7 +6535,7 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -6471,7 +6559,7 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -6512,7 +6600,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -6536,7 +6625,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -6577,7 +6667,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -6601,7 +6692,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -6642,7 +6734,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -6666,7 +6759,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -6707,7 +6801,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -6731,7 +6826,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -6772,7 +6868,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -6796,7 +6893,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -6837,7 +6935,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -6861,7 +6960,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -6902,7 +7002,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -6926,7 +7027,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -6967,7 +7069,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -6991,7 +7094,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -7032,7 +7136,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -7056,7 +7161,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -7097,7 +7203,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -7121,7 +7228,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/inversion.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -7138,63 +7246,58 @@
      "reference": "hdqsm",
      "candidate": "hdqsm-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-hdqsm",
      "datasets": [
       {
        "dataset": "s002001-site1-achieva-bridge-run1",
        "last": {
-        "date": "2026-12-07T02:46:00Z",
+        "date": "2026-12-18T15:49:04Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47717420887",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50330786047",
         "qsmrs": {
-         "ref": "main",
-         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+         "ref": "631f4f0903ecfb0df32f4edbbf0fc994700e359e",
+         "commit": "631f4f0903ecfb0df32f4edbbf0fc994700e359e",
          "version": null
         },
         "qsmxt": {
-         "commit": "57db2cd7d78143391d2a3c6016a7815970a1c133"
+         "commit": "7464df9afb8c53911b88426503818229ec47ec66"
         },
         "nrmse": 0.0008301321950964147,
         "max_abs": 1.0967254638671875e-05,
         "correlation": 0.9999999999887252,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       },
       {
        "dataset": "sim",
        "last": {
-        "date": "2026-12-07T02:46:00Z",
+        "date": "2026-12-18T15:49:04Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/47717420887",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50330786047",
         "qsmrs": {
-         "ref": "main",
-         "commit": "13edc2b213b37863151d729d2d00dd37773d266a",
+         "ref": "631f4f0903ecfb0df32f4edbbf0fc994700e359e",
+         "commit": "631f4f0903ecfb0df32f4edbbf0fc994700e359e",
          "version": null
         },
         "qsmxt": {
-         "commit": "57db2cd7d78143391d2a3c6016a7815970a1c133"
+         "commit": "7464df9afb8c53911b88426503818229ec47ec66"
         },
         "nrmse": 0.0014815453101545025,
         "max_abs": 0.00011420249938964844,
         "correlation": 0.999999999939119,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=hdqsm -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "stale",
-      "message": "stale \u00b7 7 Dec",
-      "color": "orange"
+      "kind": "current",
+      "message": "0.0015 % \u00b7 18 Dec",
+      "color": "brightgreen"
      }
     },
     {
@@ -7227,7 +7330,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/bg_removal.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -7251,7 +7355,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/bg_removal.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -7292,7 +7397,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/bg_removal.rs`, `src/utils/multi_echo.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -7316,7 +7422,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/bg_removal.rs`, `src/utils/multi_echo.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -7357,7 +7464,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/bg_removal.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       },
       {
@@ -7381,7 +7489,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 57db2cd (19 commits)"
+        "QSM.rs main changed `src/pipeline/bg_removal.rs` since the checked 13edc2b (8 commits)",
+        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs` since the checked 57db2cd (25 commits)"
        ]
       }
      ],
@@ -7422,7 +7531,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 8e8fab8 (15 commits)"
+        "QSM.rs main changed `src/inversion/medi.rs`, `src/inversion/tfi.rs`, `src/pipeline/inversion.rs`, `src/utils/multi_echo.rs` since the checked ed45cf2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 8e8fab8 (21 commits)"
        ]
       },
       {
@@ -7446,7 +7556,8 @@
        },
        "stale": true,
        "reasons": [
-        "QSMxT main changed `Cargo.lock` since the checked 8e8fab8 (15 commits)"
+        "QSM.rs main changed `src/inversion/medi.rs`, `src/inversion/tfi.rs`, `src/pipeline/inversion.rs`, `src/utils/multi_echo.rs` since the checked ed45cf2 (7 commits)",
+        "QSMxT main changed `Cargo.lock` since the checked 8e8fab8 (21 commits)"
        ]
       }
      ],
