@@ -1791,6 +1791,10 @@ pairs:
     # Limits: derived (scripts/parity.py), with max/p99 |Δ| ~10× (the originals iterate in single
     # precision through MKL's FFTs, which may round differently on another CPU; Ashley, 2026-10-31).
     # What remains is single vs double precision (HD-QSM works in ppm: no γ).
+    # The original runs with recon.m's own alpha_l2 3e-5 (QSM.rs's default when it was compiled);
+    # QSM.rs's default is 6e-6 since astewartau/QSM.rs#512, so the port is set back to 3e-5
+    # (docs/parity.md, "Matched settings": originals always run with their own defaults).
+    candidate_set: { alpha_l2: 3e-5, mu1_l2: 3e-3 }
     qsmrs_paths: [src/constants.rs, src/fft.rs, src/grid.rs, src/inversion/admm.rs,
                   src/inversion/hdqsm.rs, src/kernels/, src/pipeline/inversion.rs,
                   src/pipeline/rules.rs, src/utils/gradient.rs, src/utils/mask.rs,

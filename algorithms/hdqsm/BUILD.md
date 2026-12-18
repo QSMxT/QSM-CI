@@ -43,8 +43,11 @@ As `HDQSM.m`'s usage example (L27-34):
 - **`kernel`:** HD-QSM ships none; it is FANSI's `dipole_kernel_angulated(N, voxel_size, B0_dir)`,
   since `HDQSM.m` is "based on" FANSI.
 - **`alphaL2`, `mu1L2`:** `HDQSM.m` has no default. The example uses `10^-4.785` and `10·alphaL2`;
-  `recon.m` uses QSM.rs's `HdQsmParams` (3e-5, `100·alphaL2`), because with a ratio of 10 the ADMM
-  diverges on in vivo scans at the `alphaL2` that suits them, in `HDQSM.m` as in the port.
+  `recon.m` uses 3e-5 and `100·alphaL2`, QSM.rs's `HdQsmParams` default when it was compiled,
+  because with a ratio of 10 the ADMM diverges on in vivo scans at the `alphaL2` that suits them, in
+  `HDQSM.m` as in the port. These are this original's own defaults and stay when QSM.rs's default
+  changes (6e-6 since astewartau/QSM.rs#512): the `hdqsm` parity pair sets the port to 3e-5
+  ([`docs/parity.md`](../../docs/parity.md), "Matched settings").
 - Everything else is `HDQSM.m`'s own: 20 L1 and 80 L2 iterations, `tol_update` 1e-2 (the code; its
   header says 1.0), `mu1L1 = sqrt(mu1L2)`, `alphaL1 = sqrt(alphaL2)`, `mu2` 1.
 
