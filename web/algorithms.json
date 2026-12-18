@@ -5414,7 +5414,8 @@
       "preset": {
         "variant": "qsmjl",
         "tol": "1e-3",
-        "max_iter": "500"
+        "max_iter": "500",
+        "offset_order": "0"
       }
     },
     {
@@ -5973,7 +5974,8 @@
       "variant_of": "pdf-qsmrs",
       "repro_only": true,
       "preset": {
-        "n_cg": "300"
+        "n_cg": "300",
+        "offset_order": "0"
       }
     },
     {
@@ -6083,7 +6085,7 @@
     },
     {
       "slug": "whqsm-qsmrs.flatinmask",
-      "name": "WH-QSM (QSM.rs) \u00b7 flat weight in the mask",
+      "name": "WH-QSM (QSM.rs) \u00b7 flat weight in the mask, \u03b11 6e-4",
       "stage": "dipole",
       "inputs": [
         "localfield",
@@ -6146,7 +6148,9 @@
       "variant_of": "whqsm-qsmrs",
       "repro_only": true,
       "preset": {
-        "weight": "flat-in-mask"
+        "weight": "flat-in-mask",
+        "alpha1": "6e-4",
+        "mu1": "6e-2"
       }
     },
     {
@@ -6333,7 +6337,8 @@
       "repro_only": true,
       "preset": {
         "kernel": "original",
-        "precision": "single"
+        "precision": "single",
+        "offset_order": "0"
       }
     },
     {
