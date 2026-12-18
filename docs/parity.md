@@ -145,6 +145,13 @@ as an option next to its default (`candidate_set: {variant: qsmjl}`, passed on b
 `run.sh`). For a Julia original they are its README's "QSM.rs-matched" column. Only the pair's own
 method gets them; prefix steps run with their defaults.
 
+**An original always runs with its own defaults.** Some originals (`hdqsm`) took a value from
+QSM.rs's default when they were built. When QSM.rs's default changes later, the original is not
+rebuilt. The pair's `candidate_set` instead sets the port's parameter to the original's value, so
+the two still compute the same thing; the port's new default is measured elsewhere (QSM.rs's PR
+and the scoring). Example: HD-QSM's `alpha_l2` moved to 6e-6 in astewartau/QSM.rs#512, and the
+`hdqsm` pair passes `alpha_l2: 3e-5, mu1_l2: 3e-3`, the values `recon.m` was compiled with.
+
 `reference_env` / `candidate_env` (per pair, or per dataset) are environment variables for that
 side's own method (`qsm-ci run --env NAME=VALUE`), for a switch the original's code reads that is no
 `--set` parameter. The DECOMPOSE reference fits only a central box with `DECOMPOSE_CROPBOX=32`, as

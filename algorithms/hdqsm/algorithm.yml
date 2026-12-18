@@ -39,7 +39,8 @@ fidelity:
   result: pass
   report: algorithms/hdqsm/fidelity/REPORT.md
 # HDQSM.m's own defaults where it has them; alpha_l2 and mu1_l2 (no default in HDQSM.m) are QSM.rs's
-# HdQsmParams. See BUILD.md and recon.m.
+# HdQsmParams default when recon.m was compiled (3e-5); they stay when QSM.rs's default changes.
+# See BUILD.md and recon.m.
 parameters:
 - name: alpha_l2
   default: 3e-5
