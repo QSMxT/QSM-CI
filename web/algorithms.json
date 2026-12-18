@@ -5424,7 +5424,8 @@
       "preset": {
         "variant": "qsmjl",
         "tol": "1e-3",
-        "max_iter": "500"
+        "max_iter": "500",
+        "offset_order": "0"
       }
     },
     {
@@ -5983,7 +5984,8 @@
       "variant_of": "pdf-qsmrs",
       "repro_only": true,
       "preset": {
-        "n_cg": "300"
+        "n_cg": "300",
+        "offset_order": "0"
       }
     },
     {
@@ -6256,6 +6258,68 @@
       }
     },
     {
+      "slug": "hdqsm-qsmrs.al2-6e-6",
+      "name": "HD-QSM (QSM.rs) \u00b7 \u03b1_l2 6e-6",
+      "stage": "dipole",
+      "inputs": [
+        "localfield",
+        "mask",
+        "params",
+        "magnitude"
+      ],
+      "domain": "qsm",
+      "engine": "QSMxT / QSM.rs",
+      "algorithm": "hdqsm",
+      "language": "Rust",
+      "family": "iterative",
+      "learning": "none",
+      "description": "Hybrid data-fidelity QSM: a two-stage linear inversion where an L1 stage produces a discrepancy map that reweights a second L2 stage.",
+      "citation": "Lambert et al., Magn Reson Med 2022",
+      "doi": "10.1002/mrm.29218",
+      "code_url": "https://github.com/astewartau/QSM.rs",
+      "license": "MIT",
+      "authors": [
+        "Mathias Lambert",
+        "Cristian Tejos",
+        "Christian Langkammer",
+        "Carlos Milovic"
+      ],
+      "parameters": [
+        {
+          "name": "alpha_l2",
+          "default": "3e-5",
+          "description": "L2-stage TV weight"
+        },
+        {
+          "name": "mu1_l2",
+          "default": "1e-2",
+          "description": "L2-stage gradient-consistency weight"
+        },
+        {
+          "name": "max_iter_l1",
+          "default": 20,
+          "description": "stage-1 (L1) iterations"
+        },
+        {
+          "name": "max_iter_l2",
+          "default": 80,
+          "description": "stage-2 (L2) iterations"
+        },
+        {
+          "name": "tol_update",
+          "default": "1e-2",
+          "description": "stage-2 stopping tolerance on the relative update (%)"
+        }
+      ],
+      "ci_notes": [],
+      "variant_of": "hdqsm-qsmrs",
+      "repro_only": true,
+      "preset": {
+        "alpha_l2": "6e-6",
+        "mu1_l2": "6e-4"
+      }
+    },
+    {
       "slug": "tfi-qsmrs.parity",
       "name": "TFI (QSM.rs) \u00b7 MEDI parity",
       "stage": "bfr+dipole",
@@ -6355,7 +6419,8 @@
       "repro_only": true,
       "preset": {
         "kernel": "original",
-        "precision": "single"
+        "precision": "single",
+        "offset_order": "0"
       }
     },
     {
@@ -6434,6 +6499,51 @@
         "reference_divergence": "true",
         "reference_edge_erosion": "true",
         "reference_output_box": "true"
+      }
+    },
+    {
+      "slug": "nltv-qsmrs.wte1",
+      "name": "NLTV (QSM.rs) \u00b7 \u03bb per acquisition (6e-5 \u00d7 median W \u00d7 TE1 in ms)",
+      "stage": "dipole",
+      "inputs": [
+        "localfield",
+        "mask",
+        "params",
+        "magnitude"
+      ],
+      "domain": "qsm",
+      "engine": "QSMxT / QSM.rs",
+      "algorithm": "nltv",
+      "language": "Rust",
+      "family": "iterative",
+      "learning": "none",
+      "description": "Nonlocal Total Variation regularized inversion.",
+      "citation": "Kames et al., NeuroImage 2018",
+      "doi": "10.1016/j.neuroimage.2017.11.018",
+      "code_url": "https://github.com/astewartau/QSM.rs",
+      "license": "MIT",
+      "authors": [
+        "Christian Kames",
+        "Vanessa Wiggermann",
+        "Alexander Rauscher"
+      ],
+      "parameters": [
+        {
+          "name": "lambda",
+          "default": "1e-3",
+          "description": "regularization"
+        },
+        {
+          "name": "max_iter",
+          "default": 250,
+          "description": "iterations"
+        }
+      ],
+      "ci_notes": [],
+      "variant_of": "nltv-qsmrs",
+      "repro_only": true,
+      "preset": {
+        "lambda": "per acquisition"
       }
     },
     {

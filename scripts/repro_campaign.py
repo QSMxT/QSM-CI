@@ -3,7 +3,9 @@
 load() reads and checks it. derive() turns the discovered submissions into the campaign's matrix for
 pipeline.py: the listed methods, plus each parity version as its own entry (the base submission with
 a fixed `preset`, which run_algo passes like --set overrides), with a field-mapping variant's `chain`
-attached. manifest_entries() gives gen_manifest.py the parity versions' web/algorithms.json entries.
+attached. A variant's `per_acquisition` values join its preset for the acquisition being run; on an
+acquisition they don't list, the variant is left out. manifest_entries() gives gen_manifest.py the
+parity versions' web/algorithms.json entries.
 """
 from __future__ import annotations
 
@@ -49,6 +51,13 @@ def load(path: Path = CAMPAIGN, algorithms: Path = ROOT / "algorithms") -> dict:
         for k in d.get("set") or {}:
             if k not in declared:
                 problems.append(f"variant {v}: {base} declares no parameter {k!r}")
+        for k, by_acq in (d.get("per_acquisition") or {}).items():
+            if k not in declared:
+                problems.append(f"variant {v}: {base} declares no parameter {k!r}")
+            if not isinstance(by_acq, dict) or not by_acq:
+                problems.append(f"variant {v}: per_acquisition {k} must map acquisitions to values")
+            if k in (d.get("set") or {}):
+                problems.append(f"variant {v}: {k!r} is in both set and per_acquisition")
         if not d.get("label"):
             problems.append(f"variant {v}: needs a label")
         chain = d.get("chain")
@@ -71,10 +80,12 @@ def load(path: Path = CAMPAIGN, algorithms: Path = ROOT / "algorithms") -> dict:
     return c
 
 
-def derive(algos: list[dict], campaign: dict, part: str = "all") -> list[dict]:
+def derive(algos: list[dict], campaign: dict, part: str = "all",
+           acquisition: "str | None" = None) -> list[dict]:
     """The matrix's submissions: the campaign's methods and parity versions, from the discovered
     `algos`. `part` cpu leaves out the gpu methods; gpu keeps the upstream stages and only the gpu
-    dipoles (and no spans); all keeps everything."""
+    dipoles (and no spans); all keeps everything. A variant with `per_acquisition` values runs only
+    on an `acquisition` they list."""
     by = {a["slug"]: a for a in algos}
     methods = {s for slugs in (campaign.get("methods") or {}).values() for s in slugs}
     gpu = set(campaign.get("gpu") or [])
@@ -83,8 +94,13 @@ def derive(algos: list[dict], campaign: dict, part: str = "all") -> list[dict]:
         base = by.get(d["base"])
         if base is None:
             continue
+        per_acq = d.get("per_acquisition") or {}
+        if per_acq and not all(acquisition in by_acq for by_acq in per_acq.values()):
+            print(f"[campaign] {v}: no per-acquisition value for {acquisition}; left out")
+            continue
+        preset = {**(d.get("set") or {}), **{k: by_acq[acquisition] for k, by_acq in per_acq.items()}}
         a = {**base, "slug": v, "name": f"{base['name']} · {d['label']}",
-             "preset": {k: _value(x) for k, x in (d.get("set") or {}).items()}}
+             "preset": {k: _value(x) for k, x in preset.items()}}
         if d.get("chain") is not None:
             a["chain"] = {k: set(d["chain"].get(k) or []) for k in CHAIN_KEYS}
         out.append(a)
@@ -106,7 +122,8 @@ def derive(algos: list[dict], campaign: dict, part: str = "all") -> list[dict]:
 
 def manifest_entries(base_entries: dict, campaign: dict) -> list[dict]:
     """web/algorithms.json entries for the parity versions: the base's entry under the variant's slug
-    and name, marked `variant_of` its base with the `preset` it runs and `repro_only`."""
+    and name, marked `variant_of` its base with the `preset` it runs and `repro_only` (a
+    per-acquisition value shows as "per acquisition")."""
     out = []
     for v, d in (campaign.get("variants") or {}).items():
         base = base_entries.get(d["base"])
@@ -114,5 +131,6 @@ def manifest_entries(base_entries: dict, campaign: dict) -> list[dict]:
             continue
         out.append({**base, "slug": v, "name": f"{base['name']} · {d['label']}",
                     "variant_of": d["base"], "repro_only": True,
-                    "preset": {k: _value(x) for k, x in (d.get("set") or {}).items()}})
+                    "preset": {**{k: _value(x) for k, x in (d.get("set") or {}).items()},
+                               **{k: "per acquisition" for k in d.get("per_acquisition") or {}}}})
     return out
