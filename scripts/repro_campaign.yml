@@ -11,7 +11,8 @@
 #            pair's candidate_set in parity/thresholds.yml, plus the original's reference values from
 #            QSM.rs's advice rules; Recommended and Required rules win over both). Only where that
 #            differs from the base's defaults. A variant of a field-mapping method enters the matrix
-#            only through its `chain`.
+#            only through its `chain`. `per_acquisition` gives a parameter one value per acquisition
+#            (the variant runs only on the acquisitions it lists).
 # Left out as duplicates of the default (v11 results identical in every run): RESHARP's authors'
 # radius 3 mm and iLSQR's STI Suite padding 12 mm are QSM.rs's defaults since v0.41.0.
 # Left out after a look at the results: QSM.jl's SHARP (sharp-qsmrs with variant qsmjl) erodes so
@@ -109,6 +110,12 @@ variants:
     # α1 6e-4 (μ1 = 100·α1, as the defaults pair them): the base's 2e-4 under-regularises; 6e-4 gave
     # the best XSIM on the simulated head after V-SHARP, iSMV, LBV and PDF.
     set: {weight: flat-in-mask, alpha1: 6e-4, mu1: 6e-2}
+  hdqsm-qsmrs.al2-6e-6:
+    base: hdqsm-qsmrs
+    label: α_l2 6e-6
+    # The base's α_l2 3e-5 over-smooths; 6e-6 (μ1_l2 = 100·α_l2) gave the best XSIM after PDF and
+    # V-SHARP on the simulated head. HD-QSM works on the field in ppm, so one value fits every echo time.
+    set: {alpha_l2: 6e-6, mu1_l2: 6e-4}
   heidi-qsmrs.parity:
     base: heidi-qsmrs
     label: HEIDI parity
@@ -121,6 +128,116 @@ variants:
     base: tgv-qsmrs
     label: TGV package parity
     set: {reference_divergence: true, reference_edge_erosion: true, reference_output_box: true}
+  nltv-qsmrs.wte1:
+    base: nltv-qsmrs
+    label: λ per acquisition (6e-5 × median W × TE1 in ms)
+    # NLTV's data term is in radians at the first echo time and weighted by W = min(2·mag/max(mag), 1),
+    # so a fixed λ regularises more at a short TE1 or a low W. λ = 6e-5 × median W in the brain mask ×
+    # TE1 [ms], W from the acquisition's root-sum-of-squares magnitude as QSM.rs nltv.rs computes it.
+    per_acquisition:
+      lambda:
+        s002001-site1-achieva-bridge-run1: 1.4e-4
+        s002001-site1-achieva-bridge-run2: 1.3e-4
+        s002001-site1-achieva-bridge-run3: 1.3e-4
+        s002001-site1-achieva-local-run1: 1.6e-4
+        s002001-site1-achieva-local-run2: 1.5e-4
+        s002001-site1-achieva-local-run3: 1.6e-4
+        s002001-site2-cimax-bridge-run1: 1.1e-4
+        s002001-site2-cimax-bridge-run2: 1.1e-4
+        s002001-site2-cimax-bridge-run3: 1.1e-4
+        s002001-site2-cimax-local-run1: 5.1e-4
+        s002001-site2-cimax-local-run2: 4.8e-4
+        s002001-site2-cimax-local-run3: 4.7e-4
+        s002001-site2-prisma-bridge-run1: 1.2e-4
+        s002001-site2-prisma-bridge-run2: 1.2e-4
+        s002001-site2-prisma-bridge-run3: 1.1e-4
+        s002001-site2-prisma-local-run1: 4.0e-4
+        s002001-site2-prisma-local-run2: 4.1e-4
+        s002001-site2-prisma-local-run3: 4.6e-4
+        s002001-site2-skyra-bridge-run1: 1.1e-4
+        s002001-site2-skyra-bridge-run2: 1.2e-4
+        s002001-site2-skyra-bridge-run3: 1.2e-4
+        s002001-site2-skyra-local-run1: 4.9e-4
+        s002001-site2-skyra-local-run2: 5.1e-4
+        s002001-site2-skyra-local-run3: 4.7e-4
+        s003001-site1-achieva-bridge-run1: 2.0e-4
+        s003001-site1-achieva-bridge-run2: 1.9e-4
+        s003001-site1-achieva-bridge-run3: 1.9e-4
+        s003001-site1-achieva-local-run1: 1.5e-4
+        s003001-site1-achieva-local-run2: 1.7e-4
+        s003001-site1-achieva-local-run3: 1.9e-4
+        s003001-site3-mr750w-bridge-run1: 1.6e-4
+        s003001-site3-mr750w-bridge-run2: 1.7e-4
+        s003001-site3-mr750w-bridge-run3: 1.6e-4
+        s003001-site3-mr750w-local-run1: 1.5e-4
+        s003001-site3-mr750w-local-run2: 1.6e-4
+        s003001-site3-mr750w-local-run3: 1.3e-4
+        s003001-site3-prisma-bridge-run1: 8.8e-5
+        s003001-site3-prisma-bridge-run2: 8.4e-5
+        s003001-site3-prisma-bridge-run3: 8.6e-5
+        s003001-site3-prisma-local-run1: 7.1e-5
+        s003001-site3-prisma-local-run2: 6.6e-5
+        s003001-site3-prisma-local-run3: 6.6e-5
+        s004001-site1-achieva-bridge-run1: 1.4e-4
+        s004001-site1-achieva-bridge-run2: 1.4e-4
+        s004001-site1-achieva-bridge-run3: 1.5e-4
+        s004001-site1-achieva-local-run1: 1.5e-4
+        s004001-site1-achieva-local-run2: 1.4e-4
+        s004001-site1-achieva-local-run3: 1.4e-4
+        s004001-site4-skyra-bridge-run1: 1.1e-4
+        s004001-site4-skyra-bridge-run2: 1.1e-4
+        s004001-site4-skyra-bridge-run3: 1.0e-4
+        s004001-site4-skyra-local-run1: 1.5e-4
+        s004001-site4-skyra-local-run2: 1.4e-4
+        s004001-site4-skyra-local-run3: 1.4e-4
+        s005001-site1-elition-bridge-run1: 1.6e-4
+        s005001-site1-elition-bridge-run2: 1.5e-4
+        s005001-site1-elition-bridge-run3: 1.5e-4
+        s005001-site1-elition-local-run1: 1.7e-4
+        s005001-site1-elition-local-run2: 1.7e-4
+        s005001-site1-elition-local-run3: 1.7e-4
+        s005001-site5-mr750-bridge-run1: 1.1e-4
+        s005001-site5-mr750-bridge-run2: 1.0e-4
+        s005001-site5-mr750-bridge-run3: 8.1e-5
+        s005001-site5-mr750-local-run1: 1.2e-4
+        s005001-site5-mr750-local-run2: 1.3e-4
+        s005001-site5-mr750-local-run3: 1.3e-4
+        s005001-site5-prisma-bridge-run1: 1.1e-4
+        s005001-site5-prisma-bridge-run2: 1.2e-4
+        s005001-site5-prisma-bridge-run3: 1.1e-4
+        s005001-site5-prisma-local-run1: 2.2e-4
+        s005001-site5-prisma-local-run2: 2.4e-4
+        s005001-site5-prisma-local-run3: 2.3e-4
+        s005002-site1-achieva-bridge-run1: 1.6e-4
+        s005002-site1-achieva-bridge-run2: 1.3e-4
+        s005002-site1-achieva-bridge-run3: 1.5e-4
+        s005002-site1-achieva-local-run1: 1.6e-4
+        s005002-site1-achieva-local-run2: 1.4e-4
+        s005002-site1-achieva-local-run3: 1.3e-4
+        s005002-site5-mr750-bridge-run1: 9.2e-5
+        s005002-site5-mr750-bridge-run2: 9.7e-5
+        s005002-site5-mr750-bridge-run3: 9.9e-5
+        s005002-site5-mr750-local-run1: 1.1e-4
+        s005002-site5-mr750-local-run2: 1.0e-4
+        s005002-site5-mr750-local-run3: 1.0e-4
+        s005002-site5-prisma-bridge-run1: 1.2e-4
+        s005002-site5-prisma-bridge-run2: 1.3e-4
+        s005002-site5-prisma-bridge-run3: 1.2e-4
+        s005002-site5-prisma-local-run1: 2.5e-4
+        s005002-site5-prisma-local-run2: 2.5e-4
+        s005002-site5-prisma-local-run3: 2.5e-4
+        s006001-site1-achieva-bridge-run1: 1.5e-4
+        s006001-site1-achieva-bridge-run2: 1.5e-4
+        s006001-site1-achieva-bridge-run3: 1.4e-4
+        s006001-site1-achieva-local-run1: 1.6e-4
+        s006001-site1-achieva-local-run2: 1.7e-4
+        s006001-site1-achieva-local-run3: 1.6e-4
+        s006001-site6-ingenia-bridge-run1: 1.4e-4
+        s006001-site6-ingenia-bridge-run2: 1.4e-4
+        s006001-site6-ingenia-bridge-run3: 1.3e-4
+        s006001-site6-ingenia-local-run1: 7.7e-5
+        s006001-site6-ingenia-local-run2: 7.7e-5
+        s006001-site6-ingenia-local-run3: 7.6e-5
   qsmart-qsmrs.parity:
     base: qsmart-qsmrs
     label: QSMART parity
