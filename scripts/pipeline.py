@@ -2284,7 +2284,8 @@ def main() -> None:
                                 include={args.only} if args.smoke and args.only else None)
     if args.campaign:
         import repro_campaign
-        algos = repro_campaign.derive(algos, repro_campaign.load(args.campaign), args.campaign_part)
+        algos = repro_campaign.derive(algos, repro_campaign.load(args.campaign), args.campaign_part,
+                                      args.phantom)
     if args.include:
         keep = set(args.include.split(","))
         algos = [a for a in algos if a["slug"] in keep]

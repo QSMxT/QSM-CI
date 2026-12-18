@@ -13,7 +13,7 @@ regularisation weighted by the magnitude.
   which takes the total field in ppm directly (no radians conversion, unlike MEDI)
 - **Reference:** Liu et al., *Magn Reson Med* 2017;78(1):303-315 ·
   doi:[10.1002/mrm.26946](https://doi.org/10.1002/mrm.26946)
-- **Image:** `ghcr.io/astewartau/qsm-ci/qsmxt:v12.3.1`, the shared QSMxT engine image
+- **Image:** `ghcr.io/astewartau/qsm-ci/qsmxt:v13.3.0`, the shared QSMxT engine image
   ([`algorithms/_qsmxt`](../_qsmxt)). This folder has no Dockerfile: `run.sh` is mounted at run
   time.
 
@@ -39,4 +39,4 @@ qsm-ci run tfi-qsmrs … --set lambda=1e-5
 |---|---|---|---|
 | `lambda` | 7.5e-5 | 1e-5 | data-fidelity weight (MEDI's default; larger = closer data fit, less regularisation) |
 | `precond` | 30 | — | preconditioner: susceptibility scaling outside the brain mask (~30 for in-vivo air, Liu 2017) |
-| `offset_order` | 0 | — | degree (0–3) of TFI's polynomial phase-offset term, solved with χ, for single-echo fields (QSM.rs `TfiParams::offset_order`) |
+| `offset_order` | auto | — | degree (0–3) of TFI's polynomial phase-offset term, solved with χ, for single-echo fields (QSM.rs `TfiParams::offset_order`); `auto`: 2 with one echo, otherwise 0 |

@@ -1356,13 +1356,13 @@
       "parameters": [
         {
           "name": "alpha_l2",
-          "default": "3e-5",
+          "default": "6e-6",
           "description": "L2-stage TV weight"
         },
         {
           "name": "mu1_l2",
-          "default": "1e-2",
-          "description": "L2-stage gradient-consistency weight"
+          "default": "6e-4",
+          "description": "L2-stage gradient-consistency weight (default 100\u00b7alpha_l2)"
         },
         {
           "name": "max_iter_l1",
@@ -2143,8 +2143,8 @@
         },
         {
           "name": "offset_order",
-          "default": 0,
-          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
+          "default": "auto",
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; auto (default): 3 with one echo (QSM.rs rule bgremove.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": []
@@ -2501,8 +2501,8 @@
         },
         {
           "name": "offset_order",
-          "default": 0,
-          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
+          "default": "auto",
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; auto (default): 3 with one echo (QSM.rs rule bgremove.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": []
@@ -3327,8 +3327,8 @@
         },
         {
           "name": "offset_order",
-          "default": 0,
-          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
+          "default": "auto",
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; auto (default): 3 with one echo (QSM.rs rule bgremove.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": []
@@ -4466,8 +4466,8 @@
         },
         {
           "name": "offset_order",
-          "default": 0,
-          "description": "degree (0-3) of TFI's polynomial phase-offset term, solved with chi, for single-echo fields (QSM.rs TfiParams::offset_order, astewartau/QSM.rs#507; 0 = off; needs a qsmxt that has --tfi-offset-order)"
+          "default": "auto",
+          "description": "degree (0-3) of TFI's polynomial phase-offset term, solved with chi, for single-echo fields (QSM.rs TfiParams::offset_order, astewartau/QSM.rs#507; auto (default): 2 with one echo (QSM.rs rule tfi.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has --tfi-offset-order)"
         }
       ],
       "ci_notes": []
@@ -5102,13 +5102,23 @@
       "parameters": [
         {
           "name": "alpha1",
-          "default": "2e-4",
-          "description": "gradient L1 (TV) penalty"
+          "default": "auto",
+          "description": "gradient L1 (TV) penalty; auto (default): 2e-3 with one echo (QSM.rs rule whqsm.single-echo-alpha1), otherwise multi_echo_alpha1 or QSMxT's 2e-4; an explicit number wins"
         },
         {
           "name": "mu1",
-          "default": "2e-2",
-          "description": "gradient-consistency ADMM weight"
+          "default": "auto",
+          "description": "gradient-consistency ADMM weight; auto (default): 2e-1 with one echo (QSM.rs rule whqsm.single-echo-mu1), otherwise multi_echo_mu1 or QSMxT's 2e-2; an explicit number wins"
+        },
+        {
+          "name": "multi_echo_alpha1",
+          "default": "none",
+          "description": "alpha1 that auto uses with several echoes (none: QSMxT's default 2e-4)"
+        },
+        {
+          "name": "multi_echo_mu1",
+          "default": "none",
+          "description": "mu1 that auto uses with several echoes (none: QSMxT's default 2e-2)"
         },
         {
           "name": "beta",
@@ -5404,8 +5414,8 @@
         },
         {
           "name": "offset_order",
-          "default": 0,
-          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
+          "default": "auto",
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; auto (default): 3 with one echo (QSM.rs rule bgremove.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": [],
@@ -5414,7 +5424,8 @@
       "preset": {
         "variant": "qsmjl",
         "tol": "1e-3",
-        "max_iter": "500"
+        "max_iter": "500",
+        "offset_order": "0"
       }
     },
     {
@@ -5816,8 +5827,8 @@
         },
         {
           "name": "offset_order",
-          "default": 0,
-          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
+          "default": "auto",
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; auto (default): 3 with one echo (QSM.rs rule bgremove.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": [],
@@ -5896,8 +5907,8 @@
         },
         {
           "name": "offset_order",
-          "default": 0,
-          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
+          "default": "auto",
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; auto (default): 3 with one echo (QSM.rs rule bgremove.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": [],
@@ -5965,15 +5976,16 @@
         },
         {
           "name": "offset_order",
-          "default": 0,
-          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
+          "default": "auto",
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; auto (default): 3 with one echo (QSM.rs rule bgremove.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": [],
       "variant_of": "pdf-qsmrs",
       "repro_only": true,
       "preset": {
-        "n_cg": "300"
+        "n_cg": "300",
+        "offset_order": "0"
       }
     },
     {
@@ -6083,7 +6095,7 @@
     },
     {
       "slug": "whqsm-qsmrs.flatinmask",
-      "name": "WH-QSM (QSM.rs) \u00b7 flat weight in the mask",
+      "name": "WH-QSM (QSM.rs) \u00b7 flat weight in the mask, \u03b11 6e-4 with several echoes",
       "stage": "dipole",
       "inputs": [
         "localfield",
@@ -6113,13 +6125,23 @@
       "parameters": [
         {
           "name": "alpha1",
-          "default": "2e-4",
-          "description": "gradient L1 (TV) penalty"
+          "default": "auto",
+          "description": "gradient L1 (TV) penalty; auto (default): 2e-3 with one echo (QSM.rs rule whqsm.single-echo-alpha1), otherwise multi_echo_alpha1 or QSMxT's 2e-4; an explicit number wins"
         },
         {
           "name": "mu1",
-          "default": "2e-2",
-          "description": "gradient-consistency ADMM weight"
+          "default": "auto",
+          "description": "gradient-consistency ADMM weight; auto (default): 2e-1 with one echo (QSM.rs rule whqsm.single-echo-mu1), otherwise multi_echo_mu1 or QSMxT's 2e-2; an explicit number wins"
+        },
+        {
+          "name": "multi_echo_alpha1",
+          "default": "none",
+          "description": "alpha1 that auto uses with several echoes (none: QSMxT's default 2e-4)"
+        },
+        {
+          "name": "multi_echo_mu1",
+          "default": "none",
+          "description": "mu1 that auto uses with several echoes (none: QSMxT's default 2e-2)"
         },
         {
           "name": "beta",
@@ -6146,7 +6168,9 @@
       "variant_of": "whqsm-qsmrs",
       "repro_only": true,
       "preset": {
-        "weight": "flat-in-mask"
+        "weight": "flat-in-mask",
+        "multi_echo_alpha1": "6e-4",
+        "multi_echo_mu1": "6e-2"
       }
     },
     {
@@ -6231,6 +6255,68 @@
       "repro_only": true,
       "preset": {
         "denoise_reference_itk": "true"
+      }
+    },
+    {
+      "slug": "hdqsm-qsmrs.al2-6e-6",
+      "name": "HD-QSM (QSM.rs) \u00b7 \u03b1_l2 6e-6",
+      "stage": "dipole",
+      "inputs": [
+        "localfield",
+        "mask",
+        "params",
+        "magnitude"
+      ],
+      "domain": "qsm",
+      "engine": "QSMxT / QSM.rs",
+      "algorithm": "hdqsm",
+      "language": "Rust",
+      "family": "iterative",
+      "learning": "none",
+      "description": "Hybrid data-fidelity QSM: a two-stage linear inversion where an L1 stage produces a discrepancy map that reweights a second L2 stage.",
+      "citation": "Lambert et al., Magn Reson Med 2022",
+      "doi": "10.1002/mrm.29218",
+      "code_url": "https://github.com/astewartau/QSM.rs",
+      "license": "MIT",
+      "authors": [
+        "Mathias Lambert",
+        "Cristian Tejos",
+        "Christian Langkammer",
+        "Carlos Milovic"
+      ],
+      "parameters": [
+        {
+          "name": "alpha_l2",
+          "default": "6e-6",
+          "description": "L2-stage TV weight"
+        },
+        {
+          "name": "mu1_l2",
+          "default": "6e-4",
+          "description": "L2-stage gradient-consistency weight (default 100\u00b7alpha_l2)"
+        },
+        {
+          "name": "max_iter_l1",
+          "default": 20,
+          "description": "stage-1 (L1) iterations"
+        },
+        {
+          "name": "max_iter_l2",
+          "default": 80,
+          "description": "stage-2 (L2) iterations"
+        },
+        {
+          "name": "tol_update",
+          "default": "1e-2",
+          "description": "stage-2 stopping tolerance on the relative update (%)"
+        }
+      ],
+      "ci_notes": [],
+      "variant_of": "hdqsm-qsmrs",
+      "repro_only": true,
+      "preset": {
+        "alpha_l2": "6e-6",
+        "mu1_l2": "6e-4"
       }
     },
     {
@@ -6324,8 +6410,8 @@
         },
         {
           "name": "offset_order",
-          "default": 0,
-          "description": "degree (0-3) of TFI's polynomial phase-offset term, solved with chi, for single-echo fields (QSM.rs TfiParams::offset_order, astewartau/QSM.rs#507; 0 = off; needs a qsmxt that has --tfi-offset-order)"
+          "default": "auto",
+          "description": "degree (0-3) of TFI's polynomial phase-offset term, solved with chi, for single-echo fields (QSM.rs TfiParams::offset_order, astewartau/QSM.rs#507; auto (default): 2 with one echo (QSM.rs rule tfi.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has --tfi-offset-order)"
         }
       ],
       "ci_notes": [],
@@ -6333,7 +6419,8 @@
       "repro_only": true,
       "preset": {
         "kernel": "original",
-        "precision": "single"
+        "precision": "single",
+        "offset_order": "0"
       }
     },
     {
@@ -6412,6 +6499,51 @@
         "reference_divergence": "true",
         "reference_edge_erosion": "true",
         "reference_output_box": "true"
+      }
+    },
+    {
+      "slug": "nltv-qsmrs.wte1",
+      "name": "NLTV (QSM.rs) \u00b7 \u03bb per acquisition (6e-5 \u00d7 median W \u00d7 TE1 in ms)",
+      "stage": "dipole",
+      "inputs": [
+        "localfield",
+        "mask",
+        "params",
+        "magnitude"
+      ],
+      "domain": "qsm",
+      "engine": "QSMxT / QSM.rs",
+      "algorithm": "nltv",
+      "language": "Rust",
+      "family": "iterative",
+      "learning": "none",
+      "description": "Nonlocal Total Variation regularized inversion.",
+      "citation": "Kames et al., NeuroImage 2018",
+      "doi": "10.1016/j.neuroimage.2017.11.018",
+      "code_url": "https://github.com/astewartau/QSM.rs",
+      "license": "MIT",
+      "authors": [
+        "Christian Kames",
+        "Vanessa Wiggermann",
+        "Alexander Rauscher"
+      ],
+      "parameters": [
+        {
+          "name": "lambda",
+          "default": "1e-3",
+          "description": "regularization"
+        },
+        {
+          "name": "max_iter",
+          "default": 250,
+          "description": "iterations"
+        }
+      ],
+      "ci_notes": [],
+      "variant_of": "nltv-qsmrs",
+      "repro_only": true,
+      "preset": {
+        "lambda": "per acquisition"
       }
     },
     {

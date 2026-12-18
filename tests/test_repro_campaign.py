@@ -100,6 +100,43 @@ def test_a_preset_must_name_a_declared_parameter(campaign):
         repro_campaign.load(path, algs)
 
 
+def test_per_acquisition_values_join_the_preset_of_the_acquisition_run(pipeline, campaign):
+    path, algs = campaign
+    doc = yaml.safe_load(path.read_text())
+    doc["variants"]["bfr-a.p"]["set"] = {}
+    doc["variants"]["bfr-a.p"]["per_acquisition"] = {"radius": {"acq-1": 2, "acq-2": 4}}
+    path.write_text(yaml.safe_dump(doc))
+    c = repro_campaign.load(path, algs)
+    base = [_row(pipeline, s, st) for s, st in [("fm-a", "field-mapping"), ("bfr-a", "bfr")]]
+    out = {a["slug"]: a for a in repro_campaign.derive(base, c, acquisition="acq-2")}
+    assert out["bfr-a.p"]["preset"] == {"radius": "4"}
+    # an acquisition with no value leaves the variant out; the rest of the matrix stays
+    out = {a["slug"]: a for a in repro_campaign.derive(base, c, acquisition="acq-3")}
+    assert "bfr-a.p" not in out and "bfr-a" in out
+    entry = repro_campaign.manifest_entries({"bfr-a": {"name": "B"}}, c)[0]
+    assert entry["preset"] == {"radius": "per acquisition"}
+
+
+def test_a_per_acquisition_value_must_name_a_declared_parameter(campaign):
+    path, algs = campaign
+    doc = yaml.safe_load(path.read_text())
+    doc["variants"]["bfr-a.p"]["per_acquisition"] = {"radiuss": {"acq-1": 2}}
+    path.write_text(yaml.safe_dump(doc))
+    with pytest.raises(SystemExit, match="declares no parameter 'radiuss'"):
+        repro_campaign.load(path, algs)
+
+
+def test_committed_per_acquisition_values_cover_every_campaign_acquisition():
+    """Every acquisition the harmonization matrix runs (datasets.json, repro track, s0…) has a value
+    for each per-acquisition setting, so no variant silently drops out of the rerun."""
+    import json
+    reg = json.loads((ROOT / "scripts" / "datasets.json").read_text())
+    acqs = {k for k, v in reg.items() if v.get("track") == TRACK and k.startswith("s0")}
+    for v, d in repro_campaign.load()["variants"].items():
+        for k, by_acq in (d.get("per_acquisition") or {}).items():
+            assert acqs <= set(by_acq), f"{v} {k}: missing {sorted(acqs - set(by_acq))[:5]}"
+
+
 def test_run_algo_passes_the_preset_under_explicit_overrides(pipeline, monkeypatch, tmp_path):
     seen = {}
     monkeypatch.setattr(pipeline, "cli_run_argv", lambda algo, i, o, af, runner, ov: seen.setdefault("ov", ov) or ["true"])
