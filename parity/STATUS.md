@@ -204,7 +204,7 @@ A check is **stale** when the reference image changed, QSM.rs `main` changed the
 | `chisepnet` | `chisepnet` → `chisepnet-qsmrs` | chisep-mc | [2026-12-18](https://github.com/QSMxT/QSM-CI/actions/runs/50329392241) | `631f4f0` | ✅ pass | 4.001e-05% | ✅ current |
 | `qsmnetme` | `qsmnetme` → `qsmnetme-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-18](https://github.com/QSMxT/QSM-CI/actions/runs/50329392241) | `631f4f0` | ✅ pass | 9.876e-05% | ✅ current |
 |  |  | sim | [2026-12-18](https://github.com/QSMxT/QSM-CI/actions/runs/50329392241) | `631f4f0` | ✅ pass | 6.011e-05% | ✅ current |
-| `susep-net` | `susep-net` → `susep-net-qsmrs` | chisep-mc | [2026-12-18](https://github.com/QSMxT/QSM-CI/actions/runs/50329392241) | `631f4f0` | ❌ error | — | ⚠️ stale: the last check ended without a result |
+| `susep-net` | `susep-net` → `susep-net-qsmrs` | chisep-mc | [2026-12-18](https://github.com/QSMxT/QSM-CI/actions/runs/50329392241) | `631f4f0` | ✅ pass | 2.434e-05% | ✅ current |
 | `hd-bet` | `hd-bet-qsmci` → `hd-bet-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-18](https://github.com/QSMxT/QSM-CI/actions/runs/50329392241) | `631f4f0` | ✅ pass | — | ✅ current |
 | `mindgrab` | `mindgrab` → `mindgrab-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-18](https://github.com/QSMxT/QSM-CI/actions/runs/50329392241) | `631f4f0` | ✅ pass | — | ✅ current |
 | `r2primenet` | `r2primenet` → `r2primenet-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-18](https://github.com/QSMxT/QSM-CI/actions/runs/50329392241) | `631f4f0` | ✅ pass | 2.033e-05% | ✅ current |
@@ -239,12 +239,6 @@ A check is **stale** when the reference image changed, QSM.rs `main` changed the
 |  |  | sim | [2026-12-18](https://github.com/QSMxT/QSM-CI/actions/runs/50329392241) | `631f4f0` | ✅ pass | 0.0007665% | ✅ current |
 | `tfi` | `tfi-cornell` → `tfi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-18](https://github.com/QSMxT/QSM-CI/actions/runs/50329392241) | `631f4f0` | ✅ pass | 7.472% | ✅ current |
 |  |  | sim | [2026-12-18](https://github.com/QSMxT/QSM-CI/actions/runs/50329392241) | `631f4f0` | ✅ pass | 3.606% | ✅ current |
-
-Refresh every stale pair against QSM.rs `main`:
-
-```bash
-gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=susep-net -f dataset=configured -f qsmrs_ref=main
-```
 
 ## No original
 
