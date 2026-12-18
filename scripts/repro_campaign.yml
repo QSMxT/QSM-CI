@@ -103,8 +103,11 @@ variants:
     set: {weight_norm: mask-p999}
   whqsm-qsmrs.flatinmask:
     base: whqsm-qsmrs
-    label: flat weight in the mask
-    set: {weight: flat-in-mask}
+    label: flat weight in the mask, α1 6e-4 with several echoes
+    # α1 6e-4 (μ1 = 100·α1, as the defaults pair them) on multi-echo inputs: the base's 2e-4
+    # under-regularises, and 6e-4 gave the best XSIM on the simulated head after V-SHARP, iSMV, LBV
+    # and PDF. One-echo inputs keep the wrapper's auto (QSM.rs's one-echo values, 2e-3 / 2e-1).
+    set: {weight: flat-in-mask, multi_echo_alpha1: 6e-4, multi_echo_mu1: 6e-2}
   heidi-qsmrs.parity:
     base: heidi-qsmrs
     label: HEIDI parity

@@ -16,8 +16,10 @@ qsmxt invert whqsm /input/localfield.nii.gz -m /input/mask.nii.gz -o /output/chi
 
 | parameter | default | description |
 |---|---|---|
-| `alpha1` | 2e-4 | gradient L1 (TV) penalty |
-| `mu1` | 2e-2 | gradient-consistency ADMM weight |
+| `alpha1` | auto | gradient L1 (TV) penalty; `auto`: 2e-3 with one echo (QSM.rs `whqsm.single-echo-alpha1`), otherwise `multi_echo_alpha1` or QSMxT's 2e-4 |
+| `mu1` | auto | gradient-consistency ADMM weight; `auto`: 2e-1 with one echo (QSM.rs `whqsm.single-echo-mu1`), otherwise `multi_echo_mu1` or QSMxT's 2e-2 |
+| `multi_echo_alpha1` | none | `alpha1` that `auto` uses with several echoes |
+| `multi_echo_mu1` | none | `mu1` that `auto` uses with several echoes |
 | `beta` | 150 | harmonic-constraint weight |
 | `max_iter` | 300 | iterations |
 | `tol_update` | 0.1 | convergence threshold on the solution update (percent) |

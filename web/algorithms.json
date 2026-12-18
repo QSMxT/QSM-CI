@@ -5102,13 +5102,23 @@
       "parameters": [
         {
           "name": "alpha1",
-          "default": "2e-4",
-          "description": "gradient L1 (TV) penalty"
+          "default": "auto",
+          "description": "gradient L1 (TV) penalty; auto (default): 2e-3 with one echo (QSM.rs rule whqsm.single-echo-alpha1), otherwise multi_echo_alpha1 or QSMxT's 2e-4; an explicit number wins"
         },
         {
           "name": "mu1",
-          "default": "2e-2",
-          "description": "gradient-consistency ADMM weight"
+          "default": "auto",
+          "description": "gradient-consistency ADMM weight; auto (default): 2e-1 with one echo (QSM.rs rule whqsm.single-echo-mu1), otherwise multi_echo_mu1 or QSMxT's 2e-2; an explicit number wins"
+        },
+        {
+          "name": "multi_echo_alpha1",
+          "default": "none",
+          "description": "alpha1 that auto uses with several echoes (none: QSMxT's default 2e-4)"
+        },
+        {
+          "name": "multi_echo_mu1",
+          "default": "none",
+          "description": "mu1 that auto uses with several echoes (none: QSMxT's default 2e-2)"
         },
         {
           "name": "beta",
@@ -6083,7 +6093,7 @@
     },
     {
       "slug": "whqsm-qsmrs.flatinmask",
-      "name": "WH-QSM (QSM.rs) \u00b7 flat weight in the mask",
+      "name": "WH-QSM (QSM.rs) \u00b7 flat weight in the mask, \u03b11 6e-4 with several echoes",
       "stage": "dipole",
       "inputs": [
         "localfield",
@@ -6113,13 +6123,23 @@
       "parameters": [
         {
           "name": "alpha1",
-          "default": "2e-4",
-          "description": "gradient L1 (TV) penalty"
+          "default": "auto",
+          "description": "gradient L1 (TV) penalty; auto (default): 2e-3 with one echo (QSM.rs rule whqsm.single-echo-alpha1), otherwise multi_echo_alpha1 or QSMxT's 2e-4; an explicit number wins"
         },
         {
           "name": "mu1",
-          "default": "2e-2",
-          "description": "gradient-consistency ADMM weight"
+          "default": "auto",
+          "description": "gradient-consistency ADMM weight; auto (default): 2e-1 with one echo (QSM.rs rule whqsm.single-echo-mu1), otherwise multi_echo_mu1 or QSMxT's 2e-2; an explicit number wins"
+        },
+        {
+          "name": "multi_echo_alpha1",
+          "default": "none",
+          "description": "alpha1 that auto uses with several echoes (none: QSMxT's default 2e-4)"
+        },
+        {
+          "name": "multi_echo_mu1",
+          "default": "none",
+          "description": "mu1 that auto uses with several echoes (none: QSMxT's default 2e-2)"
         },
         {
           "name": "beta",
@@ -6146,7 +6166,9 @@
       "variant_of": "whqsm-qsmrs",
       "repro_only": true,
       "preset": {
-        "weight": "flat-in-mask"
+        "weight": "flat-in-mask",
+        "multi_echo_alpha1": "6e-4",
+        "multi_echo_mu1": "6e-2"
       }
     },
     {
