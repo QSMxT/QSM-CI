@@ -39,4 +39,4 @@ qsm-ci run tfi-qsmrs … --set lambda=1e-5
 |---|---|---|---|
 | `lambda` | 7.5e-5 | 1e-5 | data-fidelity weight (MEDI's default; larger = closer data fit, less regularisation) |
 | `precond` | 30 | — | preconditioner: susceptibility scaling outside the brain mask (~30 for in-vivo air, Liu 2017) |
-| `offset_order` | 0 | — | degree (0–3) of TFI's polynomial phase-offset term, solved with χ, for single-echo fields (QSM.rs `TfiParams::offset_order`) |
+| `offset_order` | auto | — | degree (0–3) of TFI's polynomial phase-offset term, solved with χ, for single-echo fields (QSM.rs `TfiParams::offset_order`); `auto`: 2 with one echo, otherwise 0 |

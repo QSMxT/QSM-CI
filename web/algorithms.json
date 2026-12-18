@@ -2143,8 +2143,8 @@
         },
         {
           "name": "offset_order",
-          "default": 0,
-          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
+          "default": "auto",
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; auto (default): 3 with one echo (QSM.rs rule bgremove.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": []
@@ -2501,8 +2501,8 @@
         },
         {
           "name": "offset_order",
-          "default": 0,
-          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
+          "default": "auto",
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; auto (default): 3 with one echo (QSM.rs rule bgremove.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": []
@@ -3327,8 +3327,8 @@
         },
         {
           "name": "offset_order",
-          "default": 0,
-          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
+          "default": "auto",
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; auto (default): 3 with one echo (QSM.rs rule bgremove.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": []
@@ -4466,8 +4466,8 @@
         },
         {
           "name": "offset_order",
-          "default": 0,
-          "description": "degree (0-3) of TFI's polynomial phase-offset term, solved with chi, for single-echo fields (QSM.rs TfiParams::offset_order, astewartau/QSM.rs#507; 0 = off; needs a qsmxt that has --tfi-offset-order)"
+          "default": "auto",
+          "description": "degree (0-3) of TFI's polynomial phase-offset term, solved with chi, for single-echo fields (QSM.rs TfiParams::offset_order, astewartau/QSM.rs#507; auto (default): 2 with one echo (QSM.rs rule tfi.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has --tfi-offset-order)"
         }
       ],
       "ci_notes": []
@@ -5404,8 +5404,8 @@
         },
         {
           "name": "offset_order",
-          "default": 0,
-          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
+          "default": "auto",
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; auto (default): 3 with one echo (QSM.rs rule bgremove.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": [],
@@ -5816,8 +5816,8 @@
         },
         {
           "name": "offset_order",
-          "default": 0,
-          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
+          "default": "auto",
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; auto (default): 3 with one echo (QSM.rs rule bgremove.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": [],
@@ -5896,8 +5896,8 @@
         },
         {
           "name": "offset_order",
-          "default": 0,
-          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
+          "default": "auto",
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; auto (default): 3 with one echo (QSM.rs rule bgremove.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": [],
@@ -5965,8 +5965,8 @@
         },
         {
           "name": "offset_order",
-          "default": 0,
-          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
+          "default": "auto",
+          "description": "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; auto (default): 3 with one echo (QSM.rs rule bgremove.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has the flag)"
         }
       ],
       "ci_notes": [],
@@ -6324,8 +6324,8 @@
         },
         {
           "name": "offset_order",
-          "default": 0,
-          "description": "degree (0-3) of TFI's polynomial phase-offset term, solved with chi, for single-echo fields (QSM.rs TfiParams::offset_order, astewartau/QSM.rs#507; 0 = off; needs a qsmxt that has --tfi-offset-order)"
+          "default": "auto",
+          "description": "degree (0-3) of TFI's polynomial phase-offset term, solved with chi, for single-echo fields (QSM.rs TfiParams::offset_order, astewartau/QSM.rs#507; auto (default): 2 with one echo (QSM.rs rule tfi.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has --tfi-offset-order)"
         }
       ],
       "ci_notes": [],
