@@ -41,5 +41,5 @@ parameters:
     default: 0
     description: "erode the brain mask by this many voxels (6-connected) before background removal, as qsmxt run --bf-erode-voxels; the field is left whole (uses qsmxt mask erode, also in v11.0.0)"
   - name: offset_order
-    default: 0
-    description: "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
+    default: auto
+    description: "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; auto (default): 3 with one echo (QSM.rs rule bgremove.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has the flag)"

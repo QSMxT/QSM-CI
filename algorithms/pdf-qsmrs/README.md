@@ -18,6 +18,6 @@ qsmxt bgremove pdf /input/totalfield.nii.gz -m /input/mask.nii.gz -o /output/loc
 |---|---|---|
 | `tol` | 1e-5 | convergence tolerance |
 | `erode_voxels` | 0 | erode the mask by this many voxels before background removal (`qsmxt run --bf-erode-voxels`); the field is left whole |
-| `offset_order` | 0 | after background removal, subtract the least-squares polynomial of this degree (0–3) over the mask from the local field (`qsmxt run --bf-offset-order`): a single echo's phase offset |
+| `offset_order` | auto | after background removal, subtract the least-squares polynomial of this degree (0–3) over the mask from the local field (`qsmxt run --bf-offset-order`): a single echo's phase offset; `auto`: 3 with one echo, otherwise 0 |
 
 _Citations/DOIs are auto-generated best-effort references and should be verified._

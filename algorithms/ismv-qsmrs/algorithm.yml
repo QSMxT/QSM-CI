@@ -35,8 +35,8 @@ parameters:
     default: 5.0
     description: SMV kernel radius (mm)
   - name: offset_order
-    default: 0
-    description: "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; 0 = off; needs a qsmxt that has the flag)"
+    default: auto
+    description: "after background removal, subtract the least-squares polynomial of this degree (0-3) over the mask from the local field, as qsmxt run --bf-offset-order: a single echo's phase offset, which PDF, iSMV and LBV leave in (QSM.rs BgRemovalConfig::offset_order; auto (default): 3 with one echo (QSM.rs rule bgremove.single-echo-offset), otherwise 0; an explicit 0-3 wins; needs a qsmxt that has the flag)"
 
 # Parameter-tuning provenance (from the Bunya sweep) - so this method is not re-swept later.
 tuning:

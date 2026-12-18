@@ -16,16 +16,24 @@ if [ -f "$CFG" ]; then
   V=$(jq -r '.n_cg // empty' "$CFG"); [ -n "$V" ] && SET="$SET --n-cg $V"
   V=$(jq -r '.space // empty' "$CFG"); [ -n "$V" ] && SET="$SET --space $V"
   V=$(jq -r '.n_pad // empty' "$CFG"); [ -n "$V" ] && SET="$SET --n-pad $V"
-  # offset_order: after background removal, subtract the least-squares polynomial of degree N
-  # over the mask from the local field, as `qsmxt run --bf-offset-order` (QSM.rs
-  # BgRemovalConfig::offset_order): a single echo's phase offset, which PDF, iSMV and LBV leave in.
-  # 0 (default): off. A qsmxt without the flag is an error, so the setting is never dropped.
-  V=$(jq -r '.offset_order // 0' "$CFG")
-  if [ "$V" != 0 ]; then
-    qsmxt bgremove pdf --help 2>/dev/null | grep -q -- '--bf-offset-order' \
-      || { echo "offset_order needs a qsmxt with bgremove pdf --bf-offset-order" >&2; exit 1; }
-    SET="$SET --bf-offset-order $V"
-  fi
+fi
+# offset_order: after background removal, subtract the least-squares polynomial of degree N over the mask
+# from the local field, as `qsmxt run --bf-offset-order` (QSM.rs BgRemovalConfig::offset_order): a
+# single echo's phase offset, which PDF, iSMV and LBV leave in.
+# Default `auto`: with one echo (params.json TE) QSM.rs's single-echo rule value (bgremove.single-echo-offset: 3),
+# otherwise 0, as QSMxT adjusts per scan for a bipolar readout. An explicit number wins (0 keeps a
+# parity version as its toolbox runs it). A qsmxt without the flag is an error, so a setting is never
+# dropped. What was applied goes to the run log.
+OFFSET=auto
+[ -f "$CFG" ] && OFFSET=$(jq -r '.offset_order // "auto"' "$CFG")
+if [ "$OFFSET" = auto ]; then
+  if [ "$(jq '.TE | length' "$IN/params.json")" -eq 1 ]; then OFFSET=3; else OFFSET=0; fi
+  echo "offset_order auto: $OFFSET ($(jq '.TE | length' "$IN/params.json") echo(es); QSM.rs rule bgremove.single-echo-offset)"
+fi
+if [ "$OFFSET" != 0 ]; then
+  qsmxt bgremove pdf --help 2>/dev/null | grep -q -- '--bf-offset-order' \
+    || { echo "offset_order $OFFSET needs a qsmxt with --bf-offset-order" >&2; exit 1; }
+  SET="$SET --bf-offset-order $OFFSET"
 fi
 # erode_voxels: erode the mask by N voxels before background removal, as `qsmxt run
 # --bf-erode-voxels` does (the same 6-connected erosion); the field is left whole, and the local

@@ -35,16 +35,24 @@ if [ -f "$CFG" ]; then
   HELP=$(qsmxt invert tfi --help 2>/dev/null || true)
   V=$(jq -r '.kernel // empty' "$CFG"); [ -n "$V" ] && grep -q -- '--kernel' <<<"$HELP" && SET="$SET --kernel $V"
   V=$(jq -r '.precision // empty' "$CFG"); [ -n "$V" ] && grep -q -- '--precision' <<<"$HELP" && SET="$SET --precision $V"
-  # offset_order: TFI's polynomial phase-offset term of degree N, solved with χ (QSM.rs
-  # TfiParams::offset_order, astewartau/QSM.rs#507): a single echo's phase offset, which TFI
-  # otherwise puts into χ. 0 (default): off. A qsmxt without the flag is an error, so the setting
-  # is never dropped.
-  V=$(jq -r '.offset_order // 0' "$CFG")
-  if [ "$V" != 0 ]; then
-    grep -q -- '--tfi-offset-order' <<<"$HELP" \
-      || { echo "offset_order needs a qsmxt with invert tfi --tfi-offset-order" >&2; exit 1; }
-    SET="$SET --tfi-offset-order $V"
-  fi
+fi
+# offset_order: TFI's polynomial phase-offset term of degree N, solved with χ (QSM.rs
+# TfiParams::offset_order, astewartau/QSM.rs#507): a single echo's phase offset, which TFI otherwise
+# puts into χ.
+# Default `auto`: with one echo (params.json TE) QSM.rs's single-echo rule value (tfi.single-echo-offset: 2),
+# otherwise 0, as QSMxT adjusts per scan for a bipolar readout. An explicit number wins (0 keeps a
+# parity version as its toolbox runs it). A qsmxt without the flag is an error, so a setting is never
+# dropped. What was applied goes to the run log.
+OFFSET=auto
+[ -f "$CFG" ] && OFFSET=$(jq -r '.offset_order // "auto"' "$CFG")
+if [ "$OFFSET" = auto ]; then
+  if [ "$(jq '.TE | length' "$IN/params.json")" -eq 1 ]; then OFFSET=2; else OFFSET=0; fi
+  echo "offset_order auto: $OFFSET ($(jq '.TE | length' "$IN/params.json") echo(es); QSM.rs rule tfi.single-echo-offset)"
+fi
+if [ "$OFFSET" != 0 ]; then
+  qsmxt invert tfi --help 2>/dev/null | grep -q -- '--tfi-offset-order' \
+    || { echo "offset_order $OFFSET needs a qsmxt with --tfi-offset-order" >&2; exit 1; }
+  SET="$SET --tfi-offset-order $OFFSET"
 fi
 
 # QSMxT after v10.0.0 runs TFI as the MEDI toolbox implements it (MEDI_L1 with a preconditioner,
