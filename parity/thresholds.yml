@@ -1857,6 +1857,10 @@ pairs:
     # much error, MATLAB's BLAS ddot does not. astewartau/QSM.rs#413 (#405) sums them compensated:
     # sim 0.0146 % (run 41404199185), inside PDF.m's own spread at the cap (a numpy PDF.m moves
     # 0.03 % for a 1-ulp input change). Sim max |Δ| has ~5× headroom for that spread across CPUs.
+    # space image: PDF.m's kernel for an oblique B0 ('imagespace'), set explicitly because QSM.rs's
+    # default for an oblique B0 is the k-space kernel (astewartau/QSM.rs#514). Sim has B0 along z,
+    # where both give the same kernel; the oblique dataset below needs it.
+    candidate_set: { space: image }
     qsmrs_paths: [src/bgremove/pdf.rs, src/constants.rs, src/error.rs, src/fft.rs, src/grid.rs,
                   src/kernels/, src/pipeline/bg_removal.rs, src/pipeline/rules.rs,
                   src/utils/multi_echo.rs]
