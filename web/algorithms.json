@@ -6085,7 +6085,7 @@
     },
     {
       "slug": "whqsm-qsmrs.flatinmask",
-      "name": "WH-QSM (QSM.rs) \u00b7 flat weight in the mask, \u03b11 6e-4",
+      "name": "WH-QSM (QSM.rs) \u00b7 flat weight in the mask",
       "stage": "dipole",
       "inputs": [
         "localfield",
@@ -6148,71 +6148,7 @@
       "variant_of": "whqsm-qsmrs",
       "repro_only": true,
       "preset": {
-        "weight": "flat-in-mask",
-        "alpha1": "6e-4",
-        "mu1": "6e-2"
-      }
-    },
-    {
-      "slug": "hdqsm-qsmrs.al2-6e-6",
-      "name": "HD-QSM (QSM.rs) \u00b7 \u03b1_l2 6e-6",
-      "stage": "dipole",
-      "inputs": [
-        "localfield",
-        "mask",
-        "params",
-        "magnitude"
-      ],
-      "domain": "qsm",
-      "engine": "QSMxT / QSM.rs",
-      "algorithm": "hdqsm",
-      "language": "Rust",
-      "family": "iterative",
-      "learning": "none",
-      "description": "Hybrid data-fidelity QSM: a two-stage linear inversion where an L1 stage produces a discrepancy map that reweights a second L2 stage.",
-      "citation": "Lambert et al., Magn Reson Med 2022",
-      "doi": "10.1002/mrm.29218",
-      "code_url": "https://github.com/astewartau/QSM.rs",
-      "license": "MIT",
-      "authors": [
-        "Mathias Lambert",
-        "Cristian Tejos",
-        "Christian Langkammer",
-        "Carlos Milovic"
-      ],
-      "parameters": [
-        {
-          "name": "alpha_l2",
-          "default": "3e-5",
-          "description": "L2-stage TV weight"
-        },
-        {
-          "name": "mu1_l2",
-          "default": "1e-2",
-          "description": "L2-stage gradient-consistency weight"
-        },
-        {
-          "name": "max_iter_l1",
-          "default": 20,
-          "description": "stage-1 (L1) iterations"
-        },
-        {
-          "name": "max_iter_l2",
-          "default": 80,
-          "description": "stage-2 (L2) iterations"
-        },
-        {
-          "name": "tol_update",
-          "default": "1e-2",
-          "description": "stage-2 stopping tolerance on the relative update (%)"
-        }
-      ],
-      "ci_notes": [],
-      "variant_of": "hdqsm-qsmrs",
-      "repro_only": true,
-      "preset": {
-        "alpha_l2": "6e-6",
-        "mu1_l2": "6e-4"
+        "weight": "flat-in-mask"
       }
     },
     {
@@ -6297,6 +6233,68 @@
       "repro_only": true,
       "preset": {
         "denoise_reference_itk": "true"
+      }
+    },
+    {
+      "slug": "hdqsm-qsmrs.al2-6e-6",
+      "name": "HD-QSM (QSM.rs) \u00b7 \u03b1_l2 6e-6",
+      "stage": "dipole",
+      "inputs": [
+        "localfield",
+        "mask",
+        "params",
+        "magnitude"
+      ],
+      "domain": "qsm",
+      "engine": "QSMxT / QSM.rs",
+      "algorithm": "hdqsm",
+      "language": "Rust",
+      "family": "iterative",
+      "learning": "none",
+      "description": "Hybrid data-fidelity QSM: a two-stage linear inversion where an L1 stage produces a discrepancy map that reweights a second L2 stage.",
+      "citation": "Lambert et al., Magn Reson Med 2022",
+      "doi": "10.1002/mrm.29218",
+      "code_url": "https://github.com/astewartau/QSM.rs",
+      "license": "MIT",
+      "authors": [
+        "Mathias Lambert",
+        "Cristian Tejos",
+        "Christian Langkammer",
+        "Carlos Milovic"
+      ],
+      "parameters": [
+        {
+          "name": "alpha_l2",
+          "default": "3e-5",
+          "description": "L2-stage TV weight"
+        },
+        {
+          "name": "mu1_l2",
+          "default": "1e-2",
+          "description": "L2-stage gradient-consistency weight"
+        },
+        {
+          "name": "max_iter_l1",
+          "default": 20,
+          "description": "stage-1 (L1) iterations"
+        },
+        {
+          "name": "max_iter_l2",
+          "default": 80,
+          "description": "stage-2 (L2) iterations"
+        },
+        {
+          "name": "tol_update",
+          "default": "1e-2",
+          "description": "stage-2 stopping tolerance on the relative update (%)"
+        }
+      ],
+      "ci_notes": [],
+      "variant_of": "hdqsm-qsmrs",
+      "repro_only": true,
+      "preset": {
+        "alpha_l2": "6e-6",
+        "mu1_l2": "6e-4"
       }
     },
     {

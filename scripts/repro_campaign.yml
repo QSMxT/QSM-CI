@@ -106,20 +106,18 @@ variants:
     set: {weight_norm: mask-p999}
   whqsm-qsmrs.flatinmask:
     base: whqsm-qsmrs
-    label: flat weight in the mask, α1 6e-4
-    # α1 6e-4 (μ1 = 100·α1, as the defaults pair them): the base's 2e-4 under-regularises; 6e-4 gave
-    # the best XSIM on the simulated head after V-SHARP, iSMV, LBV and PDF.
-    set: {weight: flat-in-mask, alpha1: 6e-4, mu1: 6e-2}
+    label: flat weight in the mask
+    set: {weight: flat-in-mask}
+  heidi-qsmrs.parity:
+    base: heidi-qsmrs
+    label: HEIDI parity
+    set: {denoise_reference_itk: true}
   hdqsm-qsmrs.al2-6e-6:
     base: hdqsm-qsmrs
     label: α_l2 6e-6
     # The base's α_l2 3e-5 over-smooths; 6e-6 (μ1_l2 = 100·α_l2) gave the best XSIM after PDF and
     # V-SHARP on the simulated head. HD-QSM works on the field in ppm, so one value fits every echo time.
     set: {alpha_l2: 6e-6, mu1_l2: 6e-4}
-  heidi-qsmrs.parity:
-    base: heidi-qsmrs
-    label: HEIDI parity
-    set: {denoise_reference_itk: true}
   tfi-qsmrs.parity:
     base: tfi-qsmrs
     label: MEDI parity
