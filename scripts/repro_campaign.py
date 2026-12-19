@@ -1,7 +1,8 @@
 """The harmonization matrix's campaign: scripts/repro_campaign.yml (see its header).
 
 load() reads and checks it. derive() turns the discovered submissions into the campaign's matrix for
-pipeline.py: the listed methods, plus each parity version as its own entry (the base submission with
+pipeline.py: the listed methods (with their `settings` as a fixed `preset`), plus each parity
+version as its own entry (the base submission with
 a fixed `preset`, which run_algo passes like --set overrides), with a field-mapping variant's `chain`
 attached. A variant's `per_acquisition` values join its preset for the acquisition being run; on an
 acquisition they don't list, the variant is left out. manifest_entries() gives gen_manifest.py the
@@ -38,6 +39,14 @@ def load(path: Path = CAMPAIGN, algorithms: Path = ROOT / "algorithms") -> dict:
     for s in sorted(methods):
         if spec(s) is None:
             problems.append(f"method {s}: no algorithms/{s}/algorithm.yml")
+    for s, kv in (c.get("settings") or {}).items():
+        if s not in methods:
+            problems.append(f"settings: {s} is not a campaign method")
+            continue
+        declared = {str(p.get("name")) for p in (spec(s) or {}).get("parameters") or []}
+        for k in kv or {}:
+            if k not in declared:
+                problems.append(f"settings: {s} declares no parameter {k!r}")
     for v, d in variants.items():
         base = d.get("base")
         if not base or v.split(".", 1)[0] != base or "." not in v:
@@ -89,7 +98,9 @@ def derive(algos: list[dict], campaign: dict, part: str = "all",
     by = {a["slug"]: a for a in algos}
     methods = {s for slugs in (campaign.get("methods") or {}).values() for s in slugs}
     gpu = set(campaign.get("gpu") or [])
-    out = [by[s] for s in sorted(methods) if s in by]
+    settings = campaign.get("settings") or {}
+    out = [{**by[s], "preset": {k: _value(x) for k, x in settings[s].items()}} if settings.get(s)
+           else by[s] for s in sorted(methods) if s in by]
     for v, d in (campaign.get("variants") or {}).items():
         base = by.get(d["base"])
         if base is None:
@@ -98,7 +109,8 @@ def derive(algos: list[dict], campaign: dict, part: str = "all",
         if per_acq and not all(acquisition in by_acq for by_acq in per_acq.values()):
             print(f"[campaign] {v}: no per-acquisition value for {acquisition}; left out")
             continue
-        preset = {**(d.get("set") or {}), **{k: by_acq[acquisition] for k, by_acq in per_acq.items()}}
+        preset = {**(settings.get(d["base"]) or {}), **(d.get("set") or {}),
+                  **{k: by_acq[acquisition] for k, by_acq in per_acq.items()}}
         a = {**base, "slug": v, "name": f"{base['name']} · {d['label']}",
              "preset": {k: _value(x) for k, x in preset.items()}}
         if d.get("chain") is not None:
@@ -131,6 +143,8 @@ def manifest_entries(base_entries: dict, campaign: dict) -> list[dict]:
             continue
         out.append({**base, "slug": v, "name": f"{base['name']} · {d['label']}",
                     "variant_of": d["base"], "repro_only": True,
-                    "preset": {**{k: _value(x) for k, x in (d.get("set") or {}).items()},
+                    "preset": {**{k: _value(x) for k, x in {**((campaign.get("settings") or {})
+                                                                  .get(d["base"]) or {}),
+                                                               **(d.get("set") or {})}.items()},
                                **{k: "per acquisition" for k in d.get("per_acquisition") or {}}}})
     return out

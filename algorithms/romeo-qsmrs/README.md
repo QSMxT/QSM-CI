@@ -20,10 +20,11 @@ fit.
 
 `run.sh` is a single `qsmxt fieldmap romeo` call over the input phase, magnitude, mask and
 `params.json`, writing the total field in ppm.
-It passes no ROMEO setting of its own (only `individual_unwrapping` / `correct_global` when they are
-set), so it runs QSMxT's defaults for the pinned release. From QSMxT v12.3.0 those re-unwrap, in
+It passes no ROMEO setting of its own (only `individual_unwrapping`, `correct_global` and
+`temporal_uncertain_unwrapping` when they are set), so it runs QSMxT's defaults for the pinned release. From QSMxT v12.3.0 those re-unwrap, in
 template mode, the voxels whose temporal unwrapping is uncertain (quality below 0.5, ROMEO.jl's
-default; astewartau/QSM.rs#492); v12.2.0 and earlier used 0, which leaves them as they are. Single-echo
+default; astewartau/QSM.rs#492); v12.2.0 and earlier used 0, which leaves them as they are (`temporal_uncertain_unwrapping: 0`
+reproduces it). Single-echo
 data and individual mode are unchanged.
 
 ```bash

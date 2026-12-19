@@ -137,6 +137,37 @@ def test_committed_per_acquisition_values_cover_every_campaign_acquisition():
             assert acqs <= set(by_acq), f"{v} {k}: missing {sorted(acqs - set(by_acq))[:5]}"
 
 
+def test_settings_give_a_method_itself_a_preset_and_its_variants_start_from_it(pipeline, campaign):
+    path, algs = campaign
+    doc = yaml.safe_load(path.read_text())
+    doc["settings"] = {"bfr-a": {"radius": 5}, "fm-a": {"solver": False}}
+    doc["variants"]["bfr-a.p"]["set"] = {}
+    path.write_text(yaml.safe_dump(doc))
+    c = repro_campaign.load(path, algs)
+    base = [_row(pipeline, s, st) for s, st in [("fm-a", "field-mapping"), ("bfr-a", "bfr"), ("bfr-b", "bfr")]]
+    out = {a["slug"]: a for a in repro_campaign.derive(base, c)}
+    assert out["bfr-a"]["slug"] == "bfr-a" and out["bfr-a"]["preset"] == {"radius": "5"}
+    assert "preset" not in out["bfr-b"]
+    assert out["bfr-a.p"]["preset"] == {"radius": "5"}
+    assert out["fm-a.x"]["preset"] == {"solver": "true"}      # the variant's own set wins
+
+
+def test_settings_must_name_a_campaign_method_and_a_declared_parameter(campaign):
+    path, algs = campaign
+    doc = yaml.safe_load(path.read_text())
+    for settings, msg in (({"not-a-method": {"x": 1}}, "not a campaign method"),
+                          ({"bfr-a": {"radiuss": 1}}, "declares no parameter 'radiuss'")):
+        doc["settings"] = settings
+        path.write_text(yaml.safe_dump(doc))
+        with pytest.raises(SystemExit, match=msg):
+            repro_campaign.load(path, algs)
+
+
+def test_the_campaign_runs_romeo_as_the_v12_2_campaign():
+    """ROMEO without temporal uncertain re-unwrapping, QSMxT v12.2.0's field map (QSMxT#625)."""
+    assert repro_campaign.load()["settings"]["romeo-qsmrs"] == {"temporal_uncertain_unwrapping": 0}
+
+
 def test_run_algo_passes_the_preset_under_explicit_overrides(pipeline, monkeypatch, tmp_path):
     seen = {}
     monkeypatch.setattr(pipeline, "cli_run_argv", lambda algo, i, o, af, runner, ov: seen.setdefault("ov", ov) or ["true"])
