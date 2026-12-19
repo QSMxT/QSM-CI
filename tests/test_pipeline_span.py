@@ -135,9 +135,10 @@ def test_candidate_is_a_parity_only_pipeline_submission():
     assert meta["stage"] == "pipeline" and meta["source"] == "qsmrs"
     # never scored or listed: it is a parity candidate (the pinned qsmxt, v13.3.0, has --pipeline)
     assert not meta.get("ci_skip") and meta.get("parity_only") is True
-    # `pipeline` picks the toolbox; `dataset_mask` gives it the dataset's mask and `qsm_reference`
-    # sets χ's reference (both for UK Biobank's pair)
-    assert [p["name"] for p in meta["parameters"]] == ["pipeline", "dataset_mask", "qsm_reference"]
+    # `pipeline` picks the toolbox; `dataset_mask` gives it the dataset's mask, `qsm_reference`
+    # sets χ's reference and `field_strength_source` its ppm conversion (all for UK Biobank's pair)
+    assert [p["name"] for p in meta["parameters"]] == ["pipeline", "dataset_mask", "qsm_reference",
+                                                       "field_strength_source"]
 
 
 # --- params.json: ImagingFrequency, Manufacturer -------------------------------------------------
