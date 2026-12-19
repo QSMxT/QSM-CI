@@ -27,3 +27,6 @@ parameters:
   - name: correct_global
     default: false
     description: correct global 2π offsets of each echo and between echoes (QSMxT's default is off from the release after v11.0.0; on in v11.0.0)
+  - name: temporal_uncertain_unwrapping
+    default: 0.5
+    description: re-unwrap voxels whose temporal unwrapping is uncertain (quality below this threshold, 0 for off); QSMxT's default is 0.5 from v12.3.0, 0 before

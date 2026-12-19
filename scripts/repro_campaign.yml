@@ -6,6 +6,9 @@
 # methods:   the submissions in the matrix. Every QSM.rs port of a stage the matrix composes, plus the
 #            originals that have no port. An original with a parity-checked port is left out: the
 #            port stands for it, and its parity version (below) reproduces the original's settings.
+# settings:  fixed settings for a method itself in the matrix (its run ids stay the same; its
+#            parity versions start from them too). Only where the campaign must differ from the
+#            pinned release's defaults.
 # gpu:       methods the CPU matrix skips (matrix_gpu.slurm runs them with --campaign-part gpu).
 # variants:  parity versions, `<base slug>.<tag>`: the base submission run with `set` (the parity
 #            pair's candidate_set in parity/thresholds.yml, plus the original's reference values from
@@ -37,6 +40,12 @@ methods:
   end-to-end: [iqsm-plus-qsmrs, iqsm-qsmrs, ukb-qsm]
 
 gpu: [inr-qsm, modip]
+
+settings:
+  # ROMEO as the v12.2 campaign ran it (QSMxT v12.2.0): no re-unwrapping of voxels whose temporal
+  # unwrapping is uncertain. QSMxT's default is 0.5 from v12.3.0 (QSMxT#625); 0 reproduces v12.2.0's
+  # field map exactly, so reruns on a newer release sit on the same field map as the earlier rows.
+  romeo-qsmrs: {temporal_uncertain_unwrapping: 0}
 
 variants:
   # V-SHARP: the default no longer deconvolves (#416, as in QSMxT), which is STI
