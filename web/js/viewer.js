@@ -51,7 +51,10 @@ const reproResourcesUrl = (pipe, acq) => `${HF_VOL_BASE}repro/${acq}/${pipe.repl
 const reproRegionsUrl = (pipe, acq) => `${HF_VOL_BASE}repro/${acq}/${pipe.replaceAll("+", "_")}-cmp-${acq}__regions.json`;
 // The RSS-combined multi-echo magnitude for this ACQUISITION (one per acq on the Hub, shared by every
 // pipeline of it), the input structural reference the viewer's Magnitude layer shows next to the recon.
-const reproMagnitudeUrl = (acq) => `${HF_VOL_BASE}repro/${acq}/${acq}__magnitude.nii.gz`;
+// Only for an acquisition whose inputs are public (registry `osf_public`): the magnitude is input data,
+// so a cohort with private inputs has none on the Hub and its runs carry no Magnitude layer.
+const reproMagnitudeUrl = (acq) => datasetsReg?.[acq]?.osf_public === false ? undefined
+  : `${HF_VOL_BASE}repro/${acq}/${acq}__magnitude.nii.gz`;
 // The two INTERMEDIATE maps of a harmonization pipeline, published next to the recon. Both are
 // per-COLUMN artifacts, not per-pipeline: the total field belongs to the field-mapping method alone,
 // and the local field to the (field-mapping, background-removal) pair — every pipeline built on that
@@ -86,7 +89,8 @@ function makeReproRun(pipe, acq, node) {
            pipelineId: pipe, track: "repro", phantom: acq, mode: "composed", stage, combo,
            kind: "chi",   // every harmonization pipeline outputs a susceptibility map → default window ±0.1 ppm
            status: "ok", metrics: reproHeadline(node),
-           volumes: { recon: reproReconUrl(pipe, acq), magnitude: reproMagnitudeUrl(acq),
+           volumes: { recon: reproReconUrl(pipe, acq),
+                      ...(reproMagnitudeUrl(acq) ? { magnitude: reproMagnitudeUrl(acq) } : {}),
                       // parts[0] is the field-mapping stage (3- and 2-part pipelines); parts[1] is the
                       // background removal (3-part only). An end-to-end pipeline has neither.
                       ...(parts.length >= 2 ? { totalfield: reproTotalfieldUrl(parts[0], acq) } : {}),
