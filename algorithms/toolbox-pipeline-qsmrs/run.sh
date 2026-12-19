@@ -15,10 +15,14 @@ IN="${1:-/input}"; OUT="${2:-/output}"
 
 PIPELINE=qsmxt-defaults
 DATASET_MASK=false
+QSM_REFERENCE=
+FIELD_STRENGTH_SOURCE=
 CFG="$IN/config.json"
 if [ -f "$CFG" ]; then
   V=$(jq -r '.pipeline // empty' "$CFG"); [ -n "$V" ] && PIPELINE="$V"
   V=$(jq -r '.dataset_mask // empty' "$CFG"); [ -n "$V" ] && DATASET_MASK="$V"
+  V=$(jq -r '.qsm_reference // empty' "$CFG"); [ -n "$V" ] && QSM_REFERENCE="$V"
+  V=$(jq -r '.field_strength_source // empty' "$CFG"); [ -n "$V" ] && FIELD_STRENGTH_SOURCE="$V"
 fi
 
 WORK="$(mktemp -d)"
@@ -154,7 +158,22 @@ fi
 # changes one. `--output-space acquired` (QSMxT's default, given so a pipeline cannot change it)
 # puts the outputs back on the input grid when qsmxt resampled to an axial one. stdin is closed so
 # nothing can wait for an answer.
-qsmxt run "$BIDS" "$WORK/out" --pipeline "$PIPELINE" --output-space acquired "${R2P[@]}" "${MASK[@]}" < /dev/null
+# `qsm_reference` replaces the pipeline's reference (an original that writes unreferenced χ is
+# compared with `none`), `field_strength_source` its ppm conversion (an original that converts with
+# params.json's B0 is compared with `centre-frequency`). Parity and scoring jobs have no network, so a step that would download
+# model weights fails; that is said plainly rather than left as a DNS error in qsmxt's log.
+REF=(); [ -z "$QSM_REFERENCE" ] || REF=(--qsm-reference "$QSM_REFERENCE")
+[ -z "$FIELD_STRENGTH_SOURCE" ] || REF+=(--field-strength-source "$FIELD_STRENGTH_SOURCE")
+set +e
+qsmxt run "$BIDS" "$WORK/out" --pipeline "$PIPELINE" --output-space acquired "${REF[@]}" "${R2P[@]}" "${MASK[@]}" < /dev/null 2>&1 | tee "$WORK/qsmxt.log"
+rc=${PIPESTATUS[0]}
+set -e
+if [ "$rc" -ne 0 ]; then
+  if grep -q "weight download" "$WORK/qsmxt.log"; then
+    echo "toolbox-pipeline-qsmrs: pipeline $PIPELINE needs a network model ($(grep -o 'weight download ([^)]*)' "$WORK/qsmxt.log" | head -n 1)), and this job has no network: use the image with the models layer, or a setting that avoids the step (e.g. qsm_reference)" >&2
+  fi
+  exit "$rc"
+fi
 D="$WORK/out/derivatives/qsmxt"
 
 # The file qsmxt wrote under this name, wherever in its tree (published or workflow/); empty if none.

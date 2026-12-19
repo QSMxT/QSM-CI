@@ -566,8 +566,16 @@ pairs:
     # UK Biobank's brain mask comes from its T1 pipeline, which no pipeline input can make, so both
     # sides start from the dataset's mask (the reference takes it as an input; the candidate is
     # told to use it). Everything after is compared: both phase-reliability trims, unwrapping, echo
-    # combination, V-SHARP and iLSQR.
-    candidate_set: { pipeline: uk-biobank, dataset_mask: true }
+    # combination, V-SHARP and iLSQR. The reference's χ is unreferenced (`recon.m` writes
+    # UKBiobank_QSM_core's iLSQR output as it is), so the candidate's reference is off: the
+    # `uk-biobank` pipeline pins χ to UK Biobank's CSF mixture model on SynthSeg's ventricles
+    # (QSMxT/QSMxT#743), which parity jobs cannot run (no network for its weights) and which the
+    # original does not do here. Its ppm conversion is params.json's B0 (CONTRACT.md: ImagingFrequency
+    # / γ where the dataset has it), so the candidate converts with the centre frequency too, where
+    # the pipeline's own is UK Biobank's nominal field (QSMxT/QSMxT#743; on the Prisma bridge scan the
+    # two differ by 3.5 %, χ NRMSE 3.509 % at r 0.9999999999967). The original keeps its own defaults
+    # (docs/parity.md).
+    candidate_set: { pipeline: uk-biobank, dataset_mask: true, qsm_reference: none, field_strength_source: centre-frequency }
     # The reference's `mask` is its first trimmed mask; the candidate's is the brain mask it was
     # given. Renamed so the two are not compared as one.
     reference_names: { mask: mask_trimmed }

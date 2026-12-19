@@ -36,3 +36,14 @@ parameters:
   description: >
     use the dataset's brain mask (`--use-custom-masks`) instead of the one the pipeline makes:
     for a toolbox whose own mask needs data the pipeline is not given (UK Biobank's T1 mask)
+- name: qsm_reference
+  default: ""
+  description: >
+    what χ's zero is pinned to (`--qsm-reference`: none, mean or a SynthSeg region); empty keeps
+    the pipeline's own; a pair whose original writes unreferenced χ (UK Biobank's `recon.m`) sets `none`
+- name: field_strength_source
+  default: ""
+  description: >
+    the field strength phase is converted to ppm with (`--field-strength-source`: centre-frequency
+    or nominal); empty keeps the pipeline's own. For a pair whose original converts with
+    params.json's B0 (ImagingFrequency / γ where the dataset has it), `centre-frequency`
