@@ -524,8 +524,19 @@ jobs:
           IMG: ${{ steps.qsmrs.outputs.image }}
         run: docker rmi "$IMG" "${IMG%-models}" 2>/dev/null || true
 
-      - uses: actions/upload-artifact@v7
+      # A dataset whose inputs are private (scripts/datasets.json `osf_public: false`) keeps its
+      # volumes off the artifact: anyone signed in to GitHub can download a public repo's artifacts,
+      # and the intermediates include input-equivalent data (e.g. the complex fit's real/imag parts).
+      - name: Are this dataset's inputs public?
+        id: public
         if: always()
+        env:
+          PHANTOM: ${{ matrix.phantom }}
+        run: |
+          python3 -c 'import json,os; r=json.load(open("scripts/datasets.json")).get(os.environ["PHANTOM"], {}); print("public=" + ("false" if r.get("osf_public") is False else "true"))' >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.public.outputs.public == 'true'
         with:
           name: parity-${{ needs.plan.outputs.key }}-${{ matrix.algorithm }}-${{ matrix.phantom }}
           retention-days: 30
@@ -537,6 +548,18 @@ jobs:
             .parity/*/provenance.json
             .parity/*/*.nii.gz
             .parity/*/intermediates/*.nii.gz
+
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.public.outputs.public != 'true'
+        with:
+          name: parity-${{ needs.plan.outputs.key }}-${{ matrix.algorithm }}-${{ matrix.phantom }}
+          retention-days: 30
+          if-no-files-found: ignore
+          include-hidden-files: true
+          path: |
+            parity-report.md
+            parity.json
+            .parity/*/provenance.json
 
       # The verdict alone, small, for the report job (the artifact above holds the volumes too).
       - uses: actions/upload-artifact@v7
