@@ -3,8 +3,9 @@
 `qsm-ci run --set offset_order=N` must pass `--bf-offset-order N` to `qsmxt bgremove` (PDF, iSMV,
 LBV: the polynomial removed from the local field) or `--tfi-offset-order N` to `qsmxt invert tfi`.
 The default, `auto`, is QSM.rs's single-echo rule value with one echo (3; TFI 2) and 0 otherwise;
-an explicit number wins, and at 0 no flag is passed. A qsmxt without the flag makes run.sh fail
-rather than run without the setting. Wiring only: a stand-in `qsmxt` records every call.
+an explicit number wins. A qsmxt with the flag gets it even at 0, since from QSMxT v13.3.0 an
+omitted flag means QSMxT's own single-echo default (on). A qsmxt without the flag makes run.sh fail
+rather than run without a non-zero setting. Wiring only: a stand-in `qsmxt` records every call.
 """
 from __future__ import annotations
 
@@ -77,6 +78,16 @@ def test_an_explicit_number_wins_over_auto(algo, tmp_path):
     assert code == 0 and _flag_value(calls, flag) == 0, calls
     code, calls = _run(algo, tmp_path, {"offset_order": 1}, current, te=(0.004, 0.012))
     assert code == 0 and _flag_value(calls, flag) == 1, calls
+
+
+@pytest.mark.parametrize("algo", WRAPPERS)
+def test_0_is_passed_explicitly_when_qsmxt_has_the_flag(algo, tmp_path):
+    """Leaving the flag out at 0 lets QSMxT v13.3.0+ apply its single-echo default."""
+    flag = WRAPPERS[algo]
+    current = f"--field-strength --depth --n-cg {flag}"
+    for config, te in (({"offset_order": 0}, (0.004,)), (None, (0.004, 0.012))):
+        code, calls = _run(algo, tmp_path, config, current, te=te)
+        assert code == 0 and f"{flag} 0" in calls[0], (config, calls)
 
 
 @pytest.mark.parametrize("algo", WRAPPERS)

@@ -41,7 +41,7 @@ fi
 # puts into χ.
 # Default `auto`: with one echo (params.json TE) QSM.rs's single-echo rule value (tfi.single-echo-offset: 2),
 # otherwise 0, as QSMxT adjusts per scan for a bipolar readout. An explicit number wins (0 keeps a
-# parity version as its toolbox runs it). A qsmxt without the flag is an error, so a setting is never
+# parity version as its toolbox runs it). A qsmxt without the flag is an error for a non-zero setting, so it is never
 # dropped. What was applied goes to the run log.
 OFFSET=auto
 [ -f "$CFG" ] && OFFSET=$(jq -r '.offset_order // "auto"' "$CFG")
@@ -49,10 +49,12 @@ if [ "$OFFSET" = auto ]; then
   if [ "$(jq '.TE | length' "$IN/params.json")" -eq 1 ]; then OFFSET=2; else OFFSET=0; fi
   echo "offset_order auto: $OFFSET ($(jq '.TE | length' "$IN/params.json") echo(es); QSM.rs rule tfi.single-echo-offset)"
 fi
-if [ "$OFFSET" != 0 ]; then
-  qsmxt invert tfi --help 2>/dev/null | grep -q -- '--tfi-offset-order' \
-    || { echo "offset_order $OFFSET needs a qsmxt with --tfi-offset-order" >&2; exit 1; }
+# The flag goes in even for 0: from QSMxT v13.3.0 an omitted flag means QSMxT's own single-echo
+# default, which is on. A qsmxt without the flag has the correction off, so 0 needs no flag there.
+if qsmxt invert tfi --help 2>/dev/null | grep -q -- '--tfi-offset-order'; then
   SET="$SET --tfi-offset-order $OFFSET"
+elif [ "$OFFSET" != 0 ]; then
+  echo "offset_order $OFFSET needs a qsmxt with --tfi-offset-order" >&2; exit 1
 fi
 
 # QSMxT after v10.0.0 runs TFI as the MEDI toolbox implements it (MEDI_L1 with a preconditioner,
