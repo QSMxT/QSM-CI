@@ -16,6 +16,7 @@ SET=""
 CFG="$IN/config.json"
 if [ -f "$CFG" ]; then
   V=$(jq -r '.echo_weighting // empty' "$CFG"); [ -n "$V" ] && SET="$SET --echo-weighting $V"
+  V=$(jq -r '.dl_b0_aligned // empty' "$CFG"); [ -n "$V" ] && SET="$SET --dl-b0-aligned $V"
 fi
 qsmxt invert iqsm "$IN/phase.nii.gz" -m "$IN/mask.nii.gz" -o "$OUT/chimap.nii.gz" \
   --field-strength "$FIELD" --echo-times $TES --b0-direction $B0DIR $MAG $SET
