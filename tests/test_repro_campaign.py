@@ -168,6 +168,10 @@ def test_the_campaign_runs_romeo_as_the_v12_2_campaign():
     assert repro_campaign.load()["settings"]["romeo-qsmrs"] == {"temporal_uncertain_unwrapping": 0}
 
 
+def test_the_campaign_runs_inr_qsm_at_tv_0_02_and_100_epochs():
+    assert repro_campaign.load()["settings"]["inr-qsm"] == {"TV_weight": 0.02, "epoch": 100}
+
+
 def test_run_algo_passes_the_preset_under_explicit_overrides(pipeline, monkeypatch, tmp_path):
     seen = {}
     monkeypatch.setattr(pipeline, "cli_run_argv", lambda algo, i, o, af, runner, ov: seen.setdefault("ov", ov) or ["true"])
