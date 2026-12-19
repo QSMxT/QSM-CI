@@ -105,7 +105,7 @@ reconstructions to the Hub and deletes them as it ends (`stream_publish.sh`), an
 acquisition keep each task to ~60 pipelines.
 
 ```bash
-N=$(python -c "import json; print(sum(v.get('track') == 'repro' for v in json.load(open('scripts/datasets.json')).values()))")
+N=$(python -c "import json; print(sum(v.get('track') == 'repro' and v.get('active', True) for v in json.load(open('scripts/datasets.json')).values()))")
 PREP=$(sbatch --parsable scripts/repro_slurm/prep.slurm)                    # transforms + SynthSeg, once
 export STREAM_PUBLISH=1 RUNS_PREFIX=runs-repro-v11 N_SHARDS=16
 # array indices stop at 1000 on Bunya: one array per 1000 tasks, ARRAY_OFFSET = its first task
