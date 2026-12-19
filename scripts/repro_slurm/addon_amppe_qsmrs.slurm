@@ -26,7 +26,7 @@ export QSM_CI_JOBS=4
 mapfile -t ACQS < <(python -c "
 import json
 reg = json.load(open('scripts/datasets.json'))
-print('\n'.join(sorted(k for k, v in reg.items() if v.get('track') == 'repro')))")
+print('\n'.join(sorted(k for k, v in reg.items() if v.get('track') == 'repro' and v.get('active', True))))")
 ACQ=${ACQS[$SLURM_ARRAY_TASK_ID]}
 
 echo "== [amppe-qsmrs] acquisition $ACQ (focus=amp-pe-qsmrs, QSMCI_SANDBOX_DIR=$QSMCI_SANDBOX_DIR)"

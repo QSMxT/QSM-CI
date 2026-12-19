@@ -42,13 +42,14 @@ N_SHARDS=${N_SHARDS:-16}
 # splits on the commas and passes only INCLUDE=a.
 # SKIP_IDS (a file of run ids, one per line) leaves pipelines an earlier tranche already computed out
 # of the matrix, e.g. the ok rows of a first tranche run with INCLUDE (pipeline.py --skip-ids).
-# REPRO_ACQS (shell glob, default *) limits the campaign to matching acquisitions, e.g.
+# REPRO_ACQS (shell glob, default *) limits the campaign to matching active acquisitions (entries
+# with active: false, such as the harmonization pilot, are skipped), e.g.
 # REPRO_ACQS='s0*' for the EMTP traveling heads; size --array to match (acquisitions x shards).
 mapfile -t ACQS < <(python -c "
 import fnmatch, json, os
 reg = json.load(open('scripts/datasets.json'))
 pat = os.environ.get('REPRO_ACQS', '*')
-print('\n'.join(sorted(k for k, v in reg.items() if v.get('track') == 'repro' and fnmatch.fnmatch(k, pat))))")
+print('\n'.join(sorted(k for k, v in reg.items() if v.get('track') == 'repro' and v.get('active', True) and fnmatch.fnmatch(k, pat))))")
 # ARRAY_OFFSET: Bunya caps array indices at 1000 (MaxArraySize 1001), so a campaign of more tasks
 # is submitted as several arrays, each with the offset of its first task.
 TASK=$((SLURM_ARRAY_TASK_ID + ${ARRAY_OFFSET:-0}))

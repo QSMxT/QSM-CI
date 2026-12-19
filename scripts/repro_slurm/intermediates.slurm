@@ -30,13 +30,14 @@ export PROOT_NO_SECCOMP=1
 export QSMCI_SANDBOX_DIR=/scratch/project_mnt/S0169/uqaste15/projects/qsm-ci/data/2026-11-07-qsmci-ghcr-sifs   # runner execs the prebuilt .sif here
 export QSM_CI_JOBS=4
 
-# REPRO_ACQS (shell glob, default *) limits the campaign to matching acquisitions, e.g.
+# REPRO_ACQS (shell glob, default *) limits the campaign to matching active acquisitions (entries
+# with active: false, such as the harmonization pilot, are skipped), e.g.
 # REPRO_ACQS='s0*' for the EMTP traveling heads; size --array to match (acquisitions x shards).
 mapfile -t ACQS < <(python -c "
 import fnmatch, json, os
 reg = json.load(open('scripts/datasets.json'))
 pat = os.environ.get('REPRO_ACQS', '*')
-print('\n'.join(sorted(k for k, v in reg.items() if v.get('track') == 'repro' and fnmatch.fnmatch(k, pat))))")
+print('\n'.join(sorted(k for k, v in reg.items() if v.get('track') == 'repro' and v.get('active', True) and fnmatch.fnmatch(k, pat))))")
 ACQ=${ACQS[$SLURM_ARRAY_TASK_ID]}
 
 echo "== [intermediates] acquisition $ACQ"
