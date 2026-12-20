@@ -593,6 +593,11 @@ pairs:
         chimap: { nrmse_max: 0.01, correlation_min: 0.9999, max_abs_max: 0.00003, p99_abs_max: 0.000005 }
         measured:
           main: "local run 2026-11-13: QSMxT ukb-pipeline (qsm-core f68bf12, QSM.rs#473) vs reference v3 sha256:7729e63a…, dataset mask (limits)"
+      ukb-geometry:
+        # Synthetic UK Biobank geometry (QSMxT/QSM-CI#467: Shi et al. 2022 subject 1 via qsm-forward, 256x288x48 at
+        # 0.7986x0.7986x3 mm, 22 degree tilt, mask reaching the slab's first slice). PROVISIONAL limits, replaced by the
+        # baseline run's before this is merged.
+        chimap: { nrmse_max: 0.05, correlation_min: 0.9999, max_abs_max: 0.001, p99_abs_max: 0.0001 }
   fit-ppm-complex:
     reference: fit-ppm-complex-cornell   # MEDI 2024.11.26 Fit_ppm_complex + unwrapPhase (#322)
     candidate: fit-ppm-complex-qsmrs     # ci_skip for scoring: v10.0.0 has no complex fit
