@@ -595,9 +595,14 @@ pairs:
           main: "local run 2026-11-13: QSMxT ukb-pipeline (qsm-core f68bf12, QSM.rs#473) vs reference v3 sha256:7729e63a…, dataset mask (limits)"
       ukb-geometry:
         # Synthetic UK Biobank geometry (QSMxT/QSM-CI#467: Shi et al. 2022 subject 1 via qsm-forward, 256x288x48 at
-        # 0.7986x0.7986x3 mm, 22 degree tilt, mask reaching the slab's first slice). PROVISIONAL limits, replaced by the
-        # baseline run's before this is merged.
-        chimap: { nrmse_max: 0.05, correlation_min: 0.9999, max_abs_max: 0.001, p99_abs_max: 0.0001 }
+        # 0.7986x0.7986x3 mm, 22 degree tilt, mask reaching the slab's first slice). Measured (baseline run
+        # 50597851906, QSMxT main ee0df74 on QSM.rs b986cb0): chi NRMSE 0.0204 %, r 1, max |d| 2.4e-4 ppm, p99 8.1e-6
+        # ppm. Set tight by hand, as for the case above: derive_limits' +0.5 pp would pass the 0.16 % this case exists to
+        # catch (astewartau/QSM.rs#491, before #518: local field 0.15 %, chi 0.16 %). The remainder is iLSQR on this
+        # geometry (astewartau/QSM.rs#519); re-baseline when that changes.
+        chimap: { nrmse_max: 0.05, correlation_min: 0.9999, max_abs_max: 0.0003, p99_abs_max: 0.0000101 }
+        measured:
+          main: "parity run 50597851906 (baseline): QSMxT main ee0df74 (qsm-core b986cb0) vs reference v3 sha256:7729e63a..., dataset mask"
   fit-ppm-complex:
     reference: fit-ppm-complex-cornell   # MEDI 2024.11.26 Fit_ppm_complex + unwrapPhase (#322)
     candidate: fit-ppm-complex-qsmrs     # ci_skip for scoring: v10.0.0 has no complex fit
