@@ -8866,6 +8866,27 @@
       "hf_repo": "qsmxt/qsmci-emtp-inputs",
       "hf_path": "qsmci-inputs/s003001-site3-prisma-local-run3.zip",
       "sha256": "7d3fb7e799ec6b48ddcc4357e234935076a8196704cb2797c566d7cc97b9a2e8"
+    },
+    "ukb-geometry": {
+      "track": "sim",
+      "label": "UK Biobank geometry (synthetic, Shi 2022 subject 1)",
+      "field_strength": 3,
+      "osf_project": "8a2uk",
+      "osf_file": "6b2786bf8497df58bb1969c7",
+      "sha256": "1f03934c90734243f25dc5c7f8756e38764b89e885541da4e2a80d799221a88b",
+      "citation": "Shi Y, Feng R, Li Z, et al. Towards in vivo ground truth susceptibility for single-orientation deep learning QSM: A multi-orientation gradient-echo MRI dataset. NeuroImage 261:119522 (2022), doi:10.1016/j.neuroimage.2022.119522",
+      "prepacked": true,
+      "path": "data/ukb-geometry/scoring",
+      "active": false,
+      "default": false,
+      "generator": {
+        "tool": "qsm-forward",
+        "ref": "0378427",
+        "script": "scripts/make_ukb_geometry_case.py",
+        "source": "Shi et al. 2022 subject 1, orientation 1 (OSF y6rc3, yfms7; published with the authors' permission)",
+        "tilt_deg": 22,
+        "seed": 1
+      }
     }
   },
   "repro_groups": [

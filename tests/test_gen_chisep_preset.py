@@ -31,7 +31,7 @@ def test_every_active_chisep_dataset_is_a_pinned_qsm_forward_preset():
 
 def test_all_chisep_generators_share_one_pin():
     # One qsm-forward commit builds the whole benchmark tier, so the datasets are comparable.
-    refs = {d["generator"]["ref"] for d in _registry().values() if d.get("generator")}
+    refs = {d["generator"]["ref"] for d in _registry().values() if d.get("generator") and d["track"] == "chisep"}
     assert len(refs) == 1, refs
 
 
