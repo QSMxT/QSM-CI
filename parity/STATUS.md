@@ -27,8 +27,8 @@ The latest QSMxT release against each verified original. A release does not chan
 | `toolbox-pipeline-decompose` | `toolbox-pipeline-decompose-qsmci` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-19](https://github.com/QSMxT/QSM-CI/actions/runs/50398976402) | v0.47.0 `631f4f0` | ✅ pass | 8.177% | ✅ current |
 | `toolbox-pipeline-qsmart` | `toolbox-pipeline-qsmart` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-19](https://github.com/QSMxT/QSM-CI/actions/runs/50398976402) | v0.47.0 `631f4f0` | ✅ pass | 8.579% | ✅ current |
 | `toolbox-pipeline-sti` | `toolbox-pipeline-sti` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-19](https://github.com/QSMxT/QSM-CI/actions/runs/50398976402) | v0.47.0 `631f4f0` | ✅ pass | 0.298% | ✅ current |
-| `toolbox-pipeline-ukb` | `toolbox-pipeline-ukb` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-20](https://github.com/QSMxT/QSM-CI/actions/runs/50582298479) | v0.47.0 `631f4f0` | ✅ pass | 0.002657% | ✅ current |
-|  |  | ukb-geometry | never | — | — | — | ⚠️ stale: not run against QSMxT v13.3.0 |
+| `toolbox-pipeline-ukb` | `toolbox-pipeline-ukb` → `toolbox-pipeline-qsmrs` | s005001-site5-prisma-bridge-run1 | [2026-12-21](https://github.com/QSMxT/QSM-CI/actions/runs/50730202559) | v0.47.0 `631f4f0` | ✅ pass | 0.002657% | ✅ current |
+|  |  | ukb-geometry | [2026-12-21](https://github.com/QSMxT/QSM-CI/actions/runs/50730202559) | v0.47.0 `631f4f0` | ❌ fail | 0.1618% | ✅ current |
 | `fit-ppm-complex` | `fit-ppm-complex-cornell` → `fit-ppm-complex-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-19](https://github.com/QSMxT/QSM-CI/actions/runs/50398976402) | v0.47.0 `631f4f0` | ✅ pass | 0% | ✅ current |
 |  |  | sim | [2026-12-19](https://github.com/QSMxT/QSM-CI/actions/runs/50398976402) | v0.47.0 `631f4f0` | ✅ pass | 0% | ✅ current |
 | `amp-pe` | `amp-pe` → `amp-pe-qsmrs` | sim | [2026-12-19](https://github.com/QSMxT/QSM-CI/actions/runs/50398976402) | v0.47.0 `631f4f0` | ✅ pass | 0.4767% | ✅ current |
@@ -118,12 +118,6 @@ The latest QSMxT release against each verified original. A release does not chan
 |  |  | sim | [2026-12-19](https://github.com/QSMxT/QSM-CI/actions/runs/50398976402) | v0.47.0 `631f4f0` | ✅ pass | 0.0007665% | ✅ current |
 | `tfi` | `tfi-cornell` → `tfi-qsmrs` | s002001-site1-achieva-bridge-run1 | [2026-12-19](https://github.com/QSMxT/QSM-CI/actions/runs/50398976402) | v0.47.0 `631f4f0` | ✅ pass | 7.415% | ✅ current |
 |  |  | sim | [2026-12-19](https://github.com/QSMxT/QSM-CI/actions/runs/50398976402) | v0.47.0 `631f4f0` | ✅ pass | 3.56% | ✅ current |
-
-Run the flagged pairs against v13.3.0:
-
-```bash
-gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=toolbox-pipeline-ukb -f dataset=configured -f qsmxt_release=v13.3.0
-```
 
 ## Development: QSMxT main × QSM.rs main
 
@@ -320,7 +314,7 @@ No original code to check against (QSMxT/QSM-CI#302; tested against ground truth
 | `toolbox-pipeline-medi-cornell` | 0.024 % · v13.3.0 | 0.0032 % · v13.2.0 | 0.0032 % · v13.1.0 | 0.024 % · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 0.024 % · v12.2.0 | 0.024 % · v12.1.0 | 0.024 % · v12.0.0 | — | — |
 | `toolbox-pipeline-qsmart` | 8.6 % · v13.3.0 | failing · v13.2.0 | 8.6 % · v13.1.0 | 8.6 % · v13.0.0 | 9 % · v12.3.1 | 9 % · v12.3.0 | 8.6 % · v12.2.0 | 8.6 % · v12.1.0 | 8.6 % · v12.0.0 | — | — |
 | `toolbox-pipeline-sti` | 0.3 % · v13.3.0 | 0.3 % · v13.2.0 | 0.3 % · v13.1.0 | 0.3 % · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 0.3 % · v12.2.0 | 0.3 % · v12.1.0 | 0.3 % · v12.0.0 | — | — |
-| `toolbox-pipeline-ukb` | 0.0027 % · v13.3.0 · no field_strength_source | 0.0027 % · v13.2.0 | 0.0027 % · v13.1.0 | 0.0027 % · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 0.0027 % · v12.2.0 | 0.0027 % · v12.1.0 | 0.0027 % · v12.0.0 | — | — |
+| `toolbox-pipeline-ukb` | failing · v13.3.0 · no field_strength_source | 0.0027 % · v13.2.0 | 0.0027 % · v13.1.0 | 0.0027 % · v13.0.0 | failing · v12.3.1 | failing · v12.3.0 | 0.0027 % · v12.2.0 | 0.0027 % · v12.1.0 | 0.0027 % · v12.0.0 | — | — |
 | `tsvd` | identical · v13.3.0 | identical · v13.2.0 | identical · v13.1.0 | identical · v13.0.0 | identical · v12.3.1 | identical · v12.3.0 | identical · v12.2.0 | identical · v12.1.0 | identical · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
 | `tv` | < 0.001 % · v13.3.0 | < 0.001 % · v13.2.0 | < 0.001 % · v13.1.0 | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |
 | `vsharp` | < 0.001 % · v13.3.0 | < 0.001 % · v13.2.0 | < 0.001 % · v13.1.0 | < 0.001 % · v13.0.0 | < 0.001 % · v12.3.1 | < 0.001 % · v12.3.0 | < 0.001 % · v12.2.0 | < 0.001 % · v12.1.0 | < 0.001 % · v12.0.0 | < 0.001 % · v11.0.0 | failing · v10.0.0 |

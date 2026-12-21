@@ -18,12 +18,8 @@
     "version": "0.47.0",
     "commit": "631f4f0903ecfb0df32f4edbbf0fc994700e359e"
    },
-   "stale": [
-    "toolbox-pipeline-ukb"
-   ],
-   "rerun": [
-    "toolbox-pipeline-ukb"
-   ],
+   "stale": [],
+   "rerun": [],
    "pairs": [
     {
      "pair": "qsmart",
@@ -631,15 +627,15 @@
      "reference": "toolbox-pipeline-ukb",
      "candidate": "toolbox-pipeline-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-toolbox-pipeline-ukb",
      "datasets": [
       {
        "dataset": "s005001-site5-prisma-bridge-run1",
        "last": {
-        "date": "2026-12-20T04:44:39Z",
+        "date": "2026-12-21T04:44:36Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50582298479",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50730202559",
         "qsmrs": {
          "ref": null,
          "commit": "631f4f0903ecfb0df32f4edbbf0fc994700e359e",
@@ -663,19 +659,37 @@
       },
       {
        "dataset": "ukb-geometry",
-       "last": null,
-       "rerun": true,
-       "stale": true,
-       "reasons": [
-        "not run against QSMxT v13.3.0"
-       ]
+       "last": {
+        "date": "2026-12-21T04:44:36Z",
+        "result": "fail",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50730202559",
+        "qsmrs": {
+         "ref": null,
+         "commit": "631f4f0903ecfb0df32f4edbbf0fc994700e359e",
+         "version": "0.47.0"
+        },
+        "qsmxt": {
+         "commit": "dab17d1684ca979782f8f94c24940786b568fc11"
+        },
+        "nrmse": 0.1618012022356206,
+        "max_abs": 0.01065956149250269,
+        "correlation": 0.9999986912478322,
+        "dice": null,
+        "release": "v13.3.0",
+        "dropped_settings": [
+         "field_strength_source"
+        ],
+        "why": "chimap max_abs 0.01066 ppm (limit <= 0.0003 ppm)"
+       },
+       "rerun": false,
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=toolbox-pipeline-ukb -f dataset=configured -f qsmxt_release=v13.3.0",
      "badge": {
-      "kind": "stale",
-      "message": "stale \u00b7 v13.3.0 \u00b7 no field_strength_source",
-      "color": "orange"
+      "kind": "failing",
+      "message": "failing \u00b7 v13.3.0 \u00b7 no field_strength_source",
+      "color": "red"
      }
     },
     {
@@ -40985,7 +40999,7 @@
   "toolbox-pipeline-ukb": [
    {
     "release": "v13.3.0",
-    "date": "2026-12-20T04:44:39Z",
+    "date": "2026-12-21T04:44:36Z",
     "qsmxt": {
      "ref": "v13.3.0",
      "commit": "dab17d1684ca979782f8f94c24940786b568fc11"
@@ -40999,9 +41013,9 @@
      {
       "dataset": "s005001-site5-prisma-bridge-run1",
       "last": {
-       "date": "2026-12-20T04:44:39Z",
+       "date": "2026-12-21T04:44:36Z",
        "result": "pass",
-       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50582298479",
+       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50730202559",
        "qsmrs": {
         "ref": null,
         "commit": "631f4f0903ecfb0df32f4edbbf0fc994700e359e",
@@ -41019,12 +41033,37 @@
         "field_strength_source"
        ]
       }
+     },
+     {
+      "dataset": "ukb-geometry",
+      "last": {
+       "date": "2026-12-21T04:44:36Z",
+       "result": "fail",
+       "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50730202559",
+       "qsmrs": {
+        "ref": null,
+        "commit": "631f4f0903ecfb0df32f4edbbf0fc994700e359e",
+        "version": "0.47.0"
+       },
+       "qsmxt": {
+        "commit": "dab17d1684ca979782f8f94c24940786b568fc11"
+       },
+       "nrmse": 0.1618012022356206,
+       "max_abs": 0.01065956149250269,
+       "correlation": 0.9999986912478322,
+       "dice": null,
+       "release": "v13.3.0",
+       "dropped_settings": [
+        "field_strength_source"
+       ],
+       "why": "chimap max_abs 0.01066 ppm (limit <= 0.0003 ppm)"
+      }
      }
     ],
     "badge": {
-     "kind": "current",
-     "message": "0.0027 % \u00b7 v13.3.0 \u00b7 no field_strength_source",
-     "color": "brightgreen"
+     "kind": "failing",
+     "message": "failing \u00b7 v13.3.0 \u00b7 no field_strength_source",
+     "color": "red"
     }
    },
    {

@@ -81466,10 +81466,10 @@
    "dataset": "s005001-site5-prisma-bridge-run1",
    "track": "released",
    "release": "v13.3.0",
-   "date": "2026-12-20T04:44:39Z",
-   "run_id": "50582298479",
-   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50582298479",
-   "qsmci_commit": "b43d3e889213b1e3c1d67aaf94b36cab373994e8",
+   "date": "2026-12-21T04:44:36Z",
+   "run_id": "50730202559",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50730202559",
+   "qsmci_commit": "9a0dac2bb552881a4a4cca30e4b9b2b5765dc852",
    "thresholds": "fda2a457797d",
    "reference": {
     "slug": "toolbox-pipeline-ukb",
@@ -81479,8 +81479,8 @@
    },
    "candidate": {
     "slug": "toolbox-pipeline-qsmrs",
-    "image": "qsmxt-under-test:50582298479-j0",
-    "digest": "sha256:1c6d3efd4cc6f7b31b7b6ef2019243f22fd5d966961a26cb0dd192fae02f79e8",
+    "image": "qsmxt-under-test:50730202559-j0",
+    "digest": "sha256:ba98b1e56e457d48a26d8cca180c2599fe2fef2e331c2bdf0a979011886c18f2",
     "qsmxt": "qsmxt 13.3.0"
    },
    "qsmrs": {
@@ -81513,6 +81513,64 @@
      "nonfinite": 0
     }
    }
+  },
+  {
+   "pair": "toolbox-pipeline-ukb",
+   "dataset": "ukb-geometry",
+   "track": "released",
+   "release": "v13.3.0",
+   "date": "2026-12-21T04:44:36Z",
+   "run_id": "50730202559",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50730202559",
+   "qsmci_commit": "9a0dac2bb552881a4a4cca30e4b9b2b5765dc852",
+   "thresholds": "55911eadf394",
+   "reference": {
+    "slug": "toolbox-pipeline-ukb",
+    "image": "ghcr.io/astewartau/qsm-ci/matlab-ukb-qsm@sha256:7729e63a552f043e43043c5742cfcbb3a3f8d56a8f0679f2f6c67c28ea827348",
+    "digest": "sha256:7729e63a552f043e43043c5742cfcbb3a3f8d56a8f0679f2f6c67c28ea827348",
+    "id": "sha256:7729e63a552f043e43043c5742cfcbb3a3f8d56a8f0679f2f6c67c28ea827348"
+   },
+   "candidate": {
+    "slug": "toolbox-pipeline-qsmrs",
+    "image": "qsmxt-under-test:50730202559-j1",
+    "digest": "sha256:74ff29faf0508296248f460f4d0e1b70dc533ee6602cfdb09fc27d512c4b06e8",
+    "qsmxt": "qsmxt 13.3.0"
+   },
+   "qsmrs": {
+    "ref": null,
+    "commit": "631f4f0903ecfb0df32f4edbbf0fc994700e359e",
+    "version": "0.47.0"
+   },
+   "qsmxt": {
+    "ref": "v13.3.0",
+    "commit": "dab17d1684ca979782f8f94c24940786b568fc11"
+   },
+   "dropped_settings": [
+    "field_strength_source"
+   ],
+   "set": {
+    "candidate": {
+     "pipeline": "uk-biobank",
+     "dataset_mask": true,
+     "qsm_reference": "none"
+    }
+   },
+   "result": "fail",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.1618012022356206,
+     "correlation": 0.9999986912478322,
+     "max_abs": 0.01065956149250269,
+     "p99_abs": 4.1793100535869815e-05,
+     "nonfinite": 0
+    }
+   },
+   "failed": [
+    "chimap max_abs 0.01066 ppm (limit <= 0.0003 ppm)",
+    "chimap nrmse 0.1618% (limit <= 0.05%)",
+    "chimap p99_abs 4.179e-05 ppm (limit <= 1.01e-05 ppm)"
+   ]
   },
   {
    "pair": "tsvd",
