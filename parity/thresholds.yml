@@ -1161,6 +1161,9 @@ pairs:
     reference: xqsm
     candidate: xqsm-qsmrs
     enabled: true
+    # dl_b0_aligned off: the original runs on the scan's grid; QSMxT's default (rotate, QSMxT#742,
+    # astewartau/QSM.rs#515) resamples tilted inputs onto a B0-aligned grid around the network.
+    candidate_set: { dl_b0_aligned: "off" }
     qsmrs_models: true
     qsmrs_paths: [src/fft.rs, src/grid.rs, src/inversion/tile_budget.rs, src/inversion/tiled.rs,
                   src/inversion/xqsm.rs, src/models/, src/pipeline/inversion.rs,
@@ -1247,6 +1250,9 @@ pairs:
     reference: qsmgan
     candidate: qsmgan-qsmrs
     enabled: true
+    # dl_b0_aligned off: the original runs on the scan's grid; QSMxT's default (rotate, QSMxT#742,
+    # astewartau/QSM.rs#515) resamples tilted inputs onto a B0-aligned grid around the network.
+    candidate_set: { dl_b0_aligned: "off" }
     qsmrs_models: true
     qsmrs_paths: [src/fft.rs, src/grid.rs, src/inversion/qsmgan.rs, src/inversion/tile_budget.rs,
                   src/inversion/tiled.rs, src/models/, src/pipeline/inversion.rs,
@@ -1267,6 +1273,9 @@ pairs:
     reference: modl-qsm
     candidate: modl-qsm-qsmrs
     enabled: true
+    # dl_b0_aligned off: the original runs on the scan's grid; QSMxT's default (rotate, QSMxT#742,
+    # astewartau/QSM.rs#515) resamples tilted inputs onto a B0-aligned grid around the network.
+    candidate_set: { dl_b0_aligned: "off" }
     # The first look's 1.5–3.8 % was the reference wrapper writing χ through the mask's uint8
     # header (fixed in QSMxT/QSM-CI#331); with float32 output the port is 0.0002 %. Two more wrapper
     # bugs, fixed here: χ was padded back at the end where model_test had cropped slice 0 of an odd
@@ -1293,6 +1302,9 @@ pairs:
     reference: ir2qsm
     candidate: ir2qsm-qsmrs
     enabled: true
+    # dl_b0_aligned off: the original runs on the scan's grid; QSMxT's default (rotate, QSMxT#742,
+    # astewartau/QSM.rs#515) resamples tilted inputs onto a B0-aligned grid around the network.
+    candidate_set: { dl_b0_aligned: "off" }
     # The authors' default adds noise in the decoder at inference; QSM.rs's export is the
     # noise-free branch, so the reference runs with it off.
     reference_set: { add_noise: "false" }
@@ -1336,6 +1348,9 @@ pairs:
     reference: nextqsm
     candidate: nextqsm-qsmrs
     enabled: true
+    # dl_b0_aligned off: the original runs on the scan's grid; QSMxT's default (rotate, QSMxT#742,
+    # astewartau/QSM.rs#515) resamples tilted inputs onto a B0-aligned grid around the network.
+    candidate_set: { dl_b0_aligned: "off" }
     # astewartau/QSM.rs#367 pads odd axes as the package does (70.6 % → 0.038 % on an odd box).
     # The package itself moves by ~0.1 % between CPUs (the regulariser's sign(VarNet(x)) flips
     # near-zero voxels), which is what is left here: sim 0.016 %, EMTP 0.10 % (max |Δ| 0.008 ppm).
@@ -1527,6 +1542,9 @@ pairs:
     reference: iqsm
     candidate: iqsm-qsmrs
     enabled: true
+    # dl_b0_aligned off: the original runs on the scan's grid; QSMxT's default (rotate, QSMxT#742,
+    # astewartau/QSM.rs#515) resamples tilted inputs onto a B0-aligned grid around the network.
+    candidate_set: { dl_b0_aligned: "off" }
     qsmrs_models: true
     qsmrs_paths: [src/grid.rs, src/inversion/iqsm.rs, src/inversion/iqsm_echo_weighting.rs,
                   src/inversion/tile_budget.rs, src/inversion/tiled.rs, src/models/,
@@ -1564,6 +1582,9 @@ pairs:
     reference: iqfm
     candidate: iqfm-qsmrs
     enabled: true
+    # dl_b0_aligned off: the original runs on the scan's grid; QSMxT's default (rotate, QSMxT#742,
+    # astewartau/QSM.rs#515) resamples tilted inputs onto a B0-aligned grid around the network.
+    candidate_set: { dl_b0_aligned: "off" }
     qsmrs_models: true
     qsmrs_paths: [src/grid.rs, src/inversion/iqfm.rs, src/inversion/iqsm.rs,
                   src/inversion/iqsm_echo_weighting.rs, src/inversion/tile_budget.rs,
