@@ -5,7 +5,7 @@ IN="${1:-/input}"; OUT="${2:-/output}"
 
 # B0 direction and field strength from params.json (QSMCI_* env, CONTRACT.md).
 B0DIR="${QSMCI_B0_DIR:-0 0 1}"
-# --dl-b0-aligned (qsmxt after v13.3.0): `off` runs the network on the scan's grid, as the original.
+# --dl-b0-aligned (qsmxt v13.4.0 and later): `off` runs the network on the scan's grid, as the original.
 SET=""
 CFG="$IN/config.json"
 if [ -f "$CFG" ]; then

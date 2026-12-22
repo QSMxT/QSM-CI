@@ -31,12 +31,12 @@ license: 'MIT (QSM.rs); the weights keep the original''s terms: Used with author
   Sun); see repository for terms.'
 # The weights are QSM.rs's ONNX exports (qsmxt/qsm-onnx-weights), baked into the image with
 # algorithms/_qsmxt/models.Dockerfile, since a submission runs with no network.
-image: ghcr.io/astewartau/qsm-ci/qsmxt@sha256:ab2bd93621c70581069b8e24371793c07f1c9b912dfa9c05235f7b66d007e0fe   # v13.3.0-models-1
+image: ghcr.io/astewartau/qsm-ci/qsmxt@sha256:7116a0e295d47098f261d67577da1bc57c331d1dae6860c569f7f17a27c01d36   # v13.4.0-models-1
 run: bash run.sh
 parameters:
 - name: dl_b0_aligned
   default: rotate
   description: >
-    Grid the network runs on when the voxel grid is tilted to B0 (`--dl-b0-aligned`, qsmxt after
-    v13.3.0): `rotate` = QSM.rs resamples onto a grid whose third axis is B0 around the network,
+    Grid the network runs on when the voxel grid is tilted to B0 (`--dl-b0-aligned`, qsmxt v13.4.0
+    and later): `rotate` = QSM.rs resamples onto a grid whose third axis is B0 around the network,
     for tilts of 7.5° or more; `off` = the scan's grid, as the original runs.
