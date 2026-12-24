@@ -767,6 +767,22 @@ pairs:
         chi-para: { nrmse_max: 0.5, correlation_min: 0.99, max_abs_max: 1.0e-6, p99_abs_max: 1.0e-6 }
         chi-dia: { nrmse_max: 0.5, correlation_min: 0.99, max_abs_max: 1.0e-6, p99_abs_max: 1.0e-6 }
         measured: { main: "run 41019310531: QSMxT main 2533f94, QSM.rs main 7f8271e (limits)" }
+  hc-chisep:
+    reference: hc-chisep-qsmci  # recon.py at db79def (the pinned v2 image)
+    candidate: hc-chisep-qsmrs  # astewartau/QSM.rs#536
+    enabled: false
+    note: limits to be measured (baseline run)
+    # Both sides at their defaults: Dr+ = 137·B0/3, Dr− = Dr+, the white-matter branch only on an
+    # echo train spanning ≥ 30 ms and reaching ≥ 35 ms. chisep-mc (4 echoes, 24 ms) takes the closed
+    # form; wm-micro-7t (8 echoes, 3–45 ms, spin echo) runs the white-matter branch, where recon.py
+    # works in float32 (QSM.rs tests/hc_chisep_qsmci_parity.rs: χ+ NRMSE 4e-4 to 7e-4 there,
+    # 4e-8 in the closed form).
+    qsmrs_paths: [src/error.rs, src/grid.rs, src/pipeline/rules.rs, src/pipeline/separation.rs,
+                  src/separation/hc_chisep.rs, src/separation/mod.rs]
+    qsmxt_paths: *separate_wiring
+    datasets:
+      chisep-mc: {}
+      wm-micro-7t: {}
 
   # ---- Julia originals (QSM.jl, ROMEO.jl, TGV.jl in the pinned julia-qsm image; QSMxT/QSM-CI#307).
   # Parity only: never scored (`parity_only: true`). Matched settings: each README's "QSM.rs-matched"

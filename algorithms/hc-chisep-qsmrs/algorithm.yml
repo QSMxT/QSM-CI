@@ -1,0 +1,30 @@
+name: HC-ChiSep (QSM.rs)
+slug: hc-chisep-qsmrs
+algorithm: hc-chisep
+source: qsmrs
+stage: chi-separation
+language: Rust
+family: model-based
+learning: none
+inputs: [chimap, r2prime, magnitude, mask, params]  # + se_magnitude when present, as hc-chisep-qsmci
+engine: QSMxT / QSM.rs
+description: >
+  HC-ChiSep (hollow-cylinder χ-separation with signal-derived fibre orientation) as the Rust port in
+  QSM.rs, run by `qsmxt separate hc-chisep`, the port of the `hc-chisep-qsmci` entry's recon.py. As
+  the reference: Dr+ = 137 Hz/ppm at 3 T scaled by B0/3, Dr− = Dr+, and the white-matter branch only
+  when the echo train spans at least 30 ms and reaches 35 ms; otherwise the two-source closed form.
+authors:
+- name: Ashley Stewart
+  note: HC-ChiSep and its QSM.rs / QSMxT port
+doi: null
+citation: >
+  Stewart A., "HC-ChiSep: hollow-cylinder chi-separation with signal-derived fibre
+  orientation", QSM-CI, 2026.
+code_url: https://github.com/astewartau/QSM.rs
+license: MIT
+# The port follows recon.py at db79def from QSM.rs v0.49.0 (astewartau/QSM.rs#536); the pinned
+# qsmxt (v13.4.0) has the earlier port, so scoring leaves this entry out until the image is a qsmxt
+# release with QSM.rs v0.49.0. Parity runs it against a qsmxt build.
+ci_skip: true
+image: ghcr.io/astewartau/qsm-ci/qsmxt@sha256:7c4a9e7f53ca61140cec2b9be37dc0284fe022347c6006af7635a7faa4afe0d7   # v13.4.0
+run: bash run.sh

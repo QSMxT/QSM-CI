@@ -10,6 +10,9 @@ IN="${1:-/input}"; OUT="${2:-/output}"
 # Dr: the published χ-separation value, 137 Hz/ppm at 3 T (Shin et al. 2021), scaled with field as the
 # SNU χ-separation toolbox does (137·B0/2.9; QSM.rs chi_sep_ilsqr.rs `toolbox_default_dr`), the same
 # default as the `wavesep` entry. WaveSep itself ships no value (it reads Dr per dataset).
+# qsmxt v13.5.0 and later take the 3 T value and scale it by B0/3 (`--wavesep-dr-pos-3t`,
+# astewartau/QSM.rs#531), so they are given Dr·3/B0 and the field strength; earlier releases take Dr
+# at the scan's field (`--dr-pos`).
 # params.json is parsed here (not $QSMCI_B0) so `bash run.sh` works outside the QSM-CI runner too.
 B0="$(jq -r '.B0 // empty' "$IN/params.json")"
 [ -n "$B0" ] || { echo "wavesep-qsmrs: params.json has no B0 (the default Dr needs it)" >&2; exit 1; }
@@ -27,8 +30,14 @@ fi
 # positive magnitude |χ−|, as the contract wants) uncompressed; publish the two gzipped.
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
+if qsmxt separate wavesep --help | grep -q -- --wavesep-dr-pos-3t; then
+  DR3=$(awk -v dr="$DR" -v b0="$B0" 'BEGIN { printf "%.10g", dr * 3 / b0 }')
+  DRSET="--field-strength $B0 --wavesep-dr-pos-3t $DR3 --wavesep-dr-neg-3t $DR3"
+else
+  DRSET="--dr-pos $DR --dr-neg $DR"
+fi
 qsmxt separate wavesep \
   --qsm "$IN/chimap.nii.gz" -m "$IN/mask.nii.gz" --r2prime "$IN/r2prime.nii.gz" \
-  -o "$WORK/ws" --dr-pos "$DR" --dr-neg "$DR" $SET
+  -o "$WORK/ws" $DRSET $SET
 gzip -c "$WORK/ws_desc-paramagnetic_Chimap.nii" > "$OUT/chi-para.nii.gz"
 gzip -c "$WORK/ws_desc-diamagnetic_Chimap.nii" > "$OUT/chi-dia.nii.gz"

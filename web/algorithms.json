@@ -1190,6 +1190,34 @@
       "ci_notes": []
     },
     {
+      "slug": "hc-chisep-qsmrs",
+      "name": "HC-ChiSep (QSM.rs)",
+      "stage": "chi-separation",
+      "inputs": [
+        "r2prime",
+        "chimap",
+        "magnitude",
+        "mask",
+        "params"
+      ],
+      "domain": "chisep",
+      "engine": "QSMxT / QSM.rs",
+      "algorithm": "hc-chisep",
+      "language": "Rust",
+      "family": "model-based",
+      "learning": "none",
+      "description": "HC-ChiSep (hollow-cylinder \u03c7-separation with signal-derived fibre orientation) as the Rust port in QSM.rs, run by `qsmxt separate hc-chisep`, the port of the `hc-chisep-qsmci` entry's recon.py. As the reference: Dr+ = 137 Hz/ppm at 3 T scaled by B0/3, Dr\u2212 = Dr+, and the white-matter branch only when the echo train spans at least 30 ms and reaches 35 ms; otherwise the two-source closed form.",
+      "citation": "Stewart A., \"HC-ChiSep: hollow-cylinder chi-separation with signal-derived fibre orientation\", QSM-CI, 2026.\n",
+      "doi": null,
+      "code_url": "https://github.com/astewartau/QSM.rs",
+      "license": "MIT",
+      "authors": [
+        "Ashley Stewart"
+      ],
+      "parameters": [],
+      "ci_notes": []
+    },
+    {
       "slug": "hd-bet-qsmci",
       "name": "HD-BET (PyTorch)",
       "stage": "brain-extraction",
