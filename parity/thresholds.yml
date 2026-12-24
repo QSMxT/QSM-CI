@@ -767,6 +767,30 @@ pairs:
         chi-para: { nrmse_max: 0.5, correlation_min: 0.99, max_abs_max: 1.0e-6, p99_abs_max: 1.0e-6 }
         chi-dia: { nrmse_max: 0.5, correlation_min: 0.99, max_abs_max: 1.0e-6, p99_abs_max: 1.0e-6 }
         measured: { main: "run 41019310531: QSMxT main 2533f94, QSM.rs main 7f8271e (limits)" }
+  hc-chisep:
+    reference: hc-chisep-qsmci  # recon.py at db79def (the pinned v2 image)
+    candidate: hc-chisep-qsmrs  # astewartau/QSM.rs#536
+    enabled: true
+    # Both sides at their defaults: Dr+ = 137·B0/3 (319.7 at 7 T), Dr− = Dr+, the white-matter
+    # branch only on an echo train spanning ≥ 30 ms and reaching ≥ 35 ms; both datasets' trains
+    # pass it, so both run the branch. The difference is recon.py working in float32 (QSM.rs
+    # tests/hc_chisep_qsmci_parity.rs: the same recon.py in float64 agrees with the port to 3e-8).
+    qsmrs_paths: [src/error.rs, src/grid.rs, src/pipeline/rules.rs, src/pipeline/separation.rs,
+                  src/separation/hc_chisep.rs, src/separation/mod.rs]
+    qsmxt_paths: *separate_wiring
+    datasets:
+      chisep-mc:
+        # Measured: χ+ NRMSE 0.0373 %, r 1.000000, max |Δ| 6.4e-4 ppm, p99 |Δ| 3.6e-5 ppm;
+        # |χ−| 0.0430 %, max 6.4e-4, p99 3.6e-5.
+        chi-para: { nrmse_max: 0.542, correlation_min: 0.989, max_abs_max: 0.000798, p99_abs_max: 4.52e-05 }
+        chi-dia: { nrmse_max: 0.548, correlation_min: 0.989, max_abs_max: 0.000798, p99_abs_max: 4.52e-05 }
+        measured: { main: "run 51475683360: QSMxT main 1502623, QSM.rs main 5ea07ab (limits)" }
+      wm-micro-7t:
+        # Measured: χ+ NRMSE 0.0788 %, r 0.999999, max |Δ| 1.3e-3 ppm, p99 |Δ| 1.2e-4 ppm;
+        # |χ−| 0.0781 %, max 1.3e-3, p99 1.2e-4.
+        chi-para: { nrmse_max: 0.587, correlation_min: 0.989, max_abs_max: 0.00158, p99_abs_max: 0.00015 }
+        chi-dia: { nrmse_max: 0.586, correlation_min: 0.989, max_abs_max: 0.00158, p99_abs_max: 0.00015 }
+        measured: { main: "run 51475683360: QSMxT main 1502623, QSM.rs main 5ea07ab (limits)" }
 
   # ---- Julia originals (QSM.jl, ROMEO.jl, TGV.jl in the pinned julia-qsm image; QSMxT/QSM-CI#307).
   # Parity only: never scored (`parity_only: true`). Matched settings: each README's "QSM.rs-matched"
