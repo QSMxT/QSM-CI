@@ -3722,6 +3722,18 @@
    "tested": [
     {
      "qsmxt": {
+      "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+      "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
+     },
+     "qsmrs": {
+      "version": null,
+      "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d"
+     },
+     "checks": 25,
+     "date": "2026-12-24T07:32:46Z"
+    },
+    {
+     "qsmxt": {
       "ref": "1502623cf550a0a7d7cfd9faaec719090bc36c81",
       "commit": "1502623cf550a0a7d7cfd9faaec719090bc36c81"
      },
@@ -3741,28 +3753,12 @@
       "version": null,
       "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2"
      },
-     "checks": 26,
+     "checks": 1,
      "date": "2026-12-22T03:44:03Z"
     }
    ],
    "stale": [
-    "qsmart",
-    "iharperella",
-    "toolbox-pipeline-medi-cornell",
-    "toolbox-pipeline-chisep-ilsqr",
-    "toolbox-pipeline-chisep-medi",
-    "toolbox-pipeline-decompose",
-    "toolbox-pipeline-qsmart",
-    "toolbox-pipeline-sti",
-    "toolbox-pipeline-ukb",
-    "fit-ppm-complex",
-    "wavesep",
-    "ismv",
-    "laplacian",
-    "romeo",
-    "tgv",
-    "pdf",
-    "lbv"
+    "wavesep"
    ],
    "pairs": [
     {
@@ -3771,65 +3767,58 @@
      "reference": "qsmart-matlab",
      "candidate": "qsmart-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-qsmart",
      "datasets": [
       {
        "dataset": "s002001-site1-achieva-bridge-run1",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
-        "nrmse": 0.779394692990618,
-        "max_abs": 0.04549842420965433,
-        "correlation": 0.9999696244125956,
+        "nrmse": 0.7946673225951171,
+        "max_abs": 0.04549550451338291,
+        "correlation": 0.9999684225347523,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/bgremove/sdf.rs`, `src/fft.rs`, `src/inversion/ilsqr.rs` \u2026 since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `src/commands/common.rs`, `src/commands/qsmart.rs` since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       },
       {
        "dataset": "sim",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
         "nrmse": 0.3588253312937905,
         "max_abs": 0.031008729711174965,
         "correlation": 0.9999935589556743,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/bgremove/sdf.rs`, `src/fft.rs`, `src/inversion/ilsqr.rs` \u2026 since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `src/commands/common.rs`, `src/commands/qsmart.rs` since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=qsmart -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "stale",
-      "message": "stale \u00b7 22 Dec",
-      "color": "orange"
+      "kind": "current",
+      "message": "0.79 % \u00b7 24 Dec",
+      "color": "brightgreen"
      }
     },
     {
@@ -3958,40 +3947,36 @@
      "reference": "iharperella-sti",
      "candidate": "iharperella-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-iharperella",
      "datasets": [
       {
        "dataset": "s002001-site1-achieva-bridge-run1",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
         "nrmse": 4.27015398631852e-05,
         "max_abs": 4.470348358154297e-08,
         "correlation": 0.999999999999981,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/bgremove/iharperella.rs`, `src/fft.rs`, `src/inversion/ilsqr.rs` \u2026 since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs`, `src/commands/common.rs` since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=iharperella -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "stale",
-      "message": "stale \u00b7 22 Dec",
-      "color": "orange"
+      "kind": "current",
+      "message": "< 0.001 % \u00b7 24 Dec",
+      "color": "brightgreen"
      }
     },
     {
@@ -4120,40 +4105,36 @@
      "reference": "toolbox-pipeline-medi-cornell",
      "candidate": "toolbox-pipeline-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-toolbox-pipeline-medi-cornell",
      "datasets": [
       {
        "dataset": "s005001-site5-prisma-bridge-run1",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
-        "nrmse": 0.024394923220237577,
+        "nrmse": 0.024394923220237695,
         "max_abs": 0.0006666183471679688,
-        "correlation": 0.9999999693909631,
+        "correlation": 0.9999999693909684,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs`, `src/pipeline/separation.rs` since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs`, `crates/qsmxt-engine/src/config/mod.rs` \u2026 since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=toolbox-pipeline-medi-cornell -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "stale",
-      "message": "stale \u00b7 22 Dec",
-      "color": "orange"
+      "kind": "current",
+      "message": "0.024 % \u00b7 24 Dec",
+      "color": "brightgreen"
      }
     },
     {
@@ -4162,40 +4143,36 @@
      "reference": "toolbox-pipeline-chisep",
      "candidate": "toolbox-pipeline-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-toolbox-pipeline-chisep-ilsqr",
      "datasets": [
       {
        "dataset": "s005001-site5-prisma-bridge-run1",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
         "nrmse": 0.003284849324356396,
         "max_abs": 0.0001564621925354004,
-        "correlation": 0.9999999999046669,
+        "correlation": 0.9999999999046651,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs`, `src/pipeline/separation.rs` \u2026 since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs`, `crates/qsmxt-engine/src/config/mod.rs` \u2026 since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=toolbox-pipeline-chisep-ilsqr -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "stale",
-      "message": "stale \u00b7 22 Dec",
-      "color": "orange"
+      "kind": "current",
+      "message": "0.0033 % \u00b7 24 Dec",
+      "color": "brightgreen"
      }
     },
     {
@@ -4204,40 +4181,36 @@
      "reference": "toolbox-pipeline-chisep",
      "candidate": "toolbox-pipeline-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-toolbox-pipeline-chisep-medi",
      "datasets": [
       {
        "dataset": "s005001-site5-prisma-bridge-run1",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
         "nrmse": 0.003284849324356396,
         "max_abs": 0.0005083484575152397,
         "correlation": 0.999999999967645,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs`, `src/pipeline/separation.rs` \u2026 since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs`, `crates/qsmxt-engine/src/config/mod.rs` \u2026 since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=toolbox-pipeline-chisep-medi -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "stale",
-      "message": "stale \u00b7 22 Dec",
-      "color": "orange"
+      "kind": "current",
+      "message": "0.0033 % \u00b7 24 Dec",
+      "color": "brightgreen"
      }
     },
     {
@@ -4246,40 +4219,36 @@
      "reference": "toolbox-pipeline-decompose-qsmci",
      "candidate": "toolbox-pipeline-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-toolbox-pipeline-decompose",
      "datasets": [
       {
        "dataset": "s005001-site5-prisma-bridge-run1",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
-        "nrmse": 8.176570960164142,
-        "max_abs": 0.16459499299526215,
-        "correlation": 0.9957183699405961,
+        "nrmse": 8.14449871432464,
+        "max_abs": 0.16459500044584274,
+        "correlation": 0.99575491819634,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs`, `src/pipeline/separation.rs` since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs`, `crates/qsmxt-engine/src/config/mod.rs` \u2026 since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=toolbox-pipeline-decompose -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "stale",
-      "message": "stale \u00b7 22 Dec",
-      "color": "orange"
+      "kind": "current",
+      "message": "8.1 % \u00b7 24 Dec",
+      "color": "brightgreen"
      }
     },
     {
@@ -4288,40 +4257,36 @@
      "reference": "toolbox-pipeline-qsmart",
      "candidate": "toolbox-pipeline-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-toolbox-pipeline-qsmart",
      "datasets": [
       {
        "dataset": "s005001-site5-prisma-bridge-run1",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
-        "nrmse": 8.57894054771267,
+        "nrmse": 8.578940547712575,
         "max_abs": 0.29367223754525185,
-        "correlation": 0.9963327369293428,
+        "correlation": 0.9963327369293389,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs`, `src/pipeline/separation.rs` \u2026 since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs`, `crates/qsmxt-engine/src/config/mod.rs` \u2026 since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=toolbox-pipeline-qsmart -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "stale",
-      "message": "stale \u00b7 22 Dec",
-      "color": "orange"
+      "kind": "current",
+      "message": "8.6 % \u00b7 24 Dec",
+      "color": "brightgreen"
      }
     },
     {
@@ -4330,40 +4295,36 @@
      "reference": "toolbox-pipeline-sti",
      "candidate": "toolbox-pipeline-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-toolbox-pipeline-sti",
      "datasets": [
       {
        "dataset": "s005001-site5-prisma-bridge-run1",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
         "nrmse": 0.29802816439021923,
         "max_abs": 0.0196500513702631,
         "correlation": 0.9999955590620927,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/inversion/ilsqr.rs`, `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs` \u2026 since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs`, `crates/qsmxt-engine/src/config/mod.rs` \u2026 since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=toolbox-pipeline-sti -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "stale",
-      "message": "stale \u00b7 22 Dec",
-      "color": "orange"
+      "kind": "current",
+      "message": "0.3 % \u00b7 24 Dec",
+      "color": "brightgreen"
      }
     },
     {
@@ -4372,65 +4333,58 @@
      "reference": "toolbox-pipeline-ukb",
      "candidate": "toolbox-pipeline-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-toolbox-pipeline-ukb",
      "datasets": [
       {
        "dataset": "s005001-site5-prisma-bridge-run1",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
         "nrmse": 0.0026346809178181287,
         "max_abs": 1.3321638107299805e-05,
         "correlation": 0.9999999999968411,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/inversion/ilsqr.rs`, `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs` \u2026 since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs`, `crates/qsmxt-engine/src/config/mod.rs` \u2026 since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       },
       {
        "dataset": "ukb-geometry",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
         "nrmse": 0.020419973790231017,
         "max_abs": 0.00023821089416742325,
         "correlation": 0.9999999794412611,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/inversion/ilsqr.rs`, `src/pipeline/config.rs`, `src/pipeline/field_mapping.rs` \u2026 since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/bridge/mod.rs`, `crates/qsmxt-engine/src/bridge/stages.rs`, `crates/qsmxt-engine/src/config/mod.rs` \u2026 since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=toolbox-pipeline-ukb -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "stale",
-      "message": "stale \u00b7 22 Dec",
-      "color": "orange"
+      "kind": "current",
+      "message": "0.02 % \u00b7 24 Dec",
+      "color": "brightgreen"
      }
     },
     {
@@ -4439,65 +4393,58 @@
      "reference": "fit-ppm-complex-cornell",
      "candidate": "fit-ppm-complex-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-fit-ppm-complex",
      "datasets": [
       {
        "dataset": "s002001-site1-achieva-bridge-run1",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
         "nrmse": 0.0,
         "max_abs": 0.0,
         "correlation": 1.0,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/pipeline/field_mapping.rs`, `src/utils/multi_echo.rs` since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `src/commands/common.rs` since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       },
       {
        "dataset": "sim",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
         "nrmse": 0.0,
         "max_abs": 0.0,
         "correlation": 1.0,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/pipeline/field_mapping.rs`, `src/utils/multi_echo.rs` since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `src/commands/common.rs` since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=fit-ppm-complex -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "stale",
-      "message": "stale \u00b7 22 Dec",
-      "color": "orange"
+      "kind": "current",
+      "message": "identical \u00b7 24 Dec",
+      "color": "brightgreen"
      }
     },
     {
@@ -4683,7 +4630,7 @@
        "stale": true,
        "reasons": [
         "QSM.rs main changed `Cargo.lock`, `src/pipeline/separation.rs`, `src/separation/mod.rs`, `src/separation/wavesep.rs` since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `src/commands/common.rs`, `src/commands/separate.rs` since the checked ee0df74 (21 commits)"
+        "QSMxT main changed `Cargo.lock`, `src/commands/common.rs`, `src/commands/separate.rs` since the checked ee0df74 (22 commits)"
        ]
       }
      ],
@@ -5060,65 +5007,58 @@
      "reference": "ismv-qsmjl",
      "candidate": "ismv-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-ismv",
      "datasets": [
       {
        "dataset": "s002001-site1-achieva-bridge-run1",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
-        "nrmse": 2.686586022634795e-09,
+        "nrmse": 2.686586022634786e-09,
         "max_abs": 2.3283064365386963e-10,
         "correlation": 1.0,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/bgremove/ismv.rs`, `src/bgremove/smv.rs`, `src/fft.rs` \u2026 since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs`, `src/commands/common.rs` since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       },
       {
        "dataset": "sim",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
         "nrmse": 6.0262361072825755e-09,
         "max_abs": 4.656612873077393e-10,
         "correlation": 0.9999999999999999,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/bgremove/ismv.rs`, `src/bgremove/smv.rs`, `src/fft.rs` \u2026 since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs`, `src/commands/common.rs` since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=ismv -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "stale",
-      "message": "stale \u00b7 22 Dec",
-      "color": "orange"
+      "kind": "current",
+      "message": "< 0.001 % \u00b7 24 Dec",
+      "color": "brightgreen"
      }
     },
     {
@@ -5307,65 +5247,58 @@
      "reference": "laplacian-qsmjl",
      "candidate": "laplacian-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-laplacian",
      "datasets": [
       {
        "dataset": "s002001-site1-achieva-bridge-run1",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
-        "nrmse": 4.619987642045952e-06,
+        "nrmse": 4.6199876420459216e-06,
         "max_abs": 5.960464477539063e-08,
-        "correlation": 0.9999999999999963,
+        "correlation": 1.0,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/fft.rs`, `src/kernels/laplacian.rs`, `src/pipeline/field_mapping.rs` \u2026 since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `src/commands/common.rs` since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       },
       {
        "dataset": "sim",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
         "nrmse": 4.766646207539972e-14,
         "max_abs": 2.842170943040401e-14,
         "correlation": 1.0,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/fft.rs`, `src/kernels/laplacian.rs`, `src/pipeline/field_mapping.rs` \u2026 since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `src/commands/common.rs` since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=laplacian -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "stale",
-      "message": "stale \u00b7 22 Dec",
-      "color": "orange"
+      "kind": "current",
+      "message": "< 0.001 % \u00b7 24 Dec",
+      "color": "brightgreen"
      }
     },
     {
@@ -5374,65 +5307,58 @@
      "reference": "romeo-romeojl",
      "candidate": "romeo-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-romeo",
      "datasets": [
       {
        "dataset": "s002001-site1-achieva-bridge-run1",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
-        "nrmse": 1.4976924362150144,
+        "nrmse": 1.4976924362149635,
         "max_abs": 0.12724245712161064,
-        "correlation": 0.9998960411605831,
+        "correlation": 0.999896041160588,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/pipeline/field_mapping.rs`, `src/region_grow.rs`, `src/unwrap/bestpath.rs` \u2026 since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `src/commands/common.rs` since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       },
       {
        "dataset": "sim",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
-        "nrmse": 1.6450217844553718,
+        "nrmse": 1.6450217844553985,
         "max_abs": 0.16365057229995728,
-        "correlation": 0.999952805706336,
+        "correlation": 0.9999528057063367,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/pipeline/field_mapping.rs`, `src/region_grow.rs`, `src/unwrap/bestpath.rs` \u2026 since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `src/commands/common.rs` since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=romeo -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "stale",
-      "message": "stale \u00b7 22 Dec",
-      "color": "orange"
+      "kind": "current",
+      "message": "1.6 % \u00b7 24 Dec",
+      "color": "brightgreen"
      }
     },
     {
@@ -5441,65 +5367,58 @@
      "reference": "tgv-tgvjl",
      "candidate": "tgv-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-tgv",
      "datasets": [
       {
        "dataset": "s002001-site1-achieva-bridge-run1",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
-        "nrmse": 0.00022671727281686145,
+        "nrmse": 0.0002267172728168622,
         "max_abs": 1.2814998626708984e-06,
-        "correlation": 0.9999999999975456,
+        "correlation": 0.9999999999975463,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/fft.rs`, `src/inversion/tgv.rs`, `src/kernels/dipole.rs` \u2026 since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/stages/inversion.rs`, `src/commands/common.rs` since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       },
       {
        "dataset": "sim",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
         "nrmse": 0.0003668193589458382,
         "max_abs": 9.685754776000977e-07,
         "correlation": 0.9999999999932799,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/fft.rs`, `src/inversion/tgv.rs`, `src/kernels/dipole.rs` \u2026 since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `crates/qsmxt-engine/src/stages/inversion.rs`, `src/commands/common.rs` since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=tgv -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "stale",
-      "message": "stale \u00b7 22 Dec",
-      "color": "orange"
+      "kind": "current",
+      "message": "< 0.001 % \u00b7 24 Dec",
+      "color": "brightgreen"
      }
     },
     {
@@ -7056,65 +6975,58 @@
      "reference": "pdf-cornell",
      "candidate": "pdf-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-pdf",
      "datasets": [
       {
        "dataset": "s002001-site1-achieva-bridge-run1",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
-        "nrmse": 1.8405052346220604e-05,
+        "nrmse": 1.8405052346220526e-05,
         "max_abs": 2.477318048477173e-07,
-        "correlation": 0.9999999999999868,
+        "correlation": 0.999999999999989,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/fft.rs`, `src/kernels/dipole.rs`, `src/kernels/laplacian.rs` \u2026 since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs`, `src/commands/common.rs` since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       },
       {
        "dataset": "sim",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
-        "nrmse": 0.00640016297364903,
-        "max_abs": 0.0007479212945327163,
-        "correlation": 0.9999999979519318,
+        "nrmse": 0.014611984807801815,
+        "max_abs": 0.0017065684078261256,
+        "correlation": 0.9999999893253649,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock`, `src/fft.rs`, `src/kernels/dipole.rs`, `src/kernels/laplacian.rs` \u2026 since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs`, `src/commands/common.rs` since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=pdf -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "stale",
-      "message": "stale \u00b7 22 Dec",
-      "color": "orange"
+      "kind": "current",
+      "message": "0.015 % \u00b7 24 Dec",
+      "color": "brightgreen"
      }
     },
     {
@@ -7123,65 +7035,58 @@
      "reference": "lbv-cornell",
      "candidate": "lbv-qsmrs",
      "enabled": true,
-     "state": "stale",
+     "state": "current",
      "anchor": "pair-lbv",
      "datasets": [
       {
        "dataset": "s002001-site1-achieva-bridge-run1",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
-        "nrmse": 0.0011379901976054613,
+        "nrmse": 0.0011379901976054693,
         "max_abs": 6.258487701416016e-07,
-        "correlation": 0.9999999999739109,
+        "correlation": 0.9999999999739089,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock` since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs`, `src/commands/common.rs` since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       },
       {
        "dataset": "sim",
        "last": {
-        "date": "2026-12-22T03:44:03Z",
+        "date": "2026-12-24T07:32:46Z",
         "result": "pass",
-        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/50965702473",
+        "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
         "qsmrs": {
-         "ref": "39bbeb90da15af0b90859d802572a79399a8c9d2",
-         "commit": "39bbeb90da15af0b90859d802572a79399a8c9d2",
+         "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+         "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
          "version": null
         },
         "qsmxt": {
-         "commit": "ee0df7400c033b7f4b76ba55c73d9fa6148d2506"
+         "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
         },
         "nrmse": 0.0007664793938920829,
         "max_abs": 3.948807716369629e-07,
         "correlation": 0.9999999999790135,
         "dice": null
        },
-       "stale": true,
-       "reasons": [
-        "QSM.rs main changed `Cargo.lock` since the checked 39bbeb9 (19 commits)",
-        "QSMxT main changed `Cargo.lock`, `src/commands/bgremove.rs`, `src/commands/common.rs` since the checked ee0df74 (21 commits)"
-       ]
+       "stale": false,
+       "reasons": []
       }
      ],
-     "refresh": "gh workflow run parity.yml -R QSMxT/QSM-CI -f algorithm=lbv -f dataset=configured -f qsmrs_ref=main",
      "badge": {
-      "kind": "stale",
-      "message": "stale \u00b7 22 Dec",
-      "color": "orange"
+      "kind": "current",
+      "message": "0.0011 % \u00b7 24 Dec",
+      "color": "brightgreen"
      }
     },
     {

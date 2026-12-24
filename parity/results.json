@@ -14344,6 +14344,77 @@
   },
   {
    "pair": "fit-ppm-complex",
+   "dataset": "s002001-site1-achieva-bridge-run1",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "f99dd52d4132",
+   "reference": {
+    "slug": "fit-ppm-complex-cornell",
+    "image": "ghcr.io/astewartau/qsm-ci/matlab-medi@sha256:7efa4bd641b8311ac97a8a09dd438290f998f8163219b2f5d7ecae777a59811c",
+    "digest": "sha256:7efa4bd641b8311ac97a8a09dd438290f998f8163219b2f5d7ecae777a59811c",
+    "id": "sha256:7efa4bd641b8311ac97a8a09dd438290f998f8163219b2f5d7ecae777a59811c"
+   },
+   "candidate": {
+    "slug": "fit-ppm-complex-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j11",
+    "digest": "sha256:2edf8b5b2a2744ad4969eee56d4184ea6a3d81cb79dd15a95bbcc3217586debc",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
+   },
+   "set": {
+    "candidate": {
+     "unwrapping": "medi-region-growing"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "totalfield": {
+     "kind": "continuous",
+     "nrmse": 0.0,
+     "correlation": 1.0,
+     "max_abs": 0.0,
+     "p99_abs": 0.0,
+     "nonfinite": 0
+    },
+    "ifreq_raw": {
+     "kind": "continuous",
+     "nrmse": 2.559166513914383e-06,
+     "correlation": 1.0,
+     "max_abs": 1.1920750075944397e-07,
+     "p99_abs": 1.0340315196977181e-07,
+     "nonfinite": 0
+    },
+    "n_std": {
+     "kind": "continuous",
+     "nrmse": 2.4200435595378747e-06,
+     "correlation": 0.9999999999999919,
+     "max_abs": 5.059461116935834e-13,
+     "p99_abs": 7.923391773114242e-14,
+     "nonfinite": 0
+    },
+    "r2star": {
+     "kind": "continuous",
+     "nrmse": 2.5180770111848694e-06,
+     "correlation": 0.9999999999999959,
+     "max_abs": 1.3540032568926108e-05,
+     "p99_abs": 1.6056969982969272e-06,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "fit-ppm-complex",
    "dataset": "sim",
    "track": "dev",
    "date": "2026-11-03T16:10:24Z",
@@ -15727,6 +15798,77 @@
    "qsmxt": {
     "ref": "v13.4.0",
     "commit": "56946e372bb867de075732c7537d1fda1b08dc11"
+   },
+   "set": {
+    "candidate": {
+     "unwrapping": "medi-region-growing"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "totalfield": {
+     "kind": "continuous",
+     "nrmse": 0.0,
+     "correlation": 1.0,
+     "max_abs": 0.0,
+     "p99_abs": 0.0,
+     "nonfinite": 0
+    },
+    "ifreq_raw": {
+     "kind": "continuous",
+     "nrmse": 2.5541846179097126e-06,
+     "correlation": 1.0,
+     "max_abs": 1.192082996759325e-07,
+     "p99_abs": 1.0564257030054597e-07,
+     "nonfinite": 0
+    },
+    "n_std": {
+     "kind": "continuous",
+     "nrmse": 2.5087000433362e-06,
+     "correlation": 0.9999999999999998,
+     "max_abs": 1.1227460250395893e-07,
+     "p99_abs": 3.454756636878118e-09,
+     "nonfinite": 0
+    },
+    "r2star": {
+     "kind": "continuous",
+     "nrmse": 2.600647823319987e-06,
+     "correlation": 0.9999999999999962,
+     "max_abs": 1.4839606023997476e-05,
+     "p99_abs": 3.259358465470544e-06,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "fit-ppm-complex",
+   "dataset": "sim",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "6802cb016b33",
+   "reference": {
+    "slug": "fit-ppm-complex-cornell",
+    "image": "ghcr.io/astewartau/qsm-ci/matlab-medi@sha256:7efa4bd641b8311ac97a8a09dd438290f998f8163219b2f5d7ecae777a59811c",
+    "digest": "sha256:7efa4bd641b8311ac97a8a09dd438290f998f8163219b2f5d7ecae777a59811c",
+    "id": "sha256:7efa4bd641b8311ac97a8a09dd438290f998f8163219b2f5d7ecae777a59811c"
+   },
+   "candidate": {
+    "slug": "fit-ppm-complex-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j12",
+    "digest": "sha256:a3b689d655ced03fb504511578e89c9d36128c0d26b5dae546952edfc4c76612",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
    },
    "set": {
     "candidate": {
@@ -21625,6 +21767,57 @@
      "correlation": 0.9999999999997415,
      "max_abs": 1.4901161193847656e-07,
      "p99_abs": 1.2665987014770508e-07,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "iharperella",
+   "dataset": "s002001-site1-achieva-bridge-run1",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "60774465955c",
+   "reference": {
+    "slug": "iharperella-sti",
+    "image": "ghcr.io/astewartau/qsm-ci/matlab-sti-iharperella@sha256:b4f9d4840810d3abbbbf4b17ea2673dc48cebcc2a161a9f2d53d864e99fd6db9",
+    "digest": "sha256:b4f9d4840810d3abbbbf4b17ea2673dc48cebcc2a161a9f2d53d864e99fd6db9",
+    "id": "sha256:b4f9d4840810d3abbbbf4b17ea2673dc48cebcc2a161a9f2d53d864e99fd6db9"
+   },
+   "candidate": {
+    "slug": "iharperella-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j2",
+    "digest": "sha256:334e7c7f1ab34584bfeef7f7ac009606f45f461113cac9c3cabfe9a235322726",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
+   },
+   "set": {
+    "reference": {
+     "niter": 10
+    },
+    "candidate": {
+     "max_iter": 10,
+     "rim": "sti"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "localfield": {
+     "kind": "continuous",
+     "nrmse": 4.27015398631852e-05,
+     "correlation": 0.999999999999981,
+     "max_abs": 4.470348358154297e-08,
+     "p99_abs": 2.3283064365386963e-08,
      "nonfinite": 0
     }
    }
@@ -31813,6 +32006,55 @@
   },
   {
    "pair": "ismv",
+   "dataset": "s002001-site1-achieva-bridge-run1",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "0db7b0cc973a",
+   "reference": {
+    "slug": "ismv-qsmjl",
+    "image": "ghcr.io/astewartau/qsm-ci/julia-qsm@sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "digest": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "id": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185"
+   },
+   "candidate": {
+    "slug": "ismv-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j13",
+    "digest": "sha256:5eb7f5a9dfa30c4c3671977e70eaa665cd7d8f281d186d7c6ddbfa278004fd8e",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
+   },
+   "set": {
+    "candidate": {
+     "variant": "qsmjl",
+     "tol": "1e-3",
+     "max_iter": 500
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "localfield": {
+     "kind": "continuous",
+     "nrmse": 2.686586022634786e-09,
+     "correlation": 1.0,
+     "max_abs": 2.3283064365386963e-10,
+     "p99_abs": 0.0,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "ismv",
    "dataset": "sim",
    "track": "dev",
    "date": "2026-10-31T11:57:25Z",
@@ -32845,6 +33087,55 @@
      "kind": "continuous",
      "nrmse": 6.02623610728256e-09,
      "correlation": 1.0,
+     "max_abs": 4.656612873077393e-10,
+     "p99_abs": 0.0,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "ismv",
+   "dataset": "sim",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "188523a3effb",
+   "reference": {
+    "slug": "ismv-qsmjl",
+    "image": "ghcr.io/astewartau/qsm-ci/julia-qsm@sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "digest": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "id": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185"
+   },
+   "candidate": {
+    "slug": "ismv-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j14",
+    "digest": "sha256:3d8c6d67a422e9c55316aac5cc8a68edde8746276c1ba0fd04aa1ebd6988bd97",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
+   },
+   "set": {
+    "candidate": {
+     "variant": "qsmjl",
+     "tol": "1e-3",
+     "max_iter": 500
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "localfield": {
+     "kind": "continuous",
+     "nrmse": 6.0262361072825755e-09,
+     "correlation": 0.9999999999999999,
      "max_abs": 4.656612873077393e-10,
      "p99_abs": 0.0,
      "nonfinite": 0
@@ -35790,6 +36081,57 @@
   },
   {
    "pair": "laplacian",
+   "dataset": "s002001-site1-achieva-bridge-run1",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "102eaa20bbaf",
+   "reference": {
+    "slug": "laplacian-qsmjl",
+    "image": "ghcr.io/astewartau/qsm-ci/julia-qsm@sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "digest": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "id": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185"
+   },
+   "candidate": {
+    "slug": "laplacian-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j15",
+    "digest": "sha256:8e781c7093c756192d51a1fbf32edd8550029f6629373d10d7016b7271667b62",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
+   },
+   "set": {
+    "reference": {
+     "mask_phase": "true",
+     "demean": "true"
+    },
+    "candidate": {
+     "phase_offset_removal": "false"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "totalfield": {
+     "kind": "continuous",
+     "nrmse": 4.6199876420459216e-06,
+     "correlation": 1.0,
+     "max_abs": 5.960464477539063e-08,
+     "p99_abs": 1.4901161193847656e-08,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "laplacian",
    "dataset": "sim",
    "track": "dev",
    "date": "2026-10-30T10:02:18Z",
@@ -36930,6 +37272,57 @@
    }
   },
   {
+   "pair": "laplacian",
+   "dataset": "sim",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "2796b15377d1",
+   "reference": {
+    "slug": "laplacian-qsmjl",
+    "image": "ghcr.io/astewartau/qsm-ci/julia-qsm@sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "digest": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "id": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185"
+   },
+   "candidate": {
+    "slug": "laplacian-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j16",
+    "digest": "sha256:1abbac733c685acc303e3b9f5f14d2d76163737f843516ac21dc1aa7d9c062b1",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
+   },
+   "set": {
+    "reference": {
+     "mask_phase": "true",
+     "demean": "true"
+    },
+    "candidate": {
+     "phase_offset_removal": "false"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "totalfield": {
+     "kind": "continuous",
+     "nrmse": 4.766646207539972e-14,
+     "correlation": 1.0,
+     "max_abs": 2.842170943040401e-14,
+     "p99_abs": 0.0,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
    "pair": "lbv",
    "dataset": "s002001-site1-achieva-bridge-run1",
    "track": "dev",
@@ -37787,6 +38180,48 @@
   },
   {
    "pair": "lbv",
+   "dataset": "s002001-site1-achieva-bridge-run1",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "3a97f8e0698a",
+   "reference": {
+    "slug": "lbv-cornell",
+    "image": "ghcr.io/astewartau/qsm-ci/matlab-medi@sha256:aceec8964177fbce20e46635632be6ae167d6cd395c5e65a3030198ea25fff1f",
+    "digest": "sha256:aceec8964177fbce20e46635632be6ae167d6cd395c5e65a3030198ea25fff1f",
+    "id": "sha256:aceec8964177fbce20e46635632be6ae167d6cd395c5e65a3030198ea25fff1f"
+   },
+   "candidate": {
+    "slug": "lbv-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j23",
+    "digest": "sha256:6d40789a43c4b2e02fffbb6e821d0cd067d943fc6b994b7774256b67ee03ac62",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
+   },
+   "result": "pass",
+   "metrics": {
+    "localfield": {
+     "kind": "continuous",
+     "nrmse": 0.0011379901976054693,
+     "correlation": 0.9999999999739089,
+     "max_abs": 6.258487701416016e-07,
+     "p99_abs": 4.954636096954346e-07,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "lbv",
    "dataset": "sim",
    "track": "dev",
    "date": "2026-11-03T16:10:24Z",
@@ -38627,6 +39062,48 @@
    "qsmxt": {
     "ref": "v13.4.0",
     "commit": "56946e372bb867de075732c7537d1fda1b08dc11"
+   },
+   "result": "pass",
+   "metrics": {
+    "localfield": {
+     "kind": "continuous",
+     "nrmse": 0.0007664793938920829,
+     "correlation": 0.9999999999790135,
+     "max_abs": 3.948807716369629e-07,
+     "p99_abs": 2.421438694000244e-07,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "lbv",
+   "dataset": "sim",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "ebfaf636553c",
+   "reference": {
+    "slug": "lbv-cornell",
+    "image": "ghcr.io/astewartau/qsm-ci/matlab-medi@sha256:aceec8964177fbce20e46635632be6ae167d6cd395c5e65a3030198ea25fff1f",
+    "digest": "sha256:aceec8964177fbce20e46635632be6ae167d6cd395c5e65a3030198ea25fff1f",
+    "id": "sha256:aceec8964177fbce20e46635632be6ae167d6cd395c5e65a3030198ea25fff1f"
+   },
+   "candidate": {
+    "slug": "lbv-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j24",
+    "digest": "sha256:109faeab394b7c3ad32798cbc33a1d387ce26eb1eeefb717b6d7e23d9adf416d",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
    },
    "result": "pass",
    "metrics": {
@@ -53048,6 +53525,53 @@
   },
   {
    "pair": "pdf",
+   "dataset": "s002001-site1-achieva-bridge-run1",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "90fe7069bc75",
+   "reference": {
+    "slug": "pdf-cornell",
+    "image": "ghcr.io/astewartau/qsm-ci/matlab-medi@sha256:bfff9adf6acd0001a408322d113ab29353af1eb22dcb84a9fa5fd2af26d5fb34",
+    "digest": "sha256:bfff9adf6acd0001a408322d113ab29353af1eb22dcb84a9fa5fd2af26d5fb34",
+    "id": "sha256:bfff9adf6acd0001a408322d113ab29353af1eb22dcb84a9fa5fd2af26d5fb34"
+   },
+   "candidate": {
+    "slug": "pdf-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j21",
+    "digest": "sha256:14609851e937244010d30f87960c2fffbb4cd5f5c83cf28eb785c895dfbd7879",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
+   },
+   "set": {
+    "candidate": {
+     "space": "image"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "localfield": {
+     "kind": "continuous",
+     "nrmse": 1.8405052346220526e-05,
+     "correlation": 0.999999999999989,
+     "max_abs": 2.477318048477173e-07,
+     "p99_abs": 7.450580596923828e-09,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "pdf",
    "dataset": "sim",
    "track": "dev",
    "date": "2026-11-03T16:10:24Z",
@@ -53911,6 +54435,53 @@
      "kind": "continuous",
      "nrmse": 0.014611984807801869,
      "correlation": 0.9999999893253685,
+     "max_abs": 0.0017065684078261256,
+     "p99_abs": 3.762543201446533e-07,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "pdf",
+   "dataset": "sim",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "054be82d0f07",
+   "reference": {
+    "slug": "pdf-cornell",
+    "image": "ghcr.io/astewartau/qsm-ci/matlab-medi@sha256:bfff9adf6acd0001a408322d113ab29353af1eb22dcb84a9fa5fd2af26d5fb34",
+    "digest": "sha256:bfff9adf6acd0001a408322d113ab29353af1eb22dcb84a9fa5fd2af26d5fb34",
+    "id": "sha256:bfff9adf6acd0001a408322d113ab29353af1eb22dcb84a9fa5fd2af26d5fb34"
+   },
+   "candidate": {
+    "slug": "pdf-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j22",
+    "digest": "sha256:10c8319232d462d62992ca15ee944082dc785920887db6efa996ff3d4d036237",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
+   },
+   "set": {
+    "candidate": {
+     "space": "image"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "localfield": {
+     "kind": "continuous",
+     "nrmse": 0.014611984807801815,
+     "correlation": 0.9999999893253649,
      "max_abs": 0.0017065684078261256,
      "p99_abs": 3.762543201446533e-07,
      "nonfinite": 0
@@ -55727,6 +56298,97 @@
    "qsmxt": {
     "ref": "v13.4.0",
     "commit": "56946e372bb867de075732c7537d1fda1b08dc11"
+   },
+   "set": {
+    "candidate": {
+     "offset_grid": "qsmart-reference"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.7946673225951171,
+     "correlation": 0.9999684225347523,
+     "max_abs": 0.04549550451338291,
+     "p99_abs": 0.0004467175900936104,
+     "nonfinite": 0
+    },
+    "chimap_stage1": {
+     "kind": "continuous",
+     "nrmse": 0.24016440779161558,
+     "correlation": 0.999997115329707,
+     "max_abs": 0.00982191227376461,
+     "p99_abs": 0.0002216089516878109,
+     "nonfinite": 0
+    },
+    "chimap_stage2": {
+     "kind": "continuous",
+     "nrmse": 1.215427515588922,
+     "correlation": 0.9999259919236924,
+     "max_abs": 0.031240366399288177,
+     "p99_abs": 0.00040684532374143543,
+     "nonfinite": 0
+    },
+    "localfield_stage1": {
+     "kind": "continuous",
+     "nrmse": 0.11874991759983744,
+     "correlation": 0.9999992726962768,
+     "max_abs": 0.004411295336263317,
+     "p99_abs": 8.720157951280768e-10,
+     "nonfinite": 0
+    },
+    "localfield_stage2": {
+     "kind": "continuous",
+     "nrmse": 0.7347030887233434,
+     "correlation": 0.9999729589519092,
+     "max_abs": 0.03414753203570836,
+     "p99_abs": 7.995118794790201e-10,
+     "nonfinite": 0
+    },
+    "vessel_mask": {
+     "kind": "binary",
+     "dice": 0.9999198623518043
+    },
+    "vesselness": {
+     "kind": "continuous",
+     "nrmse": 0.19723397005452026,
+     "correlation": 0.9999967178961001,
+     "max_abs": 0.15556031465530396,
+     "p99_abs": 0.0002817830443382248,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "qsmart",
+   "dataset": "s002001-site1-achieva-bridge-run1",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "019de1c25e67",
+   "reference": {
+    "slug": "qsmart-matlab",
+    "image": "ghcr.io/astewartau/qsm-ci/matlab-qsmart@sha256:01f36e868bcacf494914b498b8f1cfc39480e533b0b654519e4476c19e532493",
+    "digest": "sha256:01f36e868bcacf494914b498b8f1cfc39480e533b0b654519e4476c19e532493",
+    "id": "sha256:01f36e868bcacf494914b498b8f1cfc39480e533b0b654519e4476c19e532493"
+   },
+   "candidate": {
+    "slug": "qsmart-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j0",
+    "digest": "sha256:5d41a44f926709efcd891c610ce303a7fe5f1d1cf20b55c5d5c5a82c18c5e8b0",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
    },
    "set": {
     "candidate": {
@@ -57610,6 +58272,97 @@
    "qsmxt": {
     "ref": "v13.4.0",
     "commit": "56946e372bb867de075732c7537d1fda1b08dc11"
+   },
+   "set": {
+    "candidate": {
+     "offset_grid": "qsmart-reference"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.3588253312937905,
+     "correlation": 0.9999935589556743,
+     "max_abs": 0.031008729711174965,
+     "p99_abs": 9.129688143730199e-05,
+     "nonfinite": 0
+    },
+    "chimap_stage1": {
+     "kind": "continuous",
+     "nrmse": 0.1261663901244212,
+     "correlation": 0.9999992046679991,
+     "max_abs": 0.006417291588149965,
+     "p99_abs": 7.737889885902553e-05,
+     "nonfinite": 0
+    },
+    "chimap_stage2": {
+     "kind": "continuous",
+     "nrmse": 0.5507797895902724,
+     "correlation": 0.9999848102792142,
+     "max_abs": 0.010903464630246162,
+     "p99_abs": 6.360150640830426e-05,
+     "nonfinite": 0
+    },
+    "localfield_stage1": {
+     "kind": "continuous",
+     "nrmse": 0.07518247509792032,
+     "correlation": 0.9999997079714681,
+     "max_abs": 0.0031112300038647622,
+     "p99_abs": 7.031532420209724e-10,
+     "nonfinite": 0
+    },
+    "localfield_stage2": {
+     "kind": "continuous",
+     "nrmse": 0.20213214190189654,
+     "correlation": 0.9999979567078879,
+     "max_abs": 0.006185381191464306,
+     "p99_abs": 4.2002850864086913e-10,
+     "nonfinite": 0
+    },
+    "vessel_mask": {
+     "kind": "binary",
+     "dice": 0.9999963751567744
+    },
+    "vesselness": {
+     "kind": "continuous",
+     "nrmse": 0.02485617007286498,
+     "correlation": 0.9999999656861387,
+     "max_abs": 5.5473929450045034e-08,
+     "p99_abs": 5.189804141991772e-11,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "qsmart",
+   "dataset": "sim",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "006ab310b551",
+   "reference": {
+    "slug": "qsmart-matlab",
+    "image": "ghcr.io/astewartau/qsm-ci/matlab-qsmart@sha256:01f36e868bcacf494914b498b8f1cfc39480e533b0b654519e4476c19e532493",
+    "digest": "sha256:01f36e868bcacf494914b498b8f1cfc39480e533b0b654519e4476c19e532493",
+    "id": "sha256:01f36e868bcacf494914b498b8f1cfc39480e533b0b654519e4476c19e532493"
+   },
+   "candidate": {
+    "slug": "qsmart-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j1",
+    "digest": "sha256:54e0b0a621e2d6017927936ceff804bf57b1e5894ac52fc59d2be6d44a2bc221",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
    },
    "set": {
     "candidate": {
@@ -67988,6 +68741,60 @@
   },
   {
    "pair": "romeo",
+   "dataset": "s002001-site1-achieva-bridge-run1",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "8f5bd2a470dd",
+   "reference": {
+    "slug": "romeo-romeojl",
+    "image": "ghcr.io/astewartau/qsm-ci/julia-qsm@sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "digest": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "id": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185"
+   },
+   "candidate": {
+    "slug": "romeo-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j17",
+    "digest": "sha256:709f17e7fd58275fad7bc5afab87b42d7e8b451bdfa8e1a17ff4fa7588f29c19",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
+   },
+   "set": {
+    "reference": {
+     "weights": "romeo4",
+     "individual_unwrapping": "true",
+     "correct_global": "true",
+     "phase_offset_sigma_mm": 4
+    },
+    "candidate": {
+     "individual_unwrapping": "true",
+     "correct_global": "true"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "totalfield": {
+     "kind": "continuous",
+     "nrmse": 1.4976924362149635,
+     "correlation": 0.999896041160588,
+     "max_abs": 0.12724245712161064,
+     "p99_abs": 0.014367064833641037,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "romeo",
    "dataset": "sim",
    "track": "dev",
    "date": "2026-10-31T11:57:25Z",
@@ -69177,6 +69984,60 @@
    "qsmxt": {
     "ref": "v13.4.0",
     "commit": "56946e372bb867de075732c7537d1fda1b08dc11"
+   },
+   "set": {
+    "reference": {
+     "weights": "romeo4",
+     "individual_unwrapping": "true",
+     "correct_global": "true",
+     "phase_offset_sigma_mm": 4
+    },
+    "candidate": {
+     "individual_unwrapping": "true",
+     "correct_global": "true"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "totalfield": {
+     "kind": "continuous",
+     "nrmse": 1.6450217844553985,
+     "correlation": 0.9999528057063367,
+     "max_abs": 0.16365057229995728,
+     "p99_abs": 0.002704319651238622,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "romeo",
+   "dataset": "sim",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "42546f05e11d",
+   "reference": {
+    "slug": "romeo-romeojl",
+    "image": "ghcr.io/astewartau/qsm-ci/julia-qsm@sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "digest": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "id": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185"
+   },
+   "candidate": {
+    "slug": "romeo-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j18",
+    "digest": "sha256:989178b6862403fadeaaf97cef0a0be603796f6020d1c33391498fc6c1423533",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
    },
    "set": {
     "reference": {
@@ -81634,6 +82495,64 @@
   },
   {
    "pair": "tgv",
+   "dataset": "s002001-site1-achieva-bridge-run1",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "d1d5d7362f6a",
+   "reference": {
+    "slug": "tgv-tgvjl",
+    "image": "ghcr.io/astewartau/qsm-ci/julia-qsm@sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "digest": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "id": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185"
+   },
+   "candidate": {
+    "slug": "tgv-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j19",
+    "digest": "sha256:1abb1afa8bf2dda76e3d47b3da61ec61bb5dc687295e3a90c17f86b3b3536568",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
+   },
+   "set": {
+    "reference": {
+     "laplacian": "unwrapped",
+     "alpha0": 0.003,
+     "alpha1": 0.001,
+     "te": 0.005
+    },
+    "candidate": {
+     "reference_divergence": "true",
+     "reference_edge_erosion": "true",
+     "reference_output_box": "true",
+     "alpha0": 0.003,
+     "alpha1": 0.001,
+     "te": 0.005
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.0002267172728168622,
+     "correlation": 0.9999999999975463,
+     "max_abs": 1.2814998626708984e-06,
+     "p99_abs": 2.8638169169425964e-07,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "tgv",
    "dataset": "sim",
    "track": "released",
    "release": "v10.0.0",
@@ -82806,6 +83725,64 @@
      "correlation": 0.9999999999919726,
      "max_abs": 2.1457672119140625e-06,
      "p99_abs": 3.096647560596466e-07,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "tgv",
+   "dataset": "sim",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "388886b3b219",
+   "reference": {
+    "slug": "tgv-tgvjl",
+    "image": "ghcr.io/astewartau/qsm-ci/julia-qsm@sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "digest": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185",
+    "id": "sha256:b3c048acd8a88f23b7a04378f2b85dbac433bcc78b3d9cdf8ce58eb8a7478185"
+   },
+   "candidate": {
+    "slug": "tgv-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j20",
+    "digest": "sha256:b0ea7bbc624f6a21487a23d2812a717a2762a86ef87b60ea533d66af3bec62c0",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
+   },
+   "set": {
+    "reference": {
+     "laplacian": "unwrapped",
+     "alpha0": 0.003,
+     "alpha1": 0.001,
+     "te": 0.005
+    },
+    "candidate": {
+     "reference_divergence": "true",
+     "reference_edge_erosion": "true",
+     "reference_output_box": "true",
+     "alpha0": 0.003,
+     "alpha1": 0.001,
+     "te": 0.005
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.0003668193589458382,
+     "correlation": 0.9999999999932799,
+     "max_abs": 9.685754776000977e-07,
+     "p99_abs": 3.0174851417541504e-07,
      "nonfinite": 0
     }
    }
@@ -87781,6 +88758,92 @@
    }
   },
   {
+   "pair": "toolbox-pipeline-chisep-ilsqr",
+   "dataset": "s005001-site5-prisma-bridge-run1",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "d89dfae1d275",
+   "reference": {
+    "slug": "toolbox-pipeline-chisep",
+    "image": "ghcr.io/astewartau/qsm-ci/chisep-pipeline@sha256:17e9784a259dfc917aa238d7418ce8bd1af07c3c2e35fbe57e281b2b8b3c1f96",
+    "digest": "sha256:17e9784a259dfc917aa238d7418ce8bd1af07c3c2e35fbe57e281b2b8b3c1f96",
+    "id": "sha256:17e9784a259dfc917aa238d7418ce8bd1af07c3c2e35fbe57e281b2b8b3c1f96"
+   },
+   "candidate": {
+    "slug": "toolbox-pipeline-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j4",
+    "digest": "sha256:1a58ccfc357ae20af6d8ba3986873674505c90227cded6e4b8e3b9efe35796ae",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
+   },
+   "set": {
+    "reference": {
+     "method": "ilsqr"
+    },
+    "candidate": {
+     "pipeline": "chi-sep-ilsqr"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.003284849324356396,
+     "correlation": 0.9999999998136754,
+     "max_abs": 0.0001564621925354004,
+     "p99_abs": 4.291534423828125e-06,
+     "nonfinite": 0
+    },
+    "chi-para": {
+     "kind": "continuous",
+     "nrmse": 0.0008294438208518188,
+     "correlation": 0.9999999999046651,
+     "max_abs": 4.947185516357422e-05,
+     "p99_abs": 9.164214134216309e-07,
+     "nonfinite": 0
+    },
+    "chi-dia": {
+     "kind": "continuous",
+     "nrmse": 0.0012269156857361684,
+     "correlation": 0.999999999763625,
+     "max_abs": 8.249282836914062e-05,
+     "p99_abs": 1.1753290891647339e-06,
+     "nonfinite": 0
+    },
+    "localfield": {
+     "kind": "continuous",
+     "nrmse": 0.0009606745978060691,
+     "correlation": 0.9999999999539078,
+     "max_abs": 1.3145664729976789e-05,
+     "p99_abs": 2.2246145676681039e-07,
+     "nonfinite": 0
+    },
+    "mask": {
+     "kind": "binary",
+     "dice": 1.0
+    },
+    "totalfield": {
+     "kind": "continuous",
+     "nrmse": 0.0001558916993409757,
+     "correlation": 0.9999999999985899,
+     "max_abs": 4.022307597995045e-05,
+     "p99_abs": 1.533876702947134e-07,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
    "pair": "toolbox-pipeline-chisep-medi",
    "dataset": "s005001-site5-prisma-bridge-run1",
    "track": "released",
@@ -88792,6 +89855,92 @@
      "kind": "continuous",
      "nrmse": 0.00015589169934097585,
      "correlation": 0.9999999999985879,
+     "max_abs": 4.022307597995045e-05,
+     "p99_abs": 1.533876702947134e-07,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "toolbox-pipeline-chisep-medi",
+   "dataset": "s005001-site5-prisma-bridge-run1",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "9c9b65d31923",
+   "reference": {
+    "slug": "toolbox-pipeline-chisep",
+    "image": "ghcr.io/astewartau/qsm-ci/chisep-pipeline@sha256:17e9784a259dfc917aa238d7418ce8bd1af07c3c2e35fbe57e281b2b8b3c1f96",
+    "digest": "sha256:17e9784a259dfc917aa238d7418ce8bd1af07c3c2e35fbe57e281b2b8b3c1f96",
+    "id": "sha256:17e9784a259dfc917aa238d7418ce8bd1af07c3c2e35fbe57e281b2b8b3c1f96"
+   },
+   "candidate": {
+    "slug": "toolbox-pipeline-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j5",
+    "digest": "sha256:c3569f56bc81f120ff14802e22ac7ea34553f49392cf91693766d252da9ee2e3",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
+   },
+   "set": {
+    "reference": {
+     "method": "medi"
+    },
+    "candidate": {
+     "pipeline": "chi-sep-medi"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.003284849324356396,
+     "correlation": 0.9999999998136754,
+     "max_abs": 0.0001564621925354004,
+     "p99_abs": 4.291534423828125e-06,
+     "nonfinite": 0
+    },
+    "chi-para": {
+     "kind": "continuous",
+     "nrmse": 0.0005162419611584137,
+     "correlation": 0.999999999967645,
+     "max_abs": 5.452790355775505e-05,
+     "p99_abs": 5.066394805908203e-07,
+     "nonfinite": 0
+    },
+    "chi-dia": {
+     "kind": "continuous",
+     "nrmse": 0.001114904443124216,
+     "correlation": 0.9999999998316406,
+     "max_abs": 0.0005083484575152397,
+     "p99_abs": 5.401670932769775e-07,
+     "nonfinite": 0
+    },
+    "localfield": {
+     "kind": "continuous",
+     "nrmse": 0.0009606745978060691,
+     "correlation": 0.9999999999539078,
+     "max_abs": 1.3145664729976789e-05,
+     "p99_abs": 2.2246145676681039e-07,
+     "nonfinite": 0
+    },
+    "mask": {
+     "kind": "binary",
+     "dice": 1.0
+    },
+    "totalfield": {
+     "kind": "continuous",
+     "nrmse": 0.0001558916993409757,
+     "correlation": 0.9999999999985899,
      "max_abs": 4.022307597995045e-05,
      "p99_abs": 1.533876702947134e-07,
      "nonfinite": 0
@@ -90212,6 +91361,113 @@
    }
   },
   {
+   "pair": "toolbox-pipeline-decompose",
+   "dataset": "s005001-site5-prisma-bridge-run1",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "9236761e790a",
+   "reference": {
+    "slug": "toolbox-pipeline-decompose-qsmci",
+    "image": "ghcr.io/astewartau/qsm-ci/decompose-pipeline@sha256:f9ada5009494cdb7c02c12fc7c90f9d91418627bc266e22e3b308f4c5464456c",
+    "digest": "sha256:f9ada5009494cdb7c02c12fc7c90f9d91418627bc266e22e3b308f4c5464456c",
+    "id": "sha256:f9ada5009494cdb7c02c12fc7c90f9d91418627bc266e22e3b308f4c5464456c"
+   },
+   "candidate": {
+    "slug": "toolbox-pipeline-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j6",
+    "digest": "sha256:ab380fe677b54d29545ad42a645290a2aff7ae2a3db9c5cc26ed806da51cface",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
+   },
+   "set": {
+    "candidate": {
+     "pipeline": "decompose"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.0931539731924104,
+     "correlation": 0.9999995616432911,
+     "max_abs": 0.006418985314667225,
+     "p99_abs": 3.387331962585445e-06,
+     "nonfinite": 0
+    },
+    "chi-para": {
+     "kind": "continuous",
+     "nrmse": 8.14449871432464,
+     "correlation": 0.99575491819634,
+     "max_abs": 0.16459500044584274,
+     "p99_abs": 0.005641808905635229,
+     "nonfinite": 0
+    },
+    "chi-dia": {
+     "kind": "continuous",
+     "nrmse": 7.7235851245733365,
+     "correlation": 0.9953032843630308,
+     "max_abs": 0.15414629871142657,
+     "p99_abs": 0.00648506686091423,
+     "nonfinite": 0
+    },
+    "chimap_echo1": {
+     "kind": "continuous",
+     "nrmse": 0.0025443653655011526,
+     "correlation": 0.9999999999944744,
+     "max_abs": 2.7775505506699716e-05,
+     "p99_abs": 4.983871828436737e-06,
+     "nonfinite": 0
+    },
+    "chimap_echo2": {
+     "kind": "continuous",
+     "nrmse": 0.03017856605845545,
+     "correlation": 0.9999999545335461,
+     "max_abs": 0.0027752852842562454,
+     "p99_abs": 3.6853423382421254e-06,
+     "nonfinite": 0
+    },
+    "chimap_echo3": {
+     "kind": "continuous",
+     "nrmse": 0.02177108686513808,
+     "correlation": 0.9999999764630518,
+     "max_abs": 0.0018367721389189748,
+     "p99_abs": 3.3637566283761797e-06,
+     "nonfinite": 0
+    },
+    "chimap_echo4": {
+     "kind": "continuous",
+     "nrmse": 0.0025884521786633447,
+     "correlation": 0.9999999999983253,
+     "max_abs": 8.8060761730957e-06,
+     "p99_abs": 3.2287906253564117e-06,
+     "nonfinite": 0
+    },
+    "chimap_echo5": {
+     "kind": "continuous",
+     "nrmse": 0.002608452403038431,
+     "correlation": 0.9999999999987217,
+     "max_abs": 7.455015505364315e-06,
+     "p99_abs": 3.039565530742471e-06,
+     "nonfinite": 0
+    },
+    "mask": {
+     "kind": "binary",
+     "dice": 1.0
+    }
+   }
+  },
+  {
    "pair": "toolbox-pipeline-medi-cornell",
    "dataset": "s005001-site5-prisma-bridge-run1",
    "track": "released",
@@ -91064,6 +92320,73 @@
    "qsmxt": {
     "ref": "v13.4.0",
     "commit": "56946e372bb867de075732c7537d1fda1b08dc11"
+   },
+   "set": {
+    "candidate": {
+     "pipeline": "medi-toolbox"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.024394923220237695,
+     "correlation": 0.9999999693909684,
+     "max_abs": 0.0006666183471679688,
+     "p99_abs": 4.119984805583954e-05,
+     "nonfinite": 0
+    },
+    "localfield": {
+     "kind": "continuous",
+     "nrmse": 0.0002952687668870353,
+     "correlation": 0.9999999999956417,
+     "max_abs": 3.949168702260071e-05,
+     "p99_abs": 2.6011081249975318e-08,
+     "nonfinite": 0
+    },
+    "mask": {
+     "kind": "binary",
+     "dice": 1.0
+    },
+    "totalfield": {
+     "kind": "continuous",
+     "nrmse": 2.548971653351799e-06,
+     "correlation": 1.0,
+     "max_abs": 1.1915145314844722e-07,
+     "p99_abs": 2.4549839668930297e-08,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "toolbox-pipeline-medi-cornell",
+   "dataset": "s005001-site5-prisma-bridge-run1",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "77fbf01d6dcf",
+   "reference": {
+    "slug": "toolbox-pipeline-medi-cornell",
+    "image": "ghcr.io/astewartau/qsm-ci/medi-pipeline@sha256:b3f06e4b8720312dbadde08519dad05bfb943ed5d44c27b6a136b1ea5531ca1f",
+    "digest": "sha256:b3f06e4b8720312dbadde08519dad05bfb943ed5d44c27b6a136b1ea5531ca1f",
+    "id": "sha256:b3f06e4b8720312dbadde08519dad05bfb943ed5d44c27b6a136b1ea5531ca1f"
+   },
+   "candidate": {
+    "slug": "toolbox-pipeline-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j3",
+    "digest": "sha256:754e275c0b43af61608679a2896ea7b38eb7be19785c18299d0d2248ab858521",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
    },
    "set": {
     "candidate": {
@@ -91963,6 +93286,65 @@
      "kind": "continuous",
      "nrmse": 0.26085210524521635,
      "correlation": 0.9999999969326412,
+     "max_abs": 0.0007497239657089094,
+     "p99_abs": 0.00038444004129178417,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "toolbox-pipeline-qsmart",
+   "dataset": "s005001-site5-prisma-bridge-run1",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "8e80750b8ffb",
+   "reference": {
+    "slug": "toolbox-pipeline-qsmart",
+    "image": "ghcr.io/astewartau/qsm-ci/qsmart-pipeline@sha256:6c6453186cc5b83864b5f765a4d388e235f8e77745099dfd5e85ae411a613092",
+    "digest": "sha256:6c6453186cc5b83864b5f765a4d388e235f8e77745099dfd5e85ae411a613092",
+    "id": "sha256:6c6453186cc5b83864b5f765a4d388e235f8e77745099dfd5e85ae411a613092"
+   },
+   "candidate": {
+    "slug": "toolbox-pipeline-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j7",
+    "digest": "sha256:156bc47faa018468daebbecebad0a1f1637f934b887fabb90e28eb01f29a31b0",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
+   },
+   "set": {
+    "candidate": {
+     "pipeline": "qsmart"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 8.578940547712575,
+     "correlation": 0.9963327369293389,
+     "max_abs": 0.29367223754525185,
+     "p99_abs": 0.007215846264734857,
+     "nonfinite": 0
+    },
+    "mask": {
+     "kind": "binary",
+     "dice": 0.999996561974197
+    },
+    "totalfield": {
+     "kind": "continuous",
+     "nrmse": 0.26085210524521624,
+     "correlation": 0.9999999969326402,
      "max_abs": 0.0007497239657089094,
      "p99_abs": 0.00038444004129178417,
      "nonfinite": 0
@@ -92926,6 +94308,73 @@
    }
   },
   {
+   "pair": "toolbox-pipeline-sti",
+   "dataset": "s005001-site5-prisma-bridge-run1",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "d0acf678a262",
+   "reference": {
+    "slug": "toolbox-pipeline-sti",
+    "image": "ghcr.io/astewartau/qsm-ci/sti-pipeline@sha256:60dcc483e1a6a4c18c04d8e2bda99923cdb72673f774622f67c952dfd52a7dd8",
+    "digest": "sha256:60dcc483e1a6a4c18c04d8e2bda99923cdb72673f774622f67c952dfd52a7dd8",
+    "id": "sha256:60dcc483e1a6a4c18c04d8e2bda99923cdb72673f774622f67c952dfd52a7dd8"
+   },
+   "candidate": {
+    "slug": "toolbox-pipeline-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j8",
+    "digest": "sha256:6ea488a4ab13c20e409ca4414a8eab5b8e46560e8d3beeb86b95c9fee804c18d",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
+   },
+   "set": {
+    "candidate": {
+     "pipeline": "sti-suite-ilsqr"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.29802816439021923,
+     "correlation": 0.9999955590620927,
+     "max_abs": 0.0196500513702631,
+     "p99_abs": 8.968824869953093e-05,
+     "nonfinite": 0
+    },
+    "localfield": {
+     "kind": "continuous",
+     "nrmse": 0.1763069374786581,
+     "correlation": 0.9999984225549783,
+     "max_abs": 0.009465595707297325,
+     "p99_abs": 1.3450245208043027e-07,
+     "nonfinite": 0
+    },
+    "mask": {
+     "kind": "binary",
+     "dice": 1.0
+    },
+    "totalfield": {
+     "kind": "continuous",
+     "nrmse": 58.88697823698019,
+     "correlation": 0.9125230188114288,
+     "max_abs": 1.3385153072771578,
+     "p99_abs": 0.09388869326431369,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
    "pair": "toolbox-pipeline-ukb",
    "dataset": "s005001-site5-prisma-bridge-run1",
    "track": "released",
@@ -93627,6 +95076,56 @@
   },
   {
    "pair": "toolbox-pipeline-ukb",
+   "dataset": "s005001-site5-prisma-bridge-run1",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "fda2a457797d",
+   "reference": {
+    "slug": "toolbox-pipeline-ukb",
+    "image": "ghcr.io/astewartau/qsm-ci/matlab-ukb-qsm@sha256:7729e63a552f043e43043c5742cfcbb3a3f8d56a8f0679f2f6c67c28ea827348",
+    "digest": "sha256:7729e63a552f043e43043c5742cfcbb3a3f8d56a8f0679f2f6c67c28ea827348",
+    "id": "sha256:7729e63a552f043e43043c5742cfcbb3a3f8d56a8f0679f2f6c67c28ea827348"
+   },
+   "candidate": {
+    "slug": "toolbox-pipeline-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j9",
+    "digest": "sha256:353274eb202cdce3ffebcc88e5360c4c63d481618a5dc8326add484ca1a2b6a2",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
+   },
+   "set": {
+    "candidate": {
+     "pipeline": "uk-biobank",
+     "dataset_mask": true,
+     "qsm_reference": "none",
+     "field_strength_source": "centre-frequency"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.0026346809178181287,
+     "correlation": 0.9999999999968411,
+     "max_abs": 1.3321638107299805e-05,
+     "p99_abs": 2.4065375328063965e-06,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "toolbox-pipeline-ukb",
    "dataset": "ukb-geometry",
    "track": "released",
    "release": "v13.3.0",
@@ -93763,6 +95262,56 @@
    "qsmxt": {
     "ref": "v13.4.0",
     "commit": "56946e372bb867de075732c7537d1fda1b08dc11"
+   },
+   "set": {
+    "candidate": {
+     "pipeline": "uk-biobank",
+     "dataset_mask": true,
+     "qsm_reference": "none",
+     "field_strength_source": "centre-frequency"
+    }
+   },
+   "result": "pass",
+   "metrics": {
+    "chimap": {
+     "kind": "continuous",
+     "nrmse": 0.020419973790231017,
+     "correlation": 0.9999999794412611,
+     "max_abs": 0.00023821089416742325,
+     "p99_abs": 8.069816976785681e-06,
+     "nonfinite": 0
+    }
+   }
+  },
+  {
+   "pair": "toolbox-pipeline-ukb",
+   "dataset": "ukb-geometry",
+   "track": "dev",
+   "date": "2026-12-24T07:32:46Z",
+   "run_id": "51536840970",
+   "run_url": "https://github.com/QSMxT/QSM-CI/actions/runs/51536840970",
+   "qsmci_commit": "be3a99e3560048b4cf1a2345948838d6828cbce3",
+   "thresholds": "55911eadf394",
+   "reference": {
+    "slug": "toolbox-pipeline-ukb",
+    "image": "ghcr.io/astewartau/qsm-ci/matlab-ukb-qsm@sha256:7729e63a552f043e43043c5742cfcbb3a3f8d56a8f0679f2f6c67c28ea827348",
+    "digest": "sha256:7729e63a552f043e43043c5742cfcbb3a3f8d56a8f0679f2f6c67c28ea827348",
+    "id": "sha256:7729e63a552f043e43043c5742cfcbb3a3f8d56a8f0679f2f6c67c28ea827348"
+   },
+   "candidate": {
+    "slug": "toolbox-pipeline-qsmrs",
+    "image": "qsmxt-under-test:51536840970-j10",
+    "digest": "sha256:e522e692416922bfc5c0ec5bf7c9519bc61e7c047bc781e8af94d32d12939b17",
+    "qsmxt": "qsmxt 0.0.0 (rev 1d6d3d1daffc8726715e0f937caa8edff9dac20c)"
+   },
+   "qsmrs": {
+    "ref": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "commit": "5ea07ab862fb69fa7e9ae7cfb1769e3c4468b11d",
+    "version": null
+   },
+   "qsmxt": {
+    "ref": "1d6d3d1daffc8726715e0f937caa8edff9dac20c",
+    "commit": "1d6d3d1daffc8726715e0f937caa8edff9dac20c"
    },
    "set": {
     "candidate": {
