@@ -10,7 +10,7 @@ IN="${1:-/input}"; OUT="${2:-/output}"
 # Dr: the published χ-separation value, 137 Hz/ppm at 3 T (Shin et al. 2021), scaled with field as the
 # SNU χ-separation toolbox does (137·B0/2.9; QSM.rs chi_sep_ilsqr.rs `toolbox_default_dr`), the same
 # default as the `wavesep` entry. WaveSep itself ships no value (it reads Dr per dataset).
-# qsmxt v13.5.0 and later take the 3 T value and scale it by B0/3 (`--wavesep-dr-pos-3t`,
+# qsmxt v14.0.0 and later take the 3 T value and scale it by B0/3 (`--wavesep-dr-pos-3t`,
 # astewartau/QSM.rs#531), so they are given Dr·3/B0 and the field strength; earlier releases take Dr
 # at the scan's field (`--dr-pos`).
 # params.json is parsed here (not $QSMCI_B0) so `bash run.sh` works outside the QSM-CI runner too.
