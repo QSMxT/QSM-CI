@@ -13,6 +13,5 @@ with a last echo of at least 35 ms; otherwise the two-source closed form.
   (astewartau/QSM.rs#536).
 - **Original:** [`hc-chisep-qsmci`](../hc-chisep-qsmci); the two entries share
   `algorithm: hc-chisep`, so they form a port parity pair (docs/parity.md).
-- **Image:** the pinned qsm-ci QSMxT image (`algorithms/_qsmxt`). `ci_skip` until that image is a
-  qsmxt release with QSM.rs v0.49.0; parity runs it against a qsmxt build. Run it with
-  `qsm-ci run hc-chisep-qsmrs`.
+- **Image:** the pinned qsm-ci QSMxT image (`algorithms/_qsmxt`), QSMxT v14.0.0 or later. Run it
+  with `qsm-ci run hc-chisep-qsmrs`.
