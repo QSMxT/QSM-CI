@@ -7,12 +7,12 @@
 # models.sha256 (copied from QSM.rs's src/models/registry.rs). qsmxt reads them from
 # $QSM_MODEL_DIR.
 #
-#   docker build -f models.Dockerfile -t ghcr.io/astewartau/qsm-ci/qsmxt:v13.4.0-models-1 .
+#   docker build -f models.Dockerfile -t ghcr.io/astewartau/qsm-ci/qsmxt:v14.0.0-models-1 .
 #
 # BASE is the qsmxt image to add them to: by default the release image (algorithms/_qsmxt/Dockerfile),
 # by digest. Any qsmxt image works, e.g. the parity workflow's build from source
 # (--build-arg BASE=qsmxt-under-test:<run>), which needs the weights for these entries too.
-ARG BASE=ghcr.io/astewartau/qsm-ci/qsmxt@sha256:7c4a9e7f53ca61140cec2b9be37dc0284fe022347c6006af7635a7faa4afe0d7
+ARG BASE=ghcr.io/astewartau/qsm-ci/qsmxt@sha256:2bd6fdc13705662151311267a03c71cb68305417529aa51b02b40d50507a558e
 
 FROM debian:bookworm-slim AS weights
 ARG HF_REVISION=e7116c8b8be0ad0aa4155d68cb2f9c23363be362
